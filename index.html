@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mobile Mart - Sonamura | Mobile, iPhone, CCTV & Computer Solutions</title>
+    <title>Mobile Mart - Sonamura | Mobile, Computer, Laptop, Hardware, Software & CCTV Solutions</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,10 +25,12 @@
                     },
                     colors: {
                         brand: {
-                            red: '#E11D48',
-                            darkRed: '#9F1239',
-                            dark: '#090D16',
-                            card: '#111827'
+                            primary: '#C81E1E',
+                            primaryHover: '#A81818',
+                            accent: '#E11D48',
+                            slateDark: '#111827',
+                            surface: '#FFFFFF',
+                            muted: '#F3F4F6'
                         }
                     }
                 }
@@ -41,742 +43,1101 @@
             overflow-x: hidden;
             margin: 0;
             padding: 0;
+            perspective: 1200px;
+            background-color: #F4F5F7;
         }
-        /* Hide scrollbar for horizontal slider */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        .dark body {
+            background-color: #0E1218;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .title-accent { color: #C81E1E; }
+        .dark .title-accent { color: #F87171; }
+        .title-slate { color: #334155; }
+        .dark .title-slate { color: #CBD5E1; }
+
+        .card-3d {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E6EC;
+            border-bottom: 3px solid #CBD2DC;
+            box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.25s ease, border-color 0.25s ease;
         }
-        /* Custom Gradient Text */
-        .text-gradient {
-            background: linear-gradient(135deg, #E11D48 0%, #BE123C 50%, #F43F5E 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .dark .card-3d {
+            background-color: #161B24;
+            border: 1px solid #262E3B;
+            border-bottom: 3px solid #0B0E14;
+            box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
         }
-        /* Animated Glow Background */
-        .hero-glow {
-            position: absolute;
-            width: 240px;
-            height: 240px;
-            background: radial-gradient(circle, rgba(225,29,72,0.16) 0%, rgba(255,255,255,0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-            pointer-events: none;
-            animation: pulseGlow 6s infinite alternate ease-in-out;
+        .card-3d:hover {
+            transform: translateY(-5px) rotateX(1deg);
+            box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
         }
-        @keyframes pulseGlow {
-            0% { transform: scale(1); opacity: 0.6; }
-            100% { transform: scale(1.2); opacity: 1; }
+        .dark .card-3d:hover {
+            box-shadow: 0 16px 28px -6px rgba(0, 0, 0, 0.6);
         }
-        /* Card Hover Effect */
-        .service-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        .btn-3d {
+            box-shadow: 0 3px 0 #8F1515, 0 6px 12px rgba(15, 23, 42, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(225, 29, 72, 0.5);
+        .btn-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #8F1515, 0 2px 4px rgba(15, 23, 42, 0.1);
         }
-        /* Floating WhatsApp Pulse */
-        .wa-pulse {
-            animation: waRing 2s infinite;
+
+        .btn-3d-neutral {
+            box-shadow: 0 3px 0 #CBD2DC, 0 4px 10px rgba(15, 23, 42, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        @keyframes waRing {
-            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        .dark .btn-3d-neutral {
+            box-shadow: 0 3px 0 #090C11, 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+        .btn-3d-neutral:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #CBD2DC;
+        }
+
+        .btn-3d-emerald {
+            box-shadow: 0 3px 0 #065F46, 0 6px 12px rgba(5, 150, 105, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #065F46;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-enter {
+            animation: fadeSlideIn 0.25s ease forwards;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-[#090D16] dark:text-gray-100 antialiased selection:bg-brand-red selection:text-white transition-colors duration-300">
+<body class="text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300">
 
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 w-full z-50 bg-white/90 dark:bg-[#090D16]/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-            <!-- Brand Logo (icon_1) -->
-            <a href="#" class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                    <img src="icon_1.png" onerror="this.onerror=null; this.src='icon_1.jpg'; this.parentElement.innerHTML='<span class=\'font-extrabold text-xl text-rose-600\'>M</span>';" alt="Mobile Mart Logo" class="w-full h-full object-contain p-0.5">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#161B24]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="#" onclick="showHomePage(event)" class="flex items-center gap-2.5 min-w-0 shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+                    <img src="Logo.png" onerror="this.onerror=null; this.src='icon_1.png'; this.parentElement.innerHTML='<span class=\'font-extrabold text-lg text-[#C81E1E]\'>M</span>';" alt="Mobile Mart Logo" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div class="truncate">
-                    <h1 class="font-bold text-base sm:text-lg leading-tight text-gray-900 dark:text-white truncate">Mobile Mart</h1>
-                    <p class="font-bengali text-[11px] sm:text-xs text-rose-600 dark:text-rose-400 font-semibold truncate">মোবাইল মার্ট • সোনামুড়া</p>
+                    <h1 id="navBrand" class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">Mobile Mart</h1>
+                    <p id="navSub" class="font-bengali text-[11px] text-[#C81E1E] dark:text-red-400 font-semibold truncate">মোবাইল মার্ট • সোনামুড়া</p>
                 </div>
             </a>
 
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
-                <a href="#services" class="hover:text-rose-600 transition">Services</a>
-                <a href="#work-videos" class="hover:text-rose-600 transition">Work Videos</a>
-                <a href="#special-solutions" class="hover:text-rose-600 transition">CCTV & PC</a>
-                <a href="#reviews" class="hover:text-rose-600 transition">5★ Reviews</a>
-                <a href="#contact" class="hover:text-rose-600 transition">Location</a>
+            <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#services" onclick="navigateHomeSection('#services')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Services</a>
+                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">CCTV &amp; PC</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Work Videos</a>
+                <a href="#reviews" onclick="navigateHomeSection('#reviews')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">5★ Reviews</a>
+                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Book Slot</a>
             </nav>
 
-            <!-- Call CTA -->
-            <a href="tel:+916909998882" class="bg-brand-red hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md shadow-rose-600/20 shrink-0 transition active:scale-95">
-                <i class="fa-solid fa-phone-volume text-xs"></i>
-                <span>69099 98882</span>
-            </a>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="toggleSearchBar()" aria-label="Search Services" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </button>
+                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 text-xs font-bold hover:border-[#C81E1E] transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                    <span id="themeText" class="hidden sm:inline">Dark</span>
+                </button>
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center md:hidden">
+                    <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="headerSearchBar" class="hidden max-w-4xl mx-auto px-4 pb-3">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="globalSearchHeader" onfocus="showSuggestions(true)" onblur="setTimeout(() => showSuggestions(false), 200)" oninput="handleSearch(this.value)" placeholder="সার্ভিস খুঁজুন (যেমন: Mobile Spare Parts, Laptop, CCTV, App)..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#C81E1E]">
+            </div>
+            <div id="quickSuggestions" class="hidden mt-2 p-3 rounded-lg bg-white dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 shadow-md">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Popular Quick Options:</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="applyHeaderSearch('Spare Parts')" class="px-2.5 py-1 rounded bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-300 text-xs font-semibold">Mobile Spare Parts</button>
+                    <button onclick="applyHeaderSearch('FRP')" class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold">FRP Unlock</button>
+                    <button onclick="applyHeaderSearch('CCTV')" class="px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">CCTV Camera</button>
+                    <button onclick="applyHeaderSearch('Laptop')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">Laptop Repair</button>
+                    <button onclick="applyHeaderSearch('Website')" class="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Website Dev</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-[#161B24] border-t border-slate-200 dark:border-slate-800 px-4 py-3 shadow-md">
+            <nav class="flex flex-col space-y-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <a href="#services" onclick="navigateHomeSection('#services'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Services</a>
+                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">CCTV &amp; PC Solutions</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Work Videos</a>
+                <a href="#reviews" onclick="navigateHomeSection('#reviews'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">5★ Reviews</a>
+                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Book a Slot</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-24 pb-12 sm:pt-32 sm:pb-20 px-4 overflow-hidden">
-        <div class="hero-glow top-8 left-0"></div>
-        <div class="hero-glow bottom-0 right-0" style="animation-delay: 2s;"></div>
-
-        <div class="max-w-5xl mx-auto relative z-10 text-center">
-            <!-- Google Rating Pill -->
-            <div data-aos="fade-down" class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-xs sm:text-sm mb-5 shadow-sm">
-                <span class="flex text-amber-400 text-xs">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                </span>
-                <span class="font-bold text-gray-900 dark:text-white">5.0</span>
-                <span class="text-gray-600 dark:text-gray-400">Google Rated • Sonamura's #1 Tech Hub</span>
+    <!-- MAIN HOME VIEW -->
+    <main id="homeView">
+        <!-- Hero Section -->
+        <section class="pt-24 pb-6 sm:pt-28 sm:pb-8 px-4 max-w-5xl mx-auto text-center">
+            <div data-aos="fade-down" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-xs font-semibold mb-3 shadow-sm">
+                <span class="text-amber-500"><i class="fa-solid fa-star"></i> 5.0</span>
+                <span id="heroBadge" class="text-slate-700 dark:text-slate-300">Google Rated • Sonamura's #1 Tech Hub</span>
             </div>
 
-            <!-- Main Headline -->
-            <h2 data-aos="fade-up" data-aos-delay="100" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-snug mb-4 px-1">
-                Complete <span class="text-gradient">Mobile & iPhone Repair</span>, CCTV & Computer Solutions
+            <h2 id="heroTitle" data-aos="fade-up" data-aos-delay="100" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mb-2.5 max-w-4xl mx-auto">
+                Complete <span class="title-accent">Mobile</span>, <span class="title-slate">Computer &amp; Laptop</span> <span class="title-accent">Hardware, Software</span> &amp; CCTV Solutions
             </h2>
 
-            <p data-aos="fade-up" data-aos-delay="150" class="font-bengali text-sm sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-7 leading-relaxed px-1">
-                আমাদের এখানে মোবাইল, কম্পিউটার ও CCTV সংক্রান্ত সকল ধরনের সার্ভিসিং, মেরামতি এবং প্রযুক্তিগত সমস্যার নির্ভরযোগ্য সমাধান করা হয়।
+            <p id="heroDesc" data-aos="fade-up" data-aos-delay="150" class="font-bengali text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-5 leading-relaxed">
+                আমাদের এখানে মোবাইল, কম্পিউটার, ল্যাপটপ ও CCTV সংক্রান্ত সকল ধরনের হার্ডওয়্যার ও সফটওয়্যার সার্ভিসিং, মেরামতি এবং প্রযুক্তিগত সমস্যার নির্ভরযোগ্য সমাধান করা হয়।
             </p>
 
-            <!-- Action Buttons -->
             <div data-aos="fade-up" data-aos-delay="200" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-                <a href="#book-repair" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white text-sm sm:text-base font-bold shadow-lg shadow-rose-600/20 flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Book Service on WhatsApp</span>
+                <a href="#slot-booking" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white text-sm font-bold flex items-center justify-center gap-2 btn-3d">
+                    <i class="fa-solid fa-calendar-check text-base"></i>
+                    <span>Book a Service Slot</span>
                 </a>
-                <a href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white text-sm sm:text-base font-semibold flex items-center justify-center gap-2 shadow-sm transition">
-                    <i class="fa-solid fa-location-dot text-rose-600"></i>
+                <a id="mapLinkHero" href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 btn-3d-neutral">
+                    <i class="fa-solid fa-location-dot text-[#C81E1E]"></i>
                     <span>Get Shop Directions</span>
                 </a>
             </div>
 
-            <!-- Quick Trust Metrics -->
-            <div data-aos="fade-up" data-aos-delay="250" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-10 pt-7 border-t border-gray-200 dark:border-gray-800">
-                <div class="bg-white dark:bg-gray-900/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
-                    <div class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white">All Parts</div>
-                    <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5">Display, Battery & Frame</div>
-                </div>
-                <div class="bg-white dark:bg-gray-900/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
-                    <div class="text-xl sm:text-2xl font-extrabold text-rose-600">iOS & Android</div>
-                    <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5">FRP & iPhone Unlock</div>
-                </div>
-                <div class="bg-white dark:bg-gray-900/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
-                    <div class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white">HD CCTV</div>
-                    <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5">Install & Servicing</div>
-                </div>
-                <div class="bg-white dark:bg-gray-900/60 p-3 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
-                    <div class="text-xl sm:text-2xl font-extrabold text-rose-600">PC Build</div>
-                    <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5">Computer Repair & Setup</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Services Section -->
-    <section id="services" class="py-12 sm:py-16 px-4 bg-white dark:bg-[#0C111D] border-y border-gray-200/70 dark:border-gray-800/70">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-10" data-aos="fade-up">
-                <span class="text-rose-600 font-bold text-xs uppercase tracking-widest">What We Do</span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-1.5">Our Expert Services</h3>
-                <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm mt-1.5 max-w-xl mx-auto">
-                    মোবাইল, আইফোন, সিসিটিভি এবং কম্পিউটারের যেকোনো হার্ডওয়্যার ও সফটওয়্যার সমস্যার নির্ভরযোগ্য সমাধান
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Service 1: All Mobile Spare Parts Replacement -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-500 flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-solid fa-mobile-screen"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">Mobile Spare Parts Replacement</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        এখানে মোবাইলের সমস্ত স্পেয়ার পার্টস পরিবর্তন করা হয় — যেমন ডিসপ্লে, ব্যাটারি, মিডিল ফ্রেম, স্পিকার, মাইক্রোফোন, চার্জিং পোর্ট সহ মোবাইলের যাবতীয় পার্টস।
-                    </p>
-                    <button onclick="selectService('Mobile Spare Parts (Display/Battery/Frame)')" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1.5">
-                        Enquire Part Price <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <!-- Service 2: FRP & Screen Unlock -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-solid fa-unlock-keyhole"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">FRP & Screen Unlocking</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        যেকোনো ব্র্যান্ডের মোবাইলের প্যাটার্ন, পিন, পাসওয়ার্ড লক এবং রিসেটের পর আটকে যাওয়া Google FRP লক নিরাপদে ও দ্রুত আনলক করা হয়।
-                    </p>
-                    <button onclick="selectService('FRP / Screen Unlock')" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1.5">
-                        Unlock Phone <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <!-- Service 3: iPhone Software & Unavailable Fix -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-700/40 text-gray-900 dark:text-white flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-brands fa-apple"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">iPhone Software & Unlock Fix</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        আইফোনের যেকোনো সফটওয়্যার সমাধান — যেমন <strong>iPhone Unavailable</strong> সমস্যা, পাসওয়ার্ড ভুলে যাওয়া, iTunes রিস্টোর ও iOS আপডেট সমস্যার সমাধান।
-                    </p>
-                    <button onclick="selectService('iPhone Software / Unavailable Fix')" class="text-xs font-bold text-gray-800 dark:text-gray-200 hover:underline flex items-center gap-1.5">
-                        Fix iPhone Issue <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <!-- Service 4: CCTV Camera Installation & Servicing -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-solid fa-video"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">CCTV Installation & Servicing</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        বাড়ি, দোকান ও অফিসের নিরাপত্তার জন্য HD ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন, মোবাইলে লাইভ ভিউ সেটআপ এবং পুরনো ক্যামেরার সার্ভিসিং করা হয়।
-                    </p>
-                    <button onclick="selectService('CCTV Camera Installation & Servicing')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5">
-                        Book CCTV Setup <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <!-- Service 5: Computer Build & Servicing -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-solid fa-desktop"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">Computer Build & Servicing</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        অফিস, দোকান বা ব্যক্তিগত কাজের জন্য নতুন কম্পিউটার তৈরি (Custom PC Assemble), Windows ইনস্টল, SSD/RAM আপগ্রেড ও সম্পূর্ণ সার্ভিসিং করা হয়।
-                    </p>
-                    <button onclick="selectService('Computer Build & Servicing')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
-                        Book PC Service <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <!-- Service 6: Custom Mobile Skins -->
-                <div data-aos="fade-up" class="service-card bg-gray-50 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-3.5">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1.5">Custom Mobile Skins</h4>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed mb-3.5">
-                        যেকোনো মডেলের মোবাইলের জন্য প্রিমিয়াম কোয়ালিটির কাস্টম ব্যাক স্কিন, টেক্সচার ও ফটো র‍্যাপ আমাদের দোকানে পাওয়া যায়।
-                    </p>
-                    <button onclick="selectService('Custom Mobile Skin')" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1.5">
-                        Order Custom Skin <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Business Showcase Videos Section (All 11 Videos in Horizontal Swipe Layout) -->
-    <section id="work-videos" class="py-12 sm:py-16 px-4 bg-gray-50 dark:bg-[#090D16]">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3" data-aos="fade-up">
-                <div>
-                    <span class="text-rose-600 font-bold text-xs uppercase tracking-widest">Live Work Gallery (11 Videos)</span>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-1">Our Repair, Unlock, CCTV & PC Work</h3>
-                    <p class="font-bengali text-gray-600 dark:text-gray-400 text-xs sm:text-sm mt-1">
-                        ডানদিকে স্লাইড করে আমাদের কাজের ভিডিওগুলো দেখুন → (স্ক্রল করলে ভিডিও অটো পজ হয়ে যাবে)
-                    </p>
-                </div>
-
-                <!-- Category Filter Pills -->
-                <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-                    <button onclick="filterVideos('all', this)" class="vid-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white transition">All (11)</button>
-                    <button onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition">Mobile & Unlock</button>
-                    <button onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition">CCTV</button>
-                    <button onclick="filterVideos('pc', this)" class="vid-filter-btn px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition">Computer</button>
-                </div>
-            </div>
-
-            <!-- Horizontal Scroll Container -->
-            <div id="videoSlider" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth no-scrollbar">
-
-                <!-- 1. repair1.mp4 -->
-                <div data-cat="mobile" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="repair1.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Mobile Spare Parts</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">ডিসপ্লে ও পার্টস পরিবর্তন</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">অরিজিনাল কোয়ালিটি ডিসপ্লে ও নিখুঁত ফিটিং সার্ভিস।</p>
-                    </div>
-                </div>
-
-                <!-- 2. unlock1.mp4 -->
-                <div data-cat="mobile" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="unlock1.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">FRP & iPhone Unlock</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">iCloud remove</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">Android FRP ও iPhone Unavailable আনলক।</p>
-                    </div>
-                </div>
-
-                <!-- 3. repair2.mp4 -->
-                <div data-cat="mobile" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="repair2.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Hardware Servicing</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">Power Button Repair</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">ফোনের বডি, ব্যাটারি ও ইন্টারনাল পার্টস রিপ্লেসমেন্ট।</p>
-                    </div>
-                </div>
-
-                <!-- 4. cctv1.mp4 -->
-                <div data-cat="cctv" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="cctv1.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">CCTV Installation</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">HD CCTV ক্যামেরা সেটআপ</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">দোকান ও বাড়ির সুরক্ষায় প্রফেশনাল ক্যামেরা ইনস্টল।</p>
-                    </div>
-                </div>
-
-                <!-- 5. pc1.mp4 -->
-                <div data-cat="pc" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="pc1.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Computer Build & Repair</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">কম্পিউটার তৈরি ও সার্ভিসিং</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">নতুন ডেস্কটপ অ্যাসেম্বল ও কম্পিউটার রিপেয়ারিং।</p>
-                    </div>
-                </div>
-
-                <!-- 6. repair3.mp4 -->
-                <div data-cat="mobile" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="repair3.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Auto restart solution</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">ব্যাটারি রিপেয়ার</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">ব্যাটারি পরিবর্তন ছাড়াও এই সমস্যার সমাধান রয়েছে।</p>
-                    </div>
-                </div>
-
-                <!-- 7. cctv2.mp4 -->
-                <div data-cat="cctv" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="cctv2.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">CCTV Live Setup</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">আউটডোর সিকিউরিটি ক্যামেরা</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">নাইট ভিশন ক্যামেরা ও মোবাইলে লাইভ ভিউ কানেকশন।</p>
-                    </div>
-                </div>
-
-                <!-- 8. repair4.mp4 -->
-                <div data-cat="mobile" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="repair4.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Green Line issue</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">ডিসপ্লে পরিবর্তন</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">Reno 6 Pro এর সম্পূর্ণ অরিজিনাল স্ক্রিন রিপ্লেসমেন্ট</p>
-                    </div>
-                </div>
-
-                <!-- 9. cctv3.mp4 -->
-                <div data-cat="cctv" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="cctv3.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">CCTV Servicing</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">DVR ও ক্যামেরা সার্ভিসিং</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">পুরনো সিসিটিভি সিস্টেমের ক্যাবল ও সিগন্যাল মেরামত।</p>
-                    </div>
-                </div>
-
-                <!-- 10. cctv4.mp4 -->
-                <div data-cat="cctv" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="cctv4.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Shop & Office Security</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">মাল্টি-ক্যামেরা নেটওয়ার্ক</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">অফিস ও মার্কেটের জন্য পরিচ্ছন্ন ওয়্যারিং ও সেটআপ।</p>
-                    </div>
-                </div>
-
-                <!-- 11. cctv5.mp4 -->
-                <div data-cat="cctv" class="vid-card snap-start shrink-0 w-[235px] sm:w-[260px] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
-                    <div class="relative aspect-[9/16] bg-black">
-                        <video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover">
-                            <source src="cctv5.mp4#t=0.5" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">HD Video Quality</span>
-                        <h4 class="font-bengali font-bold text-sm text-gray-900 dark:text-white mt-0.5">দোকানে সিসিটিভি ক্যামেরা লাগানো হচ্ছে</h4>
-                        <p class="font-bengali text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">ইনস্টলেশন শেষে লাইভ ভিডিও কোয়ালিটি চেকিং।</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Highlight Banner: CCTV & Computer Solutions -->
-    <section id="special-solutions" class="py-12 sm:py-16 px-4 bg-white dark:bg-[#0C111D] border-t border-gray-200/70 dark:border-gray-800/70">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- CCTV Spotlight -->
-            <div data-aos="fade-up" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-blue-50 via-white to-sky-100/60 dark:from-slate-900 dark:via-gray-900 dark:to-blue-950/50 border border-blue-200 dark:border-blue-500/30 shadow-sm">
-                <span class="px-3 py-1 rounded-full bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold">24/7 SECURITY SOLUTIONS</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white mt-3.5 mb-2.5">CCTV Camera Setup & Repair</h3>
-                <p class="font-bengali text-gray-700 dark:text-gray-300 text-xs sm:text-sm mb-5 leading-relaxed">
-                    বাড়ি, দোকান বা অফিসের সুরক্ষার জন্য HD Night Vision ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন এবং পুরনো ক্যামেরার যেকোনো সমস্যার সার্ভিসিং করা হয়।
-                </p>
-                <ul class="space-y-2 text-xs sm:text-sm text-gray-700 dark:text-gray-300 mb-6">
-                    <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> CP Plus, Hikvision & Wi-Fi Smart Cameras</li>
-                    <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> Watch live footage on your smartphone anywhere</li>
-                    <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> DVR/NVR, hard disk, cable & power supply servicing</li>
-                </ul>
-                <button onclick="selectService('CCTV Camera Installation & Servicing')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-blue-600/20">
-                    Get Free CCTV Estimate
-                </button>
-            </div>
-
-            <!-- Computer Build & Servicing Spotlight -->
-            <div data-aos="fade-up" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50 via-white to-teal-100/60 dark:from-emerald-950/50 dark:via-gray-900 dark:to-gray-900 border border-emerald-200 dark:border-emerald-500/30 shadow-sm">
-                <span class="px-3 py-1 rounded-full bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold">DESKTOP & LAPTOP CARE</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white mt-3.5 mb-2.5">Computer Build & Servicing</h3>
-                <p class="font-bengali text-gray-700 dark:text-gray-300 text-xs sm:text-sm mb-5 leading-relaxed">
-                    আপনার বাজেট অনুযায়ী নতুন কম্পিউটার তৈরি (PC Assemble) থেকে শুরু করে পুরনো কম্পিউটার স্লো হয়ে যাওয়া, Windows সেটআপ ও হার্ডওয়্যার সার্ভিসিং করা হয়।
-                </p>
-                <ul class="space-y-2 text-xs sm:text-sm text-gray-700 dark:text-gray-300 mb-6">
-                    <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Custom Office, Home & Editing PC Build</li>
-                    <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Fast SSD & RAM Upgrade for old computers</li>
-                    <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Windows, Software installation & No-Display repair</li>
-                </ul>
-                <button onclick="selectService('Computer Build & Servicing')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-emerald-600/20">
-                    Enquire Computer Service
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Verified Google Reviews Section -->
-    <section id="reviews" class="py-12 sm:py-16 px-4 bg-gray-50 dark:bg-[#090D16]">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3" data-aos="fade-up">
-                <div>
-                    <div class="flex items-center gap-2 text-amber-500 text-xs font-bold mb-1">
-                        <i class="fa-brands fa-google"></i>
-                        <span>5.0 OUT OF 5 STARS ON GOOGLE</span>
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">What Sonamura Customers Say</h3>
-                </div>
-                <a href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1.5">
-                    <span>Read All Google Reviews</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <div data-aos="fade-up" data-aos-delay="250" class="mt-3.5 flex justify-center">
+                <a id="heroPhoneBtn" href="tel:+916909998882" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                    <i class="fa-solid fa-phone-volume text-[#C81E1E]"></i>
+                    <span>Call Now: <span id="heroPhoneText">+91 69099 98882</span></span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Review 1 -->
-                <div data-aos="fade-up" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-emerald-700 flex items-center justify-center font-bold text-white text-sm">H</div>
-                            <div>
-                                <h5 class="font-bold text-gray-900 dark:text-white text-sm">Hachina Begam</h5>
-                                <span class="text-[11px] text-gray-500">Google Verified Review</span>
-                            </div>
-                        </div>
-                        <span class="text-amber-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm italic">"Best repairing shop at Sonamura. Very quick and reliable service!"</p>
+            <div data-aos="fade-up" data-aos-delay="300" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                <div class="card-3d p-3 rounded-xl">
+                    <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">All Parts</div>
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Display, Battery &amp; Frame</div>
                 </div>
-
-                <!-- Review 2 -->
-                <div data-aos="fade-up" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-green-700 flex items-center justify-center font-bold text-white text-sm">R</div>
-                            <div>
-                                <h5 class="font-bold text-gray-900 dark:text-white text-sm">Romen Hossain</h5>
-                                <span class="text-[11px] text-gray-500">Google Verified Review</span>
-                            </div>
-                        </div>
-                        <span class="text-amber-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm italic">"Best service in Sonamura. Amar mone hoi Sonamurar sob cheye valo mobile repair shop."</p>
+                <div class="card-3d p-3 rounded-xl">
+                    <div class="text-lg sm:text-xl font-extrabold text-[#C81E1E] dark:text-red-400">PC &amp; Laptop</div>
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hardware &amp; Software</div>
                 </div>
-
-                <!-- Review 3 -->
-                <div data-aos="fade-up" class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-indigo-700 flex items-center justify-center font-bold text-white text-sm">J</div>
-                            <div>
-                                <h5 class="font-bold text-gray-900 dark:text-white text-sm">Jahidul Islam</h5>
-                                <span class="text-[11px] text-gray-500">Google Verified Review</span>
-                            </div>
-                        </div>
-                        <span class="text-amber-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm italic">"Best experience! Friendly behavior and genuine solution for mobile problems."</p>
+                <div class="card-3d p-3 rounded-xl">
+                    <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">HD CCTV</div>
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Install &amp; Servicing</div>
+                </div>
+                <div class="card-3d p-3 rounded-xl">
+                    <div class="text-lg sm:text-xl font-extrabold text-[#C81E1E] dark:text-red-400">Web &amp; App</div>
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Website &amp; Android Dev</div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Quick WhatsApp Booking & Contact Section -->
-    <section id="book-repair" class="py-12 sm:py-16 px-4 bg-white dark:bg-[#0C111D] border-t border-gray-200/70 dark:border-gray-800/70">
-        <div id="contact" class="max-w-5xl mx-auto bg-gray-50 dark:bg-gray-900 rounded-3xl p-5 sm:p-9 border border-gray-200 dark:border-gray-800 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <!-- Shop Info -->
-                <div data-aos="fade-up">
-                    <span class="text-rose-600 font-bold text-xs uppercase tracking-widest">Visit Our Store</span>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-1.5 mb-3">Mobile Mart - Sonamura</h3>
-                    <p class="font-bengali text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-5">
-                        মোবাইল পার্টস পরিবর্তন, iPhone আনলক, CCTV ক্যামেরা বা কম্পিউটার সার্ভিসিং-এর জন্য সরাসরি দোকানে আসুন অথবা হোয়াটসঅ্যাপ করুন।
+        <!-- Core Services Section -->
+        <section id="services" class="pt-4 pb-10 sm:pt-6 sm:pb-12 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-6" data-aos="fade-up">
+                <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">What We Do</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Expert Services</h3>
+                <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
+                    যেকোনো সার্ভিসে ক্লিক করলে সরাসরি আলাদা পেজে রেট তালিকা, এস্টিমেট বিল ও বুকিং অপশন ওপেন হবে
+                </p>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="50" class="flex flex-wrap justify-center gap-2 mb-6">
+                <button onclick="filterServiceCategory('all', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition">All Services</button>
+                <button onclick="filterServiceCategory('Mobile', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Mobile</button>
+                <button onclick="filterServiceCategory('CCTV Camera', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">CCTV</button>
+                <button onclick="filterServiceCategory('Computer', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">PC &amp; Laptop</button>
+                <button onclick="filterServiceCategory('Development', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Web &amp; App Dev</button>
+            </div>
+
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- Highlight Banner: CCTV & Computer Solutions -->
+        <section id="special-solutions" class="py-8 sm:py-10 px-4 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div data-aos="fade-up" data-aos-delay="50" class="card-3d border-t-4 border-t-blue-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold">24/7 SECURITY SOLUTIONS</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">CCTV Camera Setup &amp; Repair</h3>
+                        <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            বাড়ি, দোকান বা অফিসের সুরক্ষার জন্য HD Night Vision ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন এবং পুরনো ক্যামেরার যেকোনো সমস্যার সার্ভিসিং করা হয়।
+                        </p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-5">
+                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> CP Plus, Hikvision &amp; Wi-Fi Smart Cameras</li>
+                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> Watch live footage on your smartphone anywhere</li>
+                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> DVR/NVR, hard disk, cable &amp; power supply servicing</li>
+                        </ul>
+                    </div>
+                    <button onclick="openServicePage('cctv')" class="w-fit px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Estimate CCTV Bill
+                    </button>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="120" class="card-3d border-t-4 border-t-emerald-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold">DESKTOP &amp; LAPTOP CARE</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Computer Build &amp; Servicing</h3>
+                        <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            আপনার বাজেট অনুযায়ী নতুন কম্পিউটার তৈরি (PC Assemble) থেকে শুরু করে পুরনো কম্পিউটার স্লো হয়ে যাওয়া, Windows সেটআপ ও হার্ডওয়্যার-সফটওয়্যার সার্ভিসিং করা হয়।
+                        </p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-5">
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Custom Office, Home &amp; Editing PC Build</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Fast SSD &amp; RAM Upgrade for old computers</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Windows, Software installation &amp; No-Display repair</li>
+                        </ul>
+                    </div>
+                    <button onclick="openServicePage('pc_build')" class="w-fit px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> View PC Rates &amp; Book
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Videos Section (Live from Admin Panel via Firebase) -->
+        <section id="work-videos" class="py-8 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3" data-aos="fade-up">
+                <div>
+                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Live Work Gallery</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Our Repair, CCTV &amp; PC Videos</h3>
+                    <p class="font-bengali text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ডানদিকে স্লাইড করে আমাদের কাজের ভিডিওগুলো দেখুন →</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                    <button id="vidAllBtn" onclick="filterVideos('all', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm">All (0)</button>
+                    <button onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Mobile</button>
+                    <button onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">CCTV</button>
+                    <button onclick="filterVideos('pc', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Computer</button>
+                </div>
+            </div>
+
+            <div id="videoSlider" data-aos="fade-up" data-aos-delay="100" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="py-8 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2" data-aos="fade-up">
+                <div>
+                    <div class="text-amber-600 dark:text-amber-500 text-xs font-bold mb-1"><i class="fa-brands fa-google mr-1"></i> 5.0 OUT OF 5 STARS</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Sonamura Customers Say</h3>
+                </div>
+            </div>
+            <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- Slot Booking System -->
+        <section id="slot-booking" class="py-8 px-4 max-w-5xl mx-auto" data-aos="fade-up">
+            <div id="contact" class="card-3d rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div>
+                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Book Your Slot</span>
+                    <h3 id="contactBrand" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 mb-2.5">Mobile Mart - Sonamura</h3>
+                    <p class="font-bengali text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                        মোবাইল, কম্পিউটার, ল্যাপটপ, হার্ডওয়্যার, সফটওয়্যার, CCTV বা ওয়েব/অ্যাপ সার্ভিসের জন্য আপনার সুবিধাজনক তারিখ ও সময় সিলেক্ট করে স্লট বুক করুন।
                     </p>
-
-                    <div class="space-y-3.5 text-xs sm:text-sm">
+                    <div class="space-y-3.5 text-sm">
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#C81E1E] flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-gray-900 dark:text-white">Address</div>
-                                <div class="text-gray-600 dark:text-gray-400">Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura - 799131</div>
+                                <div class="font-bold text-slate-900 dark:text-white">Address</div>
+                                <div id="contactAddress" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura - 799131</div>
                             </div>
                         </div>
-
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-600 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-gray-900 dark:text-white">Phone & WhatsApp</div>
-                                <a href="tel:+916909998882" class="text-gray-800 dark:text-gray-300 hover:text-rose-600 font-semibold">+91 69099 98882</a>
+                                <div class="font-bold text-slate-900 dark:text-white">Phone &amp; WhatsApp</div>
+                                <a id="contactPhoneLink" href="tel:+916909998882" class="font-semibold text-slate-800 dark:text-slate-200 hover:text-[#C81E1E]"><span id="contactPhone">+91 69099 98882</span></a>
                             </div>
                         </div>
-
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-500/15 text-blue-600 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-map-location-dot"></i>
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-gray-900 dark:text-white">Google Business Profile</div>
-                                <a href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="text-rose-600 dark:text-rose-400 underline font-medium">Open in Google Maps →</a>
+                                <div class="font-bold text-slate-900 dark:text-white">Shop Timing</div>
+                                <div class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">10:00 AM – 8:30 PM (Daily)</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Instant WhatsApp Form -->
-                <div data-aos="fade-up" class="bg-white dark:bg-[#090D16] p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                    <h4 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1">Instant Quote / Service Booking</h4>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Fill details to send a direct message to our WhatsApp.</p>
+                <form id="bookingForm" onsubmit="submitSlotBooking(event)" class="bg-slate-50 dark:bg-[#10141C] p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                    <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-[#C81E1E]"></i> Online Slot Booking
+                    </h4>
 
-                    <form onsubmit="sendWhatsApp(event)" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Your Name</label>
-                            <input type="text" id="custName" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-rose-500">
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
+                            <input type="text" id="custName" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
                         </div>
-
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Select Service</label>
-                            <select id="serviceType" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-rose-500">
-                                <option value="Mobile Spare Parts (Display/Battery/Frame)">Mobile Spare Parts (Display, Battery, Frame, Mic, Speaker)</option>
-                                <option value="FRP / Screen Unlock">FRP Unlock / Screen Password Unlock</option>
-                                <option value="iPhone Software / Unavailable Fix">iPhone Software / iPhone Unavailable / Password Fix</option>
-                                <option value="CCTV Camera Installation & Servicing">CCTV Camera Installation & Servicing</option>
-                                <option value="Computer Build & Servicing">Computer Build & Servicing</option>
-                                <option value="Custom Mobile Skin">Custom Mobile Skin</option>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone Number *</label>
+                            <input type="tel" id="custPhone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Device / Category *</label>
+                            <select id="deviceCategory" required class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
+                                <option value="Mobile">Mobile</option>
+                                <option value="Computer / PC">Computer / PC</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="CCTV Camera">CCTV Camera</option>
+                                <option value="Website Development">Website Development</option>
+                                <option value="Android App Development">Android App Development</option>
                             </select>
                         </div>
-
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Model / Problem Details</label>
-                            <input type="text" id="deviceModel" required placeholder="e.g. iPhone 11 Unavailable / Redmi Display / 4 CCTV" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-rose-500">
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Select Service *</label>
+                            <select id="serviceSelect" required class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Preferred Date *</label>
+                            <input type="date" id="bookingDate" required class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Time Slot *</label>
+                            <select id="timeSlot" required class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
+                                <option value="10:00 AM - 12:00 PM">10:00 AM – 12:00 PM</option>
+                                <option value="12:00 PM - 02:00 PM">12:00 PM – 02:00 PM</option>
+                                <option value="02:00 PM - 04:00 PM">02:00 PM – 04:00 PM</option>
+                                <option value="04:00 PM - 06:00 PM">04:00 PM – 06:00 PM</option>
+                                <option value="06:00 PM - 08:30 PM">06:00 PM – 08:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Model / Problem Details *</label>
+                        <input type="text" id="deviceModel" required placeholder="e.g. HP Laptop Windows install / Display change / 4 CCTV" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
+                    </div>
+
+                    <button type="submit" id="bookSlotBtn" class="w-full py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-3d">
+                        <i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now
+                    </button>
+
+                    <div id="bookingStatus" class="hidden text-xs font-semibold p-3 rounded-lg border"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- INTEGRATED IN-PAGE SERVICE DETAIL VIEW -->
+    <section id="servicePageView" class="hidden pt-20 pb-12 px-4 max-w-4xl mx-auto min-h-[80vh]">
+        <div class="page-enter">
+            <div class="mb-5 flex items-center justify-between gap-3">
+                <button onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                    <i class="fa-solid fa-arrow-left text-[#C81E1E]"></i> Back to All Services
+                </button>
+                <span id="spCategoryBadge" class="px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 text-xs font-bold">Category</span>
+            </div>
+
+            <div id="spHeroCard" class="card-3d rounded-2xl p-6 sm:p-8 mb-6 border-t-4 border-t-[#C81E1E]">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div id="spIconWrap" class="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/40 text-[#C81E1E] dark:text-red-400 flex items-center justify-center text-2xl shrink-0">
+                        <i id="spIcon" class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <div>
+                        <h2 id="spTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Service Title</h2>
+                        <p id="spDesc" class="font-bengali text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+                <div class="lg:col-span-3 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 id="spListLabel" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Available Options &amp; Rates</h3>
+                        <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-arrows-rotate mr-1"></i> Live Rate List</span>
+                    </div>
+
+                    <div id="spItemsList" class="space-y-3"></div>
+
+                    <div id="spEstimateBox" class="hidden p-4 rounded-xl bg-blue-50/80 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/60 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-bold text-blue-900 dark:text-blue-200">Estimated Total Bill</div>
+                            <div id="spSelectedSummary" class="text-[11px] text-blue-700 dark:text-blue-300 mt-0.5">Select options above to calculate estimate</div>
+                        </div>
+                        <div id="spEstimateTotal" class="text-xl font-extrabold text-blue-900 dark:text-white shrink-0">₹0</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 card-3d rounded-2xl p-5">
+                    <form id="spBookingForm" onsubmit="submitServicePageBooking(event)" class="space-y-3">
+                        <div class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                            <i class="fa-solid fa-bolt text-[#C81E1E]"></i>
+                            <span id="spFormHeading">Book This Service</span>
                         </div>
 
-                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Send Enquiry on WhatsApp</span>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
+                            <input type="text" id="spCustName" required placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone Number *</label>
+                            <input type="tel" id="spCustPhone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]">
+                        </div>
+
+                        <div id="spSlotFields" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Preferred Date *</label>
+                                <input type="date" id="spDate" required class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Time Slot *</label>
+                                <select id="spTimeSlot" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]">
+                                    <option value="10:00 AM - 12:00 PM">10:00 AM – 12:00 PM</option>
+                                    <option value="12:00 PM - 02:00 PM">12:00 PM – 02:00 PM</option>
+                                    <option value="02:00 PM - 04:00 PM">02:00 PM – 04:00 PM</option>
+                                    <option value="04:00 PM - 06:00 PM">04:00 PM – 06:00 PM</option>
+                                    <option value="06:00 PM - 08:30 PM">06:00 PM – 08:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Model / Requirement Details *</label>
+                            <textarea id="spDetails" rows="2" required placeholder="Model name, problem or project details..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]"></textarea>
+                        </div>
+
+                        <button type="submit" id="spSubmitBtn" class="w-full py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-3d">
+                            <i class="fa-solid fa-calendar-check"></i> Confirm &amp; Book Now
                         </button>
+                        <button type="button" onclick="sendServicePageWhatsAppDirect()" class="w-full py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-3d-emerald">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp Now
+                        </button>
+
+                        <div id="spBookingStatus" class="hidden text-xs font-semibold p-2.5 rounded-lg border"></div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer with Bottom Dark Mode Toggle -->
-    <footer class="border-t border-gray-200 dark:border-gray-800 py-8 px-4 bg-gray-100 dark:bg-[#090D16] text-center text-xs text-gray-500">
-        <div class="max-w-4xl mx-auto flex flex-col items-center">
-            <p class="text-gray-900 dark:text-gray-200 font-bold text-sm mb-1">Mobile Mart - Sonamura (মোবাইল মার্ট)</p>
-            <p>Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura 799131 • Ph: 6909998882</p>
-
-            <!-- Dark Mode Toggle Button at the Bottom -->
-            <div class="mt-5 mb-3">
-                <button id="themeToggleBtn" onclick="toggleTheme()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-semibold text-xs shadow-md transition active:scale-95">
-                    <i id="themeIcon" class="fa-solid fa-moon"></i>
-                    <span id="themeText">Switch to Dark Mode</span>
-                </button>
-            </div>
-
-            <p class="mt-2">© 2026 D Hossain. All Rights Reserved.</p>
-        </div>
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161B24] py-7 px-4 text-center text-xs text-slate-500 mt-6">
+        <p class="font-bold text-sm text-slate-900 dark:text-white mb-1" id="footerTitle">Mobile Mart - Sonamura</p>
+        <p class="text-slate-500 dark:text-slate-400 mb-3">Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura 799131</p>
+        <p>© 2026 D Hossain. All Rights Reserved.</p>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/916909998882?text=Hello%20Mobile%20Mart%20Sonamura,%20I%20need%20help%20with%20a%20service." target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-4 right-4 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-xl wa-pulse transition transform hover:scale-105">
+    <a id="waFloat" href="https://wa.me/916909998882" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center text-2xl shadow-lg border-2 border-white dark:border-slate-800 transition hover:-translate-y-0.5">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- AOS Script & Custom JS -->
+    <!-- AOS Scroll Animation JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Firebase SDK (Modular v10) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCzZMcvFxYIn7H9DXsV6sJXTI5Ff9SHZVM",
+            authDomain: "mobile-mart-web-722db.firebaseapp.com",
+            projectId: "mobile-mart-web-722db",
+            storageBucket: "mobile-mart-web-722db.firebasestorage.app",
+            messagingSenderId: "658233104061",
+            appId: "1:658233104061:web:1ba76fdf375241c42709d4",
+            measurementId: "G-3MR7BNK02J"
+        };
+
+        let firestoreDb = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            getAnalytics(app);
+            firestoreDb = getFirestore(app);
+            loadLiveCatalogFromFirebase();
+            loadLiveVideosFromFirebase();
+        } catch (err) {
+            console.warn("Firebase init error:", err);
+        }
+
+        async function loadLiveCatalogFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "service_catalog"));
+                if (!snap.empty) {
+                    const liveCatalog = {};
+                    snap.forEach(doc => {
+                        const data = doc.data();
+                        if (data.serviceKey && Array.isArray(data.items)) {
+                            liveCatalog[data.serviceKey] = data.items;
+                        }
+                    });
+                    if (Object.keys(liveCatalog).length > 0) {
+                        window.SERVICE_CATALOG = { ...window.SERVICE_CATALOG, ...liveCatalog };
+                        localStorage.setItem('mm_service_catalog_cache', JSON.stringify(window.SERVICE_CATALOG));
+                    }
+                }
+            } catch (e) {
+                console.warn("Catalog sync skipped:", e.message);
+            }
+        }
+
+        async function loadLiveVideosFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "site_videos"));
+                const liveVids = [];
+                snap.forEach(doc => {
+                    liveVids.push({ id: doc.id, ...doc.data() });
+                });
+                liveVids.sort((a, b) => (b.createdAtLocal || "").localeCompare(a.createdAtLocal || ""));
+                window.setLiveVideos(liveVids);
+            } catch (e) {
+                console.warn("Live video sync error:", e.message);
+            }
+        }
+
+        window.saveBookingToFirebase = async (bookingData) => {
+            if (!firestoreDb) return { synced: false, reason: "offline" };
+            try {
+                const docRef = await addDoc(collection(firestoreDb, "slot_bookings"), {
+                    ...bookingData,
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+                return { synced: true, id: docRef.id };
+            } catch (e) {
+                console.error("Firebase save error:", e);
+                return { synced: false, reason: e.message };
+            }
+        };
+    </script>
+
     <script>
         AOS.init({
-            duration: 650,
-            once: true,
+            duration: 600,
+            once: false,
+            mirror: true,
             offset: 40
         });
 
-        // Default Light Mode, toggleable from bottom button
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const iconEl = document.getElementById('themeIcon');
-            const textEl = document.getElementById('themeText');
+        function applyAutoTheme() {
+            const savedManual = localStorage.getItem('mm_theme_manual');
+            const hour = new Date().getHours();
+            const isNight = hour >= 18 || hour < 6;
+            const useDark = savedManual ? savedManual === 'dark' : isNight;
+            document.documentElement.classList.toggle('dark', useDark);
+            updateThemeButton(useDark);
+        }
 
-            if (htmlEl.classList.contains('dark')) {
-                htmlEl.classList.remove('dark');
-                iconEl.className = 'fa-solid fa-moon';
-                textEl.textContent = 'Switch to Dark Mode';
-                localStorage.setItem('mm_theme', 'light');
-            } else {
-                htmlEl.classList.add('dark');
-                iconEl.className = 'fa-solid fa-sun text-amber-500';
-                textEl.textContent = 'Switch to Light Mode';
-                localStorage.setItem('mm_theme', 'dark');
+        function updateThemeButton(isDark) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (icon && text) {
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-sm';
+                text.textContent = isDark ? 'Light' : 'Dark';
             }
         }
 
-        // 1. Play only ONE video at a time
-        const allVideos = document.querySelectorAll('.work-vid');
-        allVideos.forEach(vid => {
-            vid.addEventListener('play', () => {
-                allVideos.forEach(other => {
-                    if (other !== vid && !other.paused) {
-                        other.pause();
-                    }
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('mm_theme_manual', isDark ? 'dark' : 'light');
+            updateThemeButton(isDark);
+        }
+
+        const DEFAULT_CATALOG = {
+            spare_parts: [
+                { name: "Android Display Replacement (Combo)", price: 1200, unit: "onwards", stock: "In Stock", note: "Original & TFT options available" },
+                { name: "Battery Replacement", price: 650, unit: "onwards", stock: "In Stock", note: "6-month warranty on select brands" },
+                { name: "Charging Port / Board Fix", price: 350, unit: "onwards", stock: "In Stock", note: "Fast charging support" },
+                { name: "Speaker / Mic / Middle Frame", price: 300, unit: "onwards", stock: "In Stock", note: "Same-day fitting" }
+            ],
+            frp_unlock: [
+                { name: "Pattern / PIN / Password Reset", price: 250, unit: "per phone", stock: "Available", note: "Android all brands" },
+                { name: "Google FRP Lock Bypass (Samsung / Vivo / Oppo / Realme / Mi)", price: 350, unit: "onwards", stock: "Available", note: "Safe & quick unlock" },
+                { name: "MDM / Demo / Network Unlock", price: 500, unit: "onwards", stock: "Available", note: "Depends on model & security patch" },
+                { name: "iPhone Unavailable / Passcode Fix", price: 800, unit: "onwards", stock: "Available", note: "iTunes restore & software fix" }
+            ],
+            cctv: [
+                { name: "2MP HD Dome Camera (Indoor)", price: 1450, unit: "per pc", stock: "In Stock", note: "CP Plus / Hikvision" },
+                { name: "2MP HD Bullet Camera (Outdoor Night Vision)", price: 1650, unit: "per pc", stock: "In Stock", note: "Weatherproof IP66" },
+                { name: "Wi-Fi Smart Rotating Camera (360°)", price: 2400, unit: "per pc", stock: "In Stock", note: "2-way audio & mobile live view" },
+                { name: "4-Channel DVR + 500GB HDD Setup", price: 5800, unit: "set", stock: "In Stock", note: "With power supply & connectors" },
+                { name: "CCTV Camera Installation Charge", price: 450, unit: "per camera", stock: "Available", note: "Cable extra as per meter" }
+            ],
+            pc_build: [
+                { name: "Basic Office & Shop PC Build", price: 16500, unit: "package", stock: "Available", note: "Dual/Quad Core, 8GB RAM, 256GB SSD" },
+                { name: "Performance Home / Study PC Build", price: 24500, unit: "package", stock: "Available", note: "i5, 8GB RAM, 512GB NVMe SSD" },
+                { name: "SSD Upgrade (256GB) + OS Setup", price: 2100, unit: "package", stock: "In Stock", note: "Make old PC up to 5x faster" },
+                { name: "RAM Upgrade (8GB DDR4)", price: 1950, unit: "per pc", stock: "In Stock", note: "Desktop / Laptop" }
+            ],
+            laptop_hw: [
+                { name: "Laptop Display / Screen Change", price: 3200, unit: "onwards", stock: "In Stock", note: "HD / Full HD panels" },
+                { name: "Laptop Keyboard Replacement", price: 850, unit: "onwards", stock: "In Stock", note: "HP, Dell, Lenovo, Asus, Acer" },
+                { name: "Laptop Battery Replacement", price: 1600, unit: "onwards", stock: "In Stock", note: "Compatible & OEM options" },
+                { name: "General Service, Dust Clean & Thermal Paste", price: 500, unit: "fixed", stock: "Available", note: "Solves overheating issues" }
+            ],
+            computer_sw: [
+                { name: "Windows 10 / 11 Fresh Install + Drivers", price: 350, unit: "fixed", stock: "Available", note: "With basic utilities" },
+                { name: "MS Office & Essential Software Pack", price: 250, unit: "fixed", stock: "Available", note: "Office, PDF, Browser, Antivirus" },
+                { name: "Virus Cleanup & Speed Optimization", price: 300, unit: "fixed", stock: "Available", note: "No data loss" },
+                { name: "Deleted Data Recovery (HDD / Pen Drive)", price: 600, unit: "onwards", stock: "Available", note: "Depends on drive condition" }
+            ],
+            web_dev: [
+                { name: "Business / Shop Portfolio Website", price: 4999, unit: "starting", stock: "Open", note: "Mobile responsive + WhatsApp button" },
+                { name: "Dynamic Website with Admin Panel & Firebase", price: 9999, unit: "starting", stock: "Open", note: "Manage products, prices & bookings" },
+                { name: "School / Clinic / Booking Portal", price: 12500, unit: "starting", stock: "Open", note: "Custom forms, PDF & reports" }
+            ],
+            app_dev: [
+                { name: "Android WebView App (Website to App)", price: 2999, unit: "starting", stock: "Open", note: "Splash screen, pull-to-refresh & APK" },
+                { name: "Custom Business / Billing Android App", price: 8999, unit: "starting", stock: "Open", note: "Firebase connected & Play Store ready" }
+            ],
+            mobile_skin: [
+                { name: "Matte / Carbon Fiber Back Skin", price: 150, unit: "per phone", stock: "In Stock", note: "Scratch protection & premium grip" },
+                { name: "3D Embossed / Anime / Luxury Texture Skin", price: 220, unit: "per phone", stock: "In Stock", note: "Precision cut for all models" },
+                { name: "Custom Photo Wrap Skin", price: 280, unit: "per phone", stock: "Available", note: "Print your own photo or logo" },
+                { name: "Full Body + Side Edge Wrap", price: 300, unit: "per phone", stock: "In Stock", note: "Complete device wrap" }
+            ]
+        };
+
+        window.SERVICE_CATALOG = JSON.parse(localStorage.getItem('mm_service_catalog_cache')) || DEFAULT_CATALOG;
+
+        const DEFAULT_DATA = {
+            settings: {
+                brandName: "Mobile Mart",
+                brandSub: "মোবাইল মার্ট • সোনামুড়া",
+                phone: "6909998882",
+                address: "Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura - 799131",
+                heroBadge: "Google Rated • Sonamura's #1 Tech Hub",
+                mapUrl: "https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA"
+            },
+            services: [
+                { key: "spare_parts", icon: "fa-solid fa-mobile-screen", category: "Mobile", group: "Mobile", tag: "Original Parts", accent: "red", span: "lg:col-span-2", borderCls: "border-t-4 border-t-[#C81E1E] hover:border-[#C81E1E]", iconBg: "bg-red-50 dark:bg-red-900/25 text-[#C81E1E] dark:text-red-400 border-red-200 dark:border-red-800/50", btnCls: "text-[#C81E1E] dark:text-red-400", btnText: "Check Parts & Book", title: "Mobile Spare Parts Replacement", desc: "এখানে মোবাইলের সমস্ত স্পেয়ার পার্টস পরিবর্তন করা হয় — যেমন ডিসপ্লে, ব্যাটারি, মিডিল ফ্রেম, স্পিকার, মাইক্রোফোন, চার্জিং পোর্ট সহ মোবাইলের যাবতীয় পার্টস।" },
+                { key: "frp_unlock", icon: "fa-solid fa-unlock-keyhole", category: "Mobile", group: "Mobile", tag: "Instant Unlock", accent: "amber", span: "", borderCls: "border-t-4 border-t-amber-500 hover:border-amber-500", iconBg: "bg-amber-50 dark:bg-amber-900/25 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/50", btnCls: "text-amber-600 dark:text-amber-400", btnText: "View Unlock Rates", title: "FRP & Screen Unlocking", desc: "যেকোনো ব্র্যান্ডের মোবাইলের প্যাটার্ন, পিন, পাসওয়ার্ড লক এবং রিসেটের পর আটকে যাওয়া Google FRP লক নিরাপদে ও দ্রুত আনলক করা হয়।" },
+                { key: "cctv", icon: "fa-solid fa-video", category: "CCTV Camera", group: "CCTV Camera", tag: "Live Estimate", accent: "blue", span: "", borderCls: "border-t-4 border-t-blue-600 hover:border-blue-600", iconBg: "bg-blue-50 dark:bg-blue-900/25 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/50", btnCls: "text-blue-600 dark:text-blue-400", btnText: "Estimate CCTV Bill", title: "CCTV Installation & Servicing", desc: "বাড়ি, দোকান ও অফিসের নিরাপত্তার জন্য HD ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন, মোবাইলে লাইভ ভিউ সেটআপ এবং পুরনো ক্যামেরার সার্ভিসিং করা হয়।" },
+                { key: "pc_build", icon: "fa-solid fa-desktop", category: "Computer / PC", group: "Computer", tag: "Custom Build", accent: "emerald", span: "", borderCls: "border-t-4 border-t-emerald-600 hover:border-emerald-600", iconBg: "bg-emerald-50 dark:bg-emerald-900/25 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50", btnCls: "text-emerald-600 dark:text-emerald-400", btnText: "View PC Build Rates", title: "Computer Build & Servicing", desc: "অফিস, দোকান বা ব্যক্তিগত কাজের জন্য নতুন কম্পিউটার তৈরি (Custom PC Assemble), Windows ইনস্টল, SSD/RAM আপগ্রেড ও সম্পূর্ণ সার্ভিসিং করা হয়।" },
+                { key: "laptop_hw", icon: "fa-solid fa-laptop-medical", category: "Laptop", group: "Computer", tag: "Chip Level", accent: "indigo", span: "", borderCls: "border-t-4 border-t-indigo-600 hover:border-indigo-600", iconBg: "bg-indigo-50 dark:bg-indigo-900/25 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/50", btnCls: "text-indigo-600 dark:text-indigo-400", btnText: "Check Repair Rates", title: "Laptop & Computer Hardware Repair", desc: "ল্যাপটপ ও ডেস্কটপের হার্ডওয়্যার রিপেয়ার — মাদারবোর্ড, ডিসপ্লে, কিবোর্ড, ব্যাটারি, চার্জিং জ্যাক এবং হিটিং সমস্যার নির্ভরযোগ্য সমাধান।" },
+                { key: "computer_sw", icon: "fa-solid fa-code", category: "Computer / PC", group: "Computer", tag: "OS & Recovery", accent: "cyan", span: "", borderCls: "border-t-4 border-t-cyan-600 hover:border-cyan-600", iconBg: "bg-cyan-50 dark:bg-cyan-900/25 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800/50", btnCls: "text-cyan-600 dark:text-cyan-400", btnText: "Software Rate List", title: "Computer Software Solutions", desc: "Windows 10/11 ইনস্টল, ড্রাইভার আপডেট, অফিস ও প্রয়োজনীয় সফটওয়্যার সেটআপ, ভাইরাস ক্লিনআপ ও ডেটা রিকভারি সেবা দেওয়া হয়।" },
+                { key: "web_dev", icon: "fa-solid fa-globe", category: "Website Development", group: "Development", tag: "Custom Web", accent: "violet", span: "", borderCls: "border-t-4 border-t-violet-600 hover:border-violet-600", iconBg: "bg-violet-50 dark:bg-violet-900/25 text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-800/50", btnCls: "text-violet-600 dark:text-violet-400", btnText: "Contact Developer", title: "Website Development", desc: "ব্যবসা, দোকান, স্কুল বা পোর্টফোলিওর জন্য আধুনিক, মোবাইল-ফ্রেন্ডলি ও ফাস্ট রেসপন্সিভ ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট করা হয়।" },
+                { key: "app_dev", icon: "fa-brands fa-android", category: "Android App Development", group: "Development", tag: "Play Store Ready", accent: "teal", span: "", borderCls: "border-t-4 border-t-teal-600 hover:border-teal-600", iconBg: "bg-teal-50 dark:bg-teal-900/25 text-teal-600 dark:text-teal-400 border-teal-200 dark:border-teal-800/50", btnCls: "text-teal-600 dark:text-teal-400", btnText: "Contact Developer", title: "Android App Development", desc: "আপনার ব্যবসা বা সার্ভিসের জন্য কাস্টম অ্যান্ড্রয়েড মোবাইল অ্যাপ তৈরি, ওয়েবভিউ অ্যাপ ও ফায়ারবেস কানেকশন সেটআপ করা হয়।" },
+                { key: "mobile_skin", icon: "fa-solid fa-wand-magic-sparkles", category: "Mobile", group: "Mobile", tag: "3D & Photo Wrap", accent: "rose", span: "lg:col-span-2", borderCls: "border-t-4 border-t-rose-500 hover:border-rose-500", iconBg: "bg-rose-50 dark:bg-rose-900/25 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800/50", btnCls: "text-rose-600 dark:text-rose-400", btnText: "Explore Skin Styles", title: "Custom Mobile Skins", desc: "যেকোনো মডেলের মোবাইলের জন্য প্রিমিয়াম কোয়ালিটির কাস্টম ব্যাক স্কিন, টেক্সচার ও ফটো র‍্যাপ আমাদের দোকানে পাওয়া যায়।" }
+            ],
+            videos: [],
+            reviews: [
+                { name: "Hachina Begam", text: "Best repairing shop at Sonamura. Very quick and reliable service!" },
+                { name: "Romen Hossain", text: "Best service in Sonamura. Amar mone hoi Sonamurar sob cheye valo mobile repair shop." },
+                { name: "Jahidul Islam", text: "Best experience! Friendly behavior and genuine solution for mobile problems." }
+            ]
+        };
+
+        const db = DEFAULT_DATA;
+        let currentCat = 'all';
+        let currentServiceGroup = 'all';
+        let activePageService = null;
+        let selectedEstimateItems = [];
+
+        const todayStr = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('bookingDate');
+        if (dateInput) { dateInput.min = todayStr; dateInput.value = todayStr; }
+        const spDateInput = document.getElementById('spDate');
+        if (spDateInput) { spDateInput.min = todayStr; spDateInput.value = todayStr; }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+        }
+
+        function toggleSearchBar() {
+            const bar = document.getElementById('headerSearchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('globalSearchHeader').focus();
+            }
+        }
+
+        function showSuggestions(show) {
+            const sug = document.getElementById('quickSuggestions');
+            if (sug) sug.classList.toggle('hidden', !show);
+        }
+
+        function applyHeaderSearch(term) {
+            document.getElementById('globalSearchHeader').value = term;
+            showHomePage();
+            handleSearch(term);
+        }
+
+        function showHomePage(e, fromPopState = false) {
+            if (e) e.preventDefault();
+            const servicePage = document.getElementById('servicePageView');
+            const homeView = document.getElementById('homeView');
+            const wasServiceOpen = !servicePage.classList.contains('hidden');
+
+            servicePage.classList.add('hidden');
+            homeView.classList.remove('hidden');
+
+            if (!fromPopState && wasServiceOpen && window.history.state && window.history.state.page === 'service') {
+                window.history.back();
+                return;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => AOS.refresh(), 80);
+        }
+
+        function navigateHomeSection(selector) {
+            document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            if (window.history.state && window.history.state.page === 'service') {
+                window.history.replaceState({ page: 'home' }, '', window.location.pathname + window.location.search + selector);
+            }
+            setTimeout(() => {
+                const el = document.querySelector(selector);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                AOS.refresh();
+            }, 60);
+        }
+
+        function filterServiceCategory(group, btn) {
+            currentServiceGroup = group;
+            document.querySelectorAll('.svc-tab').forEach(b => {
+                b.className = 'svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition';
+            });
+            btn.className = 'svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition';
+            renderServices(document.getElementById('globalSearchHeader').value || '');
+        }
+
+        function renderServices(filter = '') {
+            const q = filter.toLowerCase();
+            const list = db.services.filter(s => {
+                const matchGroup = currentServiceGroup === 'all' || s.group === currentServiceGroup;
+                const matchSearch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q);
+                return matchGroup && matchSearch;
+            });
+
+            document.getElementById('servicesGrid').innerHTML = list.map((s, idx) => {
+                const spanCls = currentServiceGroup === 'all' && !q ? (s.span || '') : '';
+                return `
+                <div data-aos="fade-up" data-aos-delay="${(idx % 6) * 50}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-3d ${s.borderCls} p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3.5">
+                            <div class="w-12 h-12 rounded-xl border flex items-center justify-center text-xl group-hover:scale-105 transition ${s.iconBg}">
+                                <i class="${s.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 text-[10px] font-bold tracking-wide uppercase">${s.tag || s.group}</span>
+                        </div>
+                        <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-1.5 transition">${s.title}</h4>
+                        <p class="font-bengali text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${s.desc}</p>
+                    </div>
+                    <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-bold flex items-center gap-1.5 ${s.btnCls}">
+                            ${s.btnText || 'View Details'} <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition"></i>
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-semibold">${s.group}</span>
+                    </div>
+                </div>
+            `;
+            }).join('') || `<p class="col-span-full text-center text-slate-500 text-sm">কোনো সার্ভিস পাওয়া যায়নি।</p>`;
+
+            document.getElementById('serviceSelect').innerHTML = db.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+            setTimeout(() => AOS.refresh(), 50);
+        }
+
+        function openServicePage(serviceKey) {
+            const svc = db.services.find(s => s.key === serviceKey);
+            if (!svc) return;
+            activePageService = svc;
+            selectedEstimateItems = [];
+
+            document.getElementById('spCategoryBadge').textContent = svc.tag || svc.category;
+            document.getElementById('spIcon').className = svc.icon;
+            document.getElementById('spIconWrap').className = `w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl shrink-0 ${svc.iconBg}`;
+            document.getElementById('spHeroCard').className = `card-3d rounded-2xl p-6 sm:p-8 mb-6 ${svc.borderCls}`;
+            document.getElementById('spTitle').textContent = svc.title;
+            document.getElementById('spDesc').textContent = svc.desc;
+            document.getElementById('spFormHeading').textContent = svc.group === 'Development' ? 'Contact Developer / Inquiry' : `Book ${svc.category} Service`;
+            document.getElementById('spListLabel').textContent = svc.key === 'cctv'
+                ? 'Select CCTV Items to Estimate Bill'
+                : (svc.key === 'mobile_skin' ? 'Available Mobile Skin Types & Rates' : 'Available Options & Rates');
+            document.getElementById('spBookingStatus').classList.add('hidden');
+
+            const isDev = svc.group === 'Development';
+            document.getElementById('spSlotFields').classList.toggle('hidden', isDev);
+            document.getElementById('spDate').required = !isDev;
+
+            const items = (window.SERVICE_CATALOG && window.SERVICE_CATALOG[serviceKey]) || [];
+            const isEstimateMode = serviceKey === 'cctv' || serviceKey === 'pc_build';
+            document.getElementById('spEstimateBox').classList.toggle('hidden', !isEstimateMode);
+
+            document.getElementById('spItemsList').innerHTML = items.map((item, idx) => `
+                <label class="flex items-start justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 hover:border-[#C81E1E] cursor-pointer shadow-sm transition">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C81E1E] sp-item-check" data-idx="${idx}" onchange="updateServicePageEstimate()">
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${item.name}</div>
+                            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.note || ''}</div>
+                            <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">${item.stock || 'Available'}</span>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-sm sm:text-base font-extrabold text-[#C81E1E] dark:text-red-400">₹${Number(item.price).toLocaleString('en-IN')}</div>
+                        <div class="text-[10px] text-slate-400">${item.unit || ''}</div>
+                    </div>
+                </label>
+            `).join('') || `<p class="text-xs text-slate-500">কোনো রেট আইটেম পাওয়া যায়নি। সরাসরি ডানপাশে আপনার রিকোয়ারমেন্ট লিখুন।</p>`;
+
+            updateServicePageEstimate();
+
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('servicePageView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (!window.history.state || window.history.state.page !== 'service' || window.history.state.key !== serviceKey) {
+                window.history.pushState({ page: 'service', key: serviceKey }, '', '#service-' + serviceKey);
+            }
+        }
+
+        function updateServicePageEstimate() {
+            if (!activePageService) return;
+            const items = (window.SERVICE_CATALOG && window.SERVICE_CATALOG[activePageService.key]) || [];
+            const checks = document.querySelectorAll('.sp-item-check:checked');
+            selectedEstimateItems = [];
+            let total = 0;
+
+            checks.forEach(c => {
+                const it = items[Number(c.dataset.idx)];
+                if (it) {
+                    selectedEstimateItems.push(it);
+                    total += Number(it.price) || 0;
+                }
+            });
+
+            document.getElementById('spEstimateTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('spSelectedSummary').textContent = selectedEstimateItems.length
+                ? selectedEstimateItems.map(i => i.name).join(', ')
+                : 'Select options above to calculate estimate';
+
+            const detailsInput = document.getElementById('spDetails');
+            if (selectedEstimateItems.length && !detailsInput.value.trim()) {
+                detailsInput.placeholder = `Selected: ${selectedEstimateItems.map(i => i.name).join(', ')}`;
+            }
+        }
+
+        function getServicePageBookingPayload() {
+            const itemsText = selectedEstimateItems.map(i => `${i.name} (₹${i.price})`).join(', ');
+            const totalEst = selectedEstimateItems.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+            return {
+                name: document.getElementById('spCustName').value.trim(),
+                phone: document.getElementById('spCustPhone').value.trim(),
+                category: activePageService ? activePageService.category : 'General',
+                service: activePageService ? activePageService.title : 'Service',
+                selectedItems: itemsText || 'None selected',
+                estimatedAmount: totalEst,
+                date: document.getElementById('spDate').value || todayStr,
+                timeSlot: document.getElementById('spTimeSlot').value,
+                details: document.getElementById('spDetails').value.trim(),
+                source: 'service_page',
+                createdAtLocal: new Date().toISOString()
+            };
+        }
+
+        function sendServicePageWhatsAppDirect() {
+            const p = getServicePageBookingPayload();
+            const waMsg = `Hello *${db.settings.brandName}*!%0A*${encodeURIComponent(p.service)}*%0A*Name:* ${encodeURIComponent(p.name || 'Customer')}%0A*Phone:* ${encodeURIComponent(p.phone || '-')}%0A*Selected:* ${encodeURIComponent(p.selectedItems)}%0A*Estimate:* ₹${p.estimatedAmount}%0A*Details:* ${encodeURIComponent(p.details || '-')}`;
+            window.open(`https://wa.me/91${db.settings.phone}?text=${waMsg}`, '_blank');
+        }
+
+        async function submitServicePageBooking(e) {
+            e.preventDefault();
+            const btn = document.getElementById('spSubmitBtn');
+            const statusBox = document.getElementById('spBookingStatus');
+            const booking = getServicePageBookingPayload();
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving Booking...';
+
+            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
+            localBookings.push(booking);
+            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+
+            if (typeof window.saveBookingToFirebase === 'function') {
+                await window.saveBookingToFirebase(booking);
+            }
+
+            const waMsg = `Hello *${db.settings.brandName}*!%0A*New Booking (${encodeURIComponent(booking.category)})*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Selected:* ${encodeURIComponent(booking.selectedItems)}%0A*Estimate:* ₹${booking.estimatedAmount}%0A*Date:* ${encodeURIComponent(booking.date)} (${encodeURIComponent(booking.timeSlot)})%0A*Details:* ${encodeURIComponent(booking.details)}`;
+
+            statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
+            statusBox.innerHTML = `
+                <div class="mb-1.5"><i class="fa-solid fa-circle-check mr-1"></i> আপনার বুকিং সফল হয়েছে!</div>
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ কনফার্ম করুন →
+                </a>
+            `;
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Confirm &amp; Book Now';
+            document.getElementById('spBookingForm').reset();
+            if (spDateInput) spDateInput.value = todayStr;
+        }
+
+        function getEmbedMediaUrl(url) {
+            if (!url) return null;
+            if (url.includes('instagram.com')) {
+                const match = url.match(/instagram\.com\/(?:reel|p|tv)\/([a-zA-Z0-9_-]+)/);
+                return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : null;
+            }
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                return ytMatch ? `https://www.youtube.com/embed/${ytMatch[1]}` : null;
+            }
+            return null;
+        }
+
+        window.setLiveVideos = (liveVids) => {
+            db.videos = Array.isArray(liveVids) ? liveVids : [];
+            const allBtn = document.getElementById('vidAllBtn');
+            if (allBtn) allBtn.textContent = `All (${db.videos.length})`;
+            renderVideos(document.getElementById('globalSearchHeader')?.value || '');
+        };
+
+        function renderVideos(filter = '') {
+            const q = (filter || '').toLowerCase();
+            const list = db.videos.filter(v =>
+                (currentCat === 'all' || v.cat === currentCat) &&
+                ((v.title || '').toLowerCase().includes(q) || (v.desc || '').toLowerCase().includes(q) || (v.tag || '').toLowerCase().includes(q))
+            );
+            document.getElementById('videoSlider').innerHTML = list.map(v => {
+                const embedUrl = getEmbedMediaUrl(v.url);
+                const mediaHtml = embedUrl
+                    ? `<iframe src="${embedUrl}" class="w-full h-full border-0 bg-black" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+                    : `<video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover"><source src="${v.url}#t=0.5" type="video/mp4"></video>`;
+                return `
+                <div class="snap-start shrink-0 w-[245px] sm:w-[270px] card-3d rounded-xl overflow-hidden flex flex-col">
+                    <div class="relative aspect-[9/16] bg-slate-950">${mediaHtml}</div>
+                    <div class="p-3.5">
+                        <span class="text-[10px] font-bold text-[#C81E1E] dark:text-red-400 uppercase tracking-wider">${v.tag || v.cat || 'Video'}</span>
+                        <h4 class="font-bengali font-bold text-sm text-slate-900 dark:text-white mt-0.5">${v.title || ''}</h4>
+                        <p class="font-bengali text-xs text-slate-500 dark:text-slate-400 mt-1">${v.desc || ''}</p>
+                    </div>
+                </div>`;
+            }).join('') || `<p class="text-slate-500 text-sm py-6">এখনও কোনো ভিডিও যোগ করা হয়নি।</p>`;
+            attachVideoHandlers();
+        }
+
+        function attachVideoHandlers() {
+            const allVideos = document.querySelectorAll('.work-vid');
+            allVideos.forEach(vid => {
+                vid.addEventListener('play', () => {
+                    allVideos.forEach(other => { if (other !== vid && !other.paused) other.pause(); });
                 });
             });
-        });
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
+                });
+            }, { threshold: 0.35 });
+            allVideos.forEach(vid => obs.observe(vid));
+        }
 
-        // 2. Auto-pause playing video when scrolling up/down or swiping out of view
-        const videoObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting && !entry.target.paused) {
-                    entry.target.pause();
-                }
-            });
-        }, {
-            threshold: 0.35 // Pause if less than 35% of the video is visible on screen
-        });
+        function renderReviews() {
+            document.getElementById('reviewsGrid').innerHTML = db.reviews.map((r, idx) => `
+                <div data-aos="fade-up" data-aos-delay="${idx * 80}" class="card-3d p-5 rounded-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white font-bold flex items-center justify-center text-sm">${r.name[0].toUpperCase()}</div>
+                            <div>
+                                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${r.name}</h5>
+                                <span class="text-[11px] text-slate-500">Google Verified Review</span>
+                            </div>
+                        </div>
+                        <span class="text-amber-500 text-xs">★★★★★</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${r.text}"</p>
+                </div>
+            `).join('');
+        }
 
-        allVideos.forEach(vid => videoObserver.observe(vid));
-
-        // 3. Filter videos by category
-        function filterVideos(category, btn) {
-            // Pause any playing video when switching category
-            allVideos.forEach(v => v.pause());
-
-            // Update active button styling
+        function filterVideos(cat, btn) {
+            currentCat = cat;
             document.querySelectorAll('.vid-filter-btn').forEach(b => {
-                b.className = 'vid-filter-btn px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition';
+                b.className = 'vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700';
             });
-            btn.className = 'vid-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white transition';
-
-            // Show/hide cards
-            document.querySelectorAll('.vid-card').forEach(card => {
-                if (category === 'all' || card.dataset.cat === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            // Reset horizontal scroll position to start
-            document.getElementById('videoSlider').scrollTo({ left: 0, behavior: 'smooth' });
+            btn.className = 'vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm';
+            renderVideos(document.getElementById('globalSearchHeader').value || '');
         }
 
-        // Select service and scroll to booking form
-        function selectService(serviceName) {
-            const select = document.getElementById('serviceType');
-            for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value.toLowerCase().includes(serviceName.toLowerCase().split(' ')[0])) {
-                    select.selectedIndex = i;
-                    break;
-                }
-            }
-            document.getElementById('book-repair').scrollIntoView({ behavior: 'smooth' });
+        function handleSearch(val) {
+            renderServices(val);
+            renderVideos(val);
         }
 
-        // Send WhatsApp Enquiry
-        function sendWhatsApp(e) {
+        async function submitSlotBooking(e) {
             e.preventDefault();
-            const name = document.getElementById('custName').value.trim();
-            const service = document.getElementById('serviceType').value;
-            const model = document.getElementById('deviceModel').value.trim();
+            const btn = document.getElementById('bookSlotBtn');
+            const statusBox = document.getElementById('bookingStatus');
 
-            const message = `Hello *Mobile Mart - Sonamura*!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Service Needed:* ${encodeURIComponent(service)}%0A*Model / Details:* ${encodeURIComponent(model)}%0A%0APlease share details & estimated cost.`;
+            const booking = {
+                name: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                category: document.getElementById('deviceCategory').value,
+                service: document.getElementById('serviceSelect').value,
+                date: document.getElementById('bookingDate').value,
+                timeSlot: document.getElementById('timeSlot').value,
+                details: document.getElementById('deviceModel').value.trim(),
+                source: 'main_form',
+                createdAtLocal: new Date().toISOString()
+            };
 
-            window.open(`https://wa.me/916909998882?text=${message}`, '_blank');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Booking Slot...';
+
+            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
+            localBookings.push(booking);
+            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+
+            if (typeof window.saveBookingToFirebase === 'function') {
+                await window.saveBookingToFirebase(booking);
+            }
+
+            const waMsg = `Hello *${db.settings.brandName}*!%0A*New Slot Booking*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Category:* ${encodeURIComponent(booking.category)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Date:* ${encodeURIComponent(booking.date)}%0A*Time Slot:* ${encodeURIComponent(booking.timeSlot)}%0A*Details:* ${encodeURIComponent(booking.details)}`;
+
+            statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
+            statusBox.innerHTML = `
+                <div class="mb-2"><i class="fa-solid fa-circle-check mr-1"></i> আপনার স্লট বুকিং সফল হয়েছে! (${booking.date}, ${booking.timeSlot})</div>
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                    <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp →
+                </a>
+            `;
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now';
+            document.getElementById('bookingForm').reset();
+            if (dateInput) dateInput.value = todayStr;
         }
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.page === 'service' && event.state.key) {
+                openServicePage(event.state.key);
+            } else {
+                showHomePage(null, true);
+            }
+        });
+
+        applyAutoTheme();
+        renderServices();
+        renderVideos();
+        renderReviews();
     </script>
 </body>
 </html>
