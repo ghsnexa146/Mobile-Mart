@@ -72,7 +72,7 @@
             box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
         }
         .card-3d:hover {
-            transform: translateY(-5px) rotateX(1deg);
+            transform: translateY(-4px);
             box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
         }
         .dark .card-3d:hover {
@@ -109,6 +109,15 @@
             box-shadow: 0 1px 0 #065F46;
         }
 
+        .btn-3d-dark {
+            box-shadow: 0 3px 0 #0F172A, 0 6px 12px rgba(15, 23, 42, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-3d-dark:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #0F172A;
+        }
+
         @keyframes fadeSlideIn {
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
@@ -134,22 +143,22 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                <a href="#services" onclick="navigateHomeSection('#services')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Services</a>
-                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">CCTV &amp; PC</a>
-                <a href="#work-videos" onclick="navigateHomeSection('#work-videos')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Work Videos</a>
                 <a href="#reviews" onclick="navigateHomeSection('#reviews')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">5★ Reviews</a>
-                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Book Slot</a>
+                <a href="#services" onclick="navigateHomeSection('#services')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Services</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Work Videos</a>
+                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">CCTV &amp; PC</a>
+                <button type="button" onclick="openBookingPage()" class="px-3.5 py-1.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-xs shadow-sm transition">Book Slot</button>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleSearchBar()" aria-label="Search Services" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
+                <button type="button" onclick="toggleSearchBar()" aria-label="Search Services" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
                     <i class="fa-solid fa-magnifying-glass text-sm"></i>
                 </button>
-                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 text-xs font-bold hover:border-[#C81E1E] transition">
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 text-xs font-bold hover:border-[#C81E1E] transition">
                     <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
                     <span id="themeText" class="hidden sm:inline">Dark</span>
                 </button>
-                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center md:hidden">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center md:hidden">
                     <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
                 </button>
             </div>
@@ -163,22 +172,22 @@
             <div id="quickSuggestions" class="hidden mt-2 p-3 rounded-lg bg-white dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 shadow-md">
                 <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Popular Quick Options:</div>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="applyHeaderSearch('Spare Parts')" class="px-2.5 py-1 rounded bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-300 text-xs font-semibold">Mobile Spare Parts</button>
-                    <button onclick="applyHeaderSearch('FRP')" class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold">FRP Unlock</button>
-                    <button onclick="applyHeaderSearch('CCTV')" class="px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">CCTV Camera</button>
-                    <button onclick="applyHeaderSearch('Laptop')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">Laptop Repair</button>
-                    <button onclick="applyHeaderSearch('Website')" class="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Website Dev</button>
+                    <button type="button" onclick="applyHeaderSearch('Spare Parts')" class="px-2.5 py-1 rounded bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-300 text-xs font-semibold">Mobile Spare Parts</button>
+                    <button type="button" onclick="applyHeaderSearch('FRP')" class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold">FRP Unlock</button>
+                    <button type="button" onclick="applyHeaderSearch('CCTV')" class="px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">CCTV Camera</button>
+                    <button type="button" onclick="applyHeaderSearch('Laptop')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">Laptop Repair</button>
+                    <button type="button" onclick="applyHeaderSearch('Website')" class="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Website Dev</button>
                 </div>
             </div>
         </div>
 
         <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-[#161B24] border-t border-slate-200 dark:border-slate-800 px-4 py-3 shadow-md">
             <nav class="flex flex-col space-y-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <a href="#services" onclick="navigateHomeSection('#services'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Services</a>
-                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">CCTV &amp; PC Solutions</a>
-                <a href="#work-videos" onclick="navigateHomeSection('#work-videos'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Work Videos</a>
                 <a href="#reviews" onclick="navigateHomeSection('#reviews'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">5★ Reviews</a>
-                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Book a Slot</a>
+                <a href="#services" onclick="navigateHomeSection('#services'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Services</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Work Videos</a>
+                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">CCTV &amp; PC Solutions</a>
+                <button type="button" onclick="openBookingPage(); toggleMobileMenu();" class="mt-1 py-2.5 rounded-lg bg-[#C81E1E] text-white font-bold text-center">Book a Slot (New Page)</button>
             </nav>
         </div>
     </header>
@@ -196,29 +205,27 @@
                 Complete <span class="title-accent">Mobile</span>, <span class="title-slate">Computer &amp; Laptop</span> <span class="title-accent">Hardware, Software</span> &amp; CCTV Solutions
             </h2>
 
-            <p id="heroDesc" data-aos="fade-up" data-aos-delay="150" class="font-bengali text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-5 leading-relaxed">
+            <p id="heroDesc" data-aos="fade-up" data-aos-delay="150" class="font-bengali text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed">
                 আমাদের এখানে মোবাইল, কম্পিউটার, ল্যাপটপ ও CCTV সংক্রান্ত সকল ধরনের হার্ডওয়্যার ও সফটওয়্যার সার্ভিসিং, মেরামতি এবং প্রযুক্তিগত সমস্যার নির্ভরযোগ্য সমাধান করা হয়।
             </p>
 
-            <div data-aos="fade-up" data-aos-delay="200" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-                <a href="#slot-booking" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white text-sm font-bold flex items-center justify-center gap-2 btn-3d">
+            <!-- 3 EQUAL-WIDTH ACTION BUTTONS -->
+            <div data-aos="fade-up" data-aos-delay="200" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+                <button type="button" onclick="openBookingPage()" class="w-full py-3.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white text-sm font-bold flex items-center justify-center gap-2 btn-3d">
                     <i class="fa-solid fa-calendar-check text-base"></i>
                     <span>Book a Service Slot</span>
-                </a>
-                <a id="mapLinkHero" href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 btn-3d-neutral">
+                </button>
+                <a id="mapLinkHero" href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 btn-3d-neutral">
                     <i class="fa-solid fa-location-dot text-[#C81E1E]"></i>
                     <span>Get Shop Directions</span>
                 </a>
+                <button type="button" onclick="scrollToVideos()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 btn-3d-dark">
+                    <i class="fa-solid fa-circle-play text-amber-400 text-base"></i>
+                    <span>Watch Work Videos</span>
+                </button>
             </div>
 
-            <div data-aos="fade-up" data-aos-delay="250" class="mt-3.5 flex justify-center">
-                <a id="heroPhoneBtn" href="tel:+916909998882" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
-                    <i class="fa-solid fa-phone-volume text-[#C81E1E]"></i>
-                    <span>Call Now: <span id="heroPhoneText">+91 69099 98882</span></span>
-                </a>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="300" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+            <div data-aos="fade-up" data-aos-delay="250" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-7 pt-5 border-t border-slate-200 dark:border-slate-800">
                 <div class="card-3d p-3 rounded-xl">
                     <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">All Parts</div>
                     <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Display, Battery &amp; Frame</div>
@@ -238,29 +245,61 @@
             </div>
         </section>
 
-        <!-- Core Services Section -->
-        <section id="services" class="pt-4 pb-10 sm:pt-6 sm:pb-12 px-4 max-w-6xl mx-auto">
-            <div class="text-center mb-6" data-aos="fade-up">
+        <!-- MOVED UP: Reviews Horizontal Slider Section (Admin-ready via Firebase 'site_reviews') -->
+        <section id="reviews" class="py-6 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2" data-aos="fade-up">
+                <div>
+                    <div class="text-amber-600 dark:text-amber-500 text-xs font-bold mb-0.5"><i class="fa-brands fa-google mr-1"></i> 5.0 OUT OF 5 STARS • TRUSTED REVIEWS</div>
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Sonamura Customers Say</h3>
+                </div>
+                <p class="font-bengali text-xs text-slate-500 dark:text-slate-400">ডানদিকে স্লাইড করে আরও রিভিউ দেখুন →</p>
+            </div>
+            <div id="reviewsSlider" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
+        </section>
+
+        <!-- Core Services Section (Interleaved & Varied Layout) -->
+        <section id="services" class="pt-4 pb-6 sm:pt-6 sm:pb-8 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-5" data-aos="fade-up">
                 <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">What We Do</span>
                 <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Expert Services</h3>
                 <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-                    যেকোনো সার্ভিসে ক্লিক করলে সরাসরি আলাদা পেজে রেট তালিকা, এস্টিমেট বিল ও বুকিং অপশন ওপেন হবে
+                    যেকোনো সার্ভিসে ক্লিক করলে আলাদা পেজে রেট তালিকা, এস্টিমেট বিল ও বুকিং অপশন ওপেন হবে
                 </p>
             </div>
 
             <div data-aos="fade-up" data-aos-delay="50" class="flex flex-wrap justify-center gap-2 mb-6">
-                <button onclick="filterServiceCategory('all', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition">All Services</button>
-                <button onclick="filterServiceCategory('Mobile', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Mobile</button>
-                <button onclick="filterServiceCategory('CCTV Camera', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">CCTV</button>
-                <button onclick="filterServiceCategory('Computer', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">PC &amp; Laptop</button>
-                <button onclick="filterServiceCategory('Development', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Web &amp; App Dev</button>
+                <button type="button" onclick="filterServiceCategory('all', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition">All Services</button>
+                <button type="button" onclick="filterServiceCategory('Mobile', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Mobile</button>
+                <button type="button" onclick="filterServiceCategory('CCTV Camera', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">CCTV</button>
+                <button type="button" onclick="filterServiceCategory('Computer', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">PC &amp; Laptop</button>
+                <button type="button" onclick="filterServiceCategory('Development', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Web &amp; App Dev</button>
             </div>
 
-            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            <!-- Top Featured Services Grid (first 4 items) -->
+            <div id="servicesGridTop" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- Work Videos Section Placed Between Services for Dynamic Visual Rhythm -->
+        <section id="work-videos" class="py-7 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3" data-aos="fade-up">
+                <div>
+                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Live Work Gallery</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Repair, CCTV &amp; PC Videos</h3>
+                    <p class="font-bengali text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">ডানদিকে স্লাইড করে আমাদের কাজের ভিডিওগুলো দেখুন →</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                    <button type="button" id="vidAllBtn" onclick="filterVideos('all', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm">All (0)</button>
+                    <button type="button" onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Mobile</button>
+                    <button type="button" onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">CCTV</button>
+                    <button type="button" onclick="filterVideos('pc', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Computer</button>
+                </div>
+            </div>
+
+            <div id="videoSlider" data-aos="fade-up" data-aos-delay="100" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
         </section>
 
         <!-- Highlight Banner: CCTV & Computer Solutions -->
-        <section id="special-solutions" class="py-8 sm:py-10 px-4 max-w-6xl mx-auto">
+        <section id="special-solutions" class="py-6 sm:py-8 px-4 max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div data-aos="fade-up" data-aos-delay="50" class="card-3d border-t-4 border-t-blue-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                     <div>
@@ -275,7 +314,7 @@
                             <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> DVR/NVR, hard disk, cable &amp; power supply servicing</li>
                         </ul>
                     </div>
-                    <button onclick="openServicePage('cctv')" class="w-fit px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                    <button type="button" onclick="openServicePage('cctv')" class="w-fit px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
                         <i class="fa-solid fa-file-invoice-dollar"></i> Estimate CCTV Bill
                     </button>
                 </div>
@@ -293,46 +332,51 @@
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Windows, Software installation &amp; No-Display repair</li>
                         </ul>
                     </div>
-                    <button onclick="openServicePage('pc_build')" class="w-fit px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                    <button type="button" onclick="openServicePage('pc_build')" class="w-fit px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
                         <i class="fa-solid fa-calculator"></i> View PC Rates &amp; Book
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Work Videos Section (Live from Admin Panel via Firebase) -->
-        <section id="work-videos" class="py-8 px-4 max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3" data-aos="fade-up">
-                <div>
-                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Live Work Gallery</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Our Repair, CCTV &amp; PC Videos</h3>
-                    <p class="font-bengali text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ডানদিকে স্লাইড করে আমাদের কাজের ভিডিওগুলো দেখুন →</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                    <button id="vidAllBtn" onclick="filterVideos('all', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm">All (0)</button>
-                    <button onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Mobile</button>
-                    <button onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">CCTV</button>
-                    <button onclick="filterVideos('pc', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Computer</button>
-                </div>
-            </div>
-
-            <div id="videoSlider" data-aos="fade-up" data-aos-delay="100" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
+        <!-- Remaining Specialized Services Grid -->
+        <section id="more-services" class="pt-2 pb-10 px-4 max-w-6xl mx-auto">
+            <div id="servicesGridBottom" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
-        <!-- Reviews Section -->
-        <section id="reviews" class="py-8 px-4 max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2" data-aos="fade-up">
-                <div>
-                    <div class="text-amber-600 dark:text-amber-500 text-xs font-bold mb-1"><i class="fa-brands fa-google mr-1"></i> 5.0 OUT OF 5 STARS</div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Sonamura Customers Say</h3>
+        <!-- Compact Slot Booking CTA Strip -->
+        <section class="py-6 px-4 max-w-5xl mx-auto" data-aos="fade-up">
+            <div class="card-3d rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 border-l-4 border-l-[#C81E1E]">
+                <div class="text-center md:text-left">
+                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Fast &amp; Easy Appointment</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Need a Repair or Service Today?</h3>
+                    <p class="font-bengali text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        লাইন ছাড়া দ্রুত সার্ভিস পেতে আপনার সুবিধাজনক তারিখ ও সময় বেছে অনলাইনে স্লট বুক করুন।
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+                    <button type="button" onclick="openBookingPage()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-3d">
+                        <i class="fa-solid fa-calendar-check"></i> Open Booking Page
+                    </button>
+                    <a href="tel:+916909998882" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 btn-3d-neutral">
+                        <i class="fa-solid fa-phone text-[#C81E1E]"></i> +91 69099 98882
+                    </a>
                 </div>
             </div>
-            <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
+    </main>
 
-        <!-- Slot Booking System -->
-        <section id="slot-booking" class="py-8 px-4 max-w-5xl mx-auto" data-aos="fade-up">
-            <div id="contact" class="card-3d rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    <!-- DEDICATED IN-PAGE ONLINE SLOT BOOKING VIEW -->
+    <section id="bookingPageView" class="hidden pt-20 pb-12 px-4 max-w-5xl mx-auto min-h-[82vh]">
+        <div class="page-enter">
+            <div class="mb-5 flex items-center justify-between gap-3">
+                <button type="button" onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                    <i class="fa-solid fa-arrow-left text-[#C81E1E]"></i> Back to Home
+                </button>
+                <span class="px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 text-xs font-bold">Online Slot Booking</span>
+            </div>
+
+            <div class="card-3d rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 <div>
                     <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Book Your Slot</span>
                     <h3 id="contactBrand" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 mb-2.5">Mobile Mart - Sonamura</h3>
@@ -370,7 +414,7 @@
                     </div>
                 </div>
 
-                <form id="bookingForm" onsubmit="submitSlotBooking(event)" class="bg-slate-50 dark:bg-[#10141C] p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                <form id="bookingForm" novalidate onsubmit="return submitSlotBooking(event)" class="bg-slate-50 dark:bg-[#10141C] p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
                     <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fa-solid fa-calendar-check text-[#C81E1E]"></i> Online Slot Booking
                     </h4>
@@ -429,18 +473,21 @@
                     <button type="submit" id="bookSlotBtn" class="w-full py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-3d">
                         <i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now
                     </button>
+                    <button type="button" onclick="sendMainBookingWhatsAppDirect()" class="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 btn-3d-emerald">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Direct
+                    </button>
 
                     <div id="bookingStatus" class="hidden text-xs font-semibold p-3 rounded-lg border"></div>
                 </form>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
     <!-- INTEGRATED IN-PAGE SERVICE DETAIL VIEW -->
     <section id="servicePageView" class="hidden pt-20 pb-12 px-4 max-w-4xl mx-auto min-h-[80vh]">
         <div class="page-enter">
             <div class="mb-5 flex items-center justify-between gap-3">
-                <button onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                <button type="button" onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
                     <i class="fa-solid fa-arrow-left text-[#C81E1E]"></i> Back to All Services
                 </button>
                 <span id="spCategoryBadge" class="px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 text-xs font-bold">Category</span>
@@ -477,7 +524,7 @@
                 </div>
 
                 <div class="lg:col-span-2 card-3d rounded-2xl p-5">
-                    <form id="spBookingForm" onsubmit="submitServicePageBooking(event)" class="space-y-3">
+                    <form id="spBookingForm" novalidate onsubmit="return submitServicePageBooking(event)" class="space-y-3">
                         <div class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                             <i class="fa-solid fa-bolt text-[#C81E1E]"></i>
                             <span id="spFormHeading">Book This Service</span>
@@ -536,7 +583,7 @@
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a id="waFloat" href="https://wa.me/916909998882" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center text-2xl shadow-lg border-2 border-white dark:border-slate-800 transition hover:-translate-y-0.5">
+    <a id="waFloat" href="https://wa.me/916909998882" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center text-2xl shadow-lg border-2 border-white dark:border-slate-800 transition hover:-translate-y-0.5">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -566,6 +613,7 @@
             firestoreDb = getFirestore(app);
             loadLiveCatalogFromFirebase();
             loadLiveVideosFromFirebase();
+            loadLiveReviewsFromFirebase();
         } catch (err) {
             console.warn("Firebase init error:", err);
         }
@@ -607,6 +655,25 @@
             }
         }
 
+        // Admin-ready live reviews sync from Firestore 'site_reviews'
+        async function loadLiveReviewsFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "site_reviews"));
+                if (!snap.empty) {
+                    const liveReviews = [];
+                    snap.forEach(doc => {
+                        liveReviews.push({ id: doc.id, ...doc.data() });
+                    });
+                    if (liveReviews.length > 0) {
+                        window.setLiveReviews(liveReviews);
+                    }
+                }
+            } catch (e) {
+                console.warn("Live reviews sync skipped:", e.message);
+            }
+        }
+
         window.saveBookingToFirebase = async (bookingData) => {
             if (!firestoreDb) return { synced: false, reason: "offline" };
             try {
@@ -624,12 +691,14 @@
     </script>
 
     <script>
-        AOS.init({
-            duration: 600,
-            once: false,
-            mirror: true,
-            offset: 40
-        });
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 550,
+                once: false,
+                mirror: true,
+                offset: 30
+            });
+        }
 
         function applyAutoTheme() {
             const savedManual = localStorage.getItem('mm_theme_manual');
@@ -734,9 +803,9 @@
             ],
             videos: [],
             reviews: [
-                { name: "Hachina Begam", text: "Best repairing shop at Sonamura. Very quick and reliable service!" },
-                { name: "Romen Hossain", text: "Best service in Sonamura. Amar mone hoi Sonamurar sob cheye valo mobile repair shop." },
-                { name: "Jahidul Islam", text: "Best experience! Friendly behavior and genuine solution for mobile problems." }
+                { name: "Hachina Begam", rating: 5, text: "Best repairing shop at Sonamura. Very quick and reliable service!" },
+                { name: "Romen Hossain", rating: 5, text: "Best service in Sonamura. Amar mone hoi Sonamurar sob cheye valo mobile repair shop." },
+                { name: "Jahidul Islam", rating: 5, text: "Best experience! Friendly behavior and genuine solution for mobile problems." }
             ]
         };
 
@@ -778,34 +847,58 @@
             handleSearch(term);
         }
 
+        function scrollToVideos() {
+            document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            setTimeout(() => {
+                const el = document.getElementById('work-videos');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+
         function showHomePage(e, fromPopState = false) {
             if (e) e.preventDefault();
             const servicePage = document.getElementById('servicePageView');
+            const bookingPage = document.getElementById('bookingPageView');
             const homeView = document.getElementById('homeView');
-            const wasServiceOpen = !servicePage.classList.contains('hidden');
+            const wasSubOpen = !servicePage.classList.contains('hidden') || !bookingPage.classList.contains('hidden');
 
             servicePage.classList.add('hidden');
+            bookingPage.classList.add('hidden');
             homeView.classList.remove('hidden');
 
-            if (!fromPopState && wasServiceOpen && window.history.state && window.history.state.page === 'service') {
+            if (!fromPopState && wasSubOpen && window.history.state && (window.history.state.page === 'service' || window.history.state.page === 'booking')) {
                 window.history.back();
                 return;
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => AOS.refresh(), 80);
+            if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 80);
+        }
+
+        function openBookingPage() {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.remove('hidden');
+            document.getElementById('bookingStatus').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!window.history.state || window.history.state.page !== 'booking') {
+                window.history.pushState({ page: 'booking' }, '', '#book-slot');
+            }
         }
 
         function navigateHomeSection(selector) {
             document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
             document.getElementById('homeView').classList.remove('hidden');
-            if (window.history.state && window.history.state.page === 'service') {
+            if (window.history.state && (window.history.state.page === 'service' || window.history.state.page === 'booking')) {
                 window.history.replaceState({ page: 'home' }, '', window.location.pathname + window.location.search + selector);
             }
             setTimeout(() => {
                 const el = document.querySelector(selector);
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
-                AOS.refresh();
+                if (typeof AOS !== 'undefined') AOS.refresh();
             }, 60);
         }
 
@@ -818,18 +911,10 @@
             renderServices(document.getElementById('globalSearchHeader').value || '');
         }
 
-        function renderServices(filter = '') {
-            const q = filter.toLowerCase();
-            const list = db.services.filter(s => {
-                const matchGroup = currentServiceGroup === 'all' || s.group === currentServiceGroup;
-                const matchSearch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q);
-                return matchGroup && matchSearch;
-            });
-
-            document.getElementById('servicesGrid').innerHTML = list.map((s, idx) => {
-                const spanCls = currentServiceGroup === 'all' && !q ? (s.span || '') : '';
-                return `
-                <div data-aos="fade-up" data-aos-delay="${(idx % 6) * 50}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-3d ${s.borderCls} p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
+        function buildServiceCard(s, idx, allowSpan) {
+            const spanCls = allowSpan ? (s.span || '') : '';
+            return `
+                <div data-aos="fade-up" data-aos-delay="${(idx % 4) * 50}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-3d ${s.borderCls} p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
                     <div>
                         <div class="flex items-start justify-between gap-2 mb-3.5">
                             <div class="w-12 h-12 rounded-xl border flex items-center justify-center text-xl group-hover:scale-105 transition ${s.iconBg}">
@@ -848,10 +933,38 @@
                     </div>
                 </div>
             `;
-            }).join('') || `<p class="col-span-full text-center text-slate-500 text-sm">কোনো সার্ভিস পাওয়া যায়নি।</p>`;
+        }
 
-            document.getElementById('serviceSelect').innerHTML = db.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
-            setTimeout(() => AOS.refresh(), 50);
+        function renderServices(filter = '') {
+            const q = (filter || '').toLowerCase();
+            const list = db.services.filter(s => {
+                const matchGroup = currentServiceGroup === 'all' || s.group === currentServiceGroup;
+                const matchSearch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q);
+                return matchGroup && matchSearch;
+            });
+
+            const allowSpan = currentServiceGroup === 'all' && !q;
+            const topContainer = document.getElementById('servicesGridTop');
+            const bottomContainer = document.getElementById('servicesGridBottom');
+
+            if (list.length === 0) {
+                topContainer.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-4">কোনো সার্ভিস পাওয়া যায়নি।</p>`;
+                bottomContainer.innerHTML = '';
+            } else if (!allowSpan) {
+                topContainer.innerHTML = list.map((s, idx) => buildServiceCard(s, idx, false)).join('');
+                bottomContainer.innerHTML = '';
+            } else {
+                const topList = list.slice(0, 4);
+                const bottomList = list.slice(4);
+                topContainer.innerHTML = topList.map((s, idx) => buildServiceCard(s, idx, true)).join('');
+                bottomContainer.innerHTML = bottomList.map((s, idx) => buildServiceCard(s, idx, true)).join('');
+            }
+
+            const serviceSelect = document.getElementById('serviceSelect');
+            if (serviceSelect) {
+                serviceSelect.innerHTML = db.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+            }
+            if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 50);
         }
 
         function openServicePage(serviceKey) {
@@ -900,6 +1013,7 @@
             updateServicePageEstimate();
 
             document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
             document.getElementById('servicePageView').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -934,19 +1048,29 @@
             }
         }
 
+        function openWhatsAppUrl(url) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
         function getServicePageBookingPayload() {
             const itemsText = selectedEstimateItems.map(i => `${i.name} (₹${i.price})`).join(', ');
             const totalEst = selectedEstimateItems.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
             return {
-                name: document.getElementById('spCustName').value.trim(),
-                phone: document.getElementById('spCustPhone').value.trim(),
+                name: (document.getElementById('spCustName')?.value || '').trim(),
+                phone: (document.getElementById('spCustPhone')?.value || '').trim(),
                 category: activePageService ? activePageService.category : 'General',
                 service: activePageService ? activePageService.title : 'Service',
                 selectedItems: itemsText || 'None selected',
                 estimatedAmount: totalEst,
-                date: document.getElementById('spDate').value || todayStr,
-                timeSlot: document.getElementById('spTimeSlot').value,
-                details: document.getElementById('spDetails').value.trim(),
+                date: (document.getElementById('spDate')?.value) || todayStr,
+                timeSlot: (document.getElementById('spTimeSlot')?.value) || '10:00 AM - 12:00 PM',
+                details: (document.getElementById('spDetails')?.value || '').trim(),
                 source: 'service_page',
                 createdAtLocal: new Date().toISOString()
             };
@@ -955,24 +1079,49 @@
         function sendServicePageWhatsAppDirect() {
             const p = getServicePageBookingPayload();
             const waMsg = `Hello *${db.settings.brandName}*!%0A*${encodeURIComponent(p.service)}*%0A*Name:* ${encodeURIComponent(p.name || 'Customer')}%0A*Phone:* ${encodeURIComponent(p.phone || '-')}%0A*Selected:* ${encodeURIComponent(p.selectedItems)}%0A*Estimate:* ₹${p.estimatedAmount}%0A*Details:* ${encodeURIComponent(p.details || '-')}`;
-            window.open(`https://wa.me/91${db.settings.phone}?text=${waMsg}`, '_blank');
+            openWhatsAppUrl(`https://wa.me/91${db.settings.phone}?text=${waMsg}`);
+        }
+
+        function sendMainBookingWhatsAppDirect() {
+            const name = (document.getElementById('custName')?.value || '').trim() || 'Customer';
+            const phone = (document.getElementById('custPhone')?.value || '').trim() || '-';
+            const category = document.getElementById('deviceCategory')?.value || 'General';
+            const service = document.getElementById('serviceSelect')?.value || 'Service';
+            const date = document.getElementById('bookingDate')?.value || todayStr;
+            const timeSlot = document.getElementById('timeSlot')?.value || '';
+            const details = (document.getElementById('deviceModel')?.value || '').trim() || '-';
+            const waMsg = `Hello *${db.settings.brandName}*!%0A*New Slot Booking*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Category:* ${encodeURIComponent(category)}%0A*Service:* ${encodeURIComponent(service)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time Slot:* ${encodeURIComponent(timeSlot)}%0A*Details:* ${encodeURIComponent(details)}`;
+            openWhatsAppUrl(`https://wa.me/91${db.settings.phone}?text=${waMsg}`);
         }
 
         async function submitServicePageBooking(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const btn = document.getElementById('spSubmitBtn');
             const statusBox = document.getElementById('spBookingStatus');
             const booking = getServicePageBookingPayload();
 
+            if (!booking.name || !booking.phone) {
+                statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 block';
+                statusBox.textContent = 'দয়া করে আপনার নাম এবং ফোন নম্বর লিখুন।';
+                return false;
+            }
+
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving Booking...';
 
-            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
-            localBookings.push(booking);
-            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+            try {
+                const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
+                localBookings.push(booking);
+                localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
 
-            if (typeof window.saveBookingToFirebase === 'function') {
-                await window.saveBookingToFirebase(booking);
+                if (typeof window.saveBookingToFirebase === 'function') {
+                    await Promise.race([
+                        window.saveBookingToFirebase(booking),
+                        new Promise(res => setTimeout(res, 4500))
+                    ]);
+                }
+            } catch (err) {
+                console.warn('Booking save warning:', err);
             }
 
             const waMsg = `Hello *${db.settings.brandName}*!%0A*New Booking (${encodeURIComponent(booking.category)})*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Selected:* ${encodeURIComponent(booking.selectedItems)}%0A*Estimate:* ₹${booking.estimatedAmount}%0A*Date:* ${encodeURIComponent(booking.date)} (${encodeURIComponent(booking.timeSlot)})%0A*Details:* ${encodeURIComponent(booking.details)}`;
@@ -980,7 +1129,7 @@
             statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
             statusBox.innerHTML = `
                 <div class="mb-1.5"><i class="fa-solid fa-circle-check mr-1"></i> আপনার বুকিং সফল হয়েছে!</div>
-                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ কনফার্ম করুন →
                 </a>
             `;
@@ -989,6 +1138,7 @@
             btn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Confirm &amp; Book Now';
             document.getElementById('spBookingForm').reset();
             if (spDateInput) spDateInput.value = todayStr;
+            return false;
         }
 
         function getEmbedMediaUrl(url) {
@@ -1009,6 +1159,13 @@
             const allBtn = document.getElementById('vidAllBtn');
             if (allBtn) allBtn.textContent = `All (${db.videos.length})`;
             renderVideos(document.getElementById('globalSearchHeader')?.value || '');
+        };
+
+        window.setLiveReviews = (liveReviews) => {
+            if (Array.isArray(liveReviews) && liveReviews.length > 0) {
+                db.reviews = liveReviews;
+                renderReviews();
+            }
         };
 
         function renderVideos(filter = '') {
@@ -1042,30 +1199,37 @@
                     allVideos.forEach(other => { if (other !== vid && !other.paused) other.pause(); });
                 });
             });
-            const obs = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
-                });
-            }, { threshold: 0.35 });
-            allVideos.forEach(vid => obs.observe(vid));
+            if (typeof IntersectionObserver !== 'undefined') {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
+                    });
+                }, { threshold: 0.35 });
+                allVideos.forEach(vid => obs.observe(vid));
+            }
         }
 
         function renderReviews() {
-            document.getElementById('reviewsGrid').innerHTML = db.reviews.map((r, idx) => `
-                <div data-aos="fade-up" data-aos-delay="${idx * 80}" class="card-3d p-5 rounded-xl">
+            const container = document.getElementById('reviewsSlider');
+            if (!container) return;
+            container.innerHTML = db.reviews.map((r, idx) => {
+                const name = r.name || 'Customer';
+                const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+                return `
+                <div class="snap-start shrink-0 w-[280px] sm:w-[340px] card-3d p-5 rounded-xl flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white font-bold flex items-center justify-center text-sm">${r.name[0].toUpperCase()}</div>
+                            <div class="w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white font-bold flex items-center justify-center text-sm">${name[0].toUpperCase()}</div>
                             <div>
-                                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${r.name}</h5>
+                                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${name}</h5>
                                 <span class="text-[11px] text-slate-500">Google Verified Review</span>
                             </div>
                         </div>
-                        <span class="text-amber-500 text-xs">★★★★★</span>
+                        <span class="text-amber-500 text-xs tracking-tighter">${stars}</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${r.text}"</p>
-                </div>
-            `).join('');
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${r.text || ''}"</p>
+                </div>`;
+            }).join('');
         }
 
         function filterVideos(cat, btn) {
@@ -1083,31 +1247,44 @@
         }
 
         async function submitSlotBooking(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const btn = document.getElementById('bookSlotBtn');
             const statusBox = document.getElementById('bookingStatus');
 
             const booking = {
-                name: document.getElementById('custName').value.trim(),
-                phone: document.getElementById('custPhone').value.trim(),
-                category: document.getElementById('deviceCategory').value,
-                service: document.getElementById('serviceSelect').value,
-                date: document.getElementById('bookingDate').value,
-                timeSlot: document.getElementById('timeSlot').value,
-                details: document.getElementById('deviceModel').value.trim(),
+                name: (document.getElementById('custName')?.value || '').trim(),
+                phone: (document.getElementById('custPhone')?.value || '').trim(),
+                category: document.getElementById('deviceCategory')?.value || 'General',
+                service: document.getElementById('serviceSelect')?.value || 'Service',
+                date: document.getElementById('bookingDate')?.value || todayStr,
+                timeSlot: document.getElementById('timeSlot')?.value || '10:00 AM - 12:00 PM',
+                details: (document.getElementById('deviceModel')?.value || '').trim(),
                 source: 'main_form',
                 createdAtLocal: new Date().toISOString()
             };
 
+            if (!booking.name || !booking.phone) {
+                statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 block';
+                statusBox.textContent = 'দয়া করে আপনার নাম এবং ফোন নম্বর লিখুন।';
+                return false;
+            }
+
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Booking Slot...';
 
-            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
-            localBookings.push(booking);
-            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+            try {
+                const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
+                localBookings.push(booking);
+                localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
 
-            if (typeof window.saveBookingToFirebase === 'function') {
-                await window.saveBookingToFirebase(booking);
+                if (typeof window.saveBookingToFirebase === 'function') {
+                    await Promise.race([
+                        window.saveBookingToFirebase(booking),
+                        new Promise(res => setTimeout(res, 4500))
+                    ]);
+                }
+            } catch (err) {
+                console.warn('Slot booking warning:', err);
             }
 
             const waMsg = `Hello *${db.settings.brandName}*!%0A*New Slot Booking*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Category:* ${encodeURIComponent(booking.category)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Date:* ${encodeURIComponent(booking.date)}%0A*Time Slot:* ${encodeURIComponent(booking.timeSlot)}%0A*Details:* ${encodeURIComponent(booking.details)}`;
@@ -1115,7 +1292,7 @@
             statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
             statusBox.innerHTML = `
                 <div class="mb-2"><i class="fa-solid fa-circle-check mr-1"></i> আপনার স্লট বুকিং সফল হয়েছে! (${booking.date}, ${booking.timeSlot})</div>
-                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
                     <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp →
                 </a>
             `;
@@ -1124,11 +1301,14 @@
             btn.innerHTML = '<i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now';
             document.getElementById('bookingForm').reset();
             if (dateInput) dateInput.value = todayStr;
+            return false;
         }
 
         window.addEventListener('popstate', (event) => {
             if (event.state && event.state.page === 'service' && event.state.key) {
                 openServicePage(event.state.key);
+            } else if (event.state && event.state.page === 'booking') {
+                openBookingPage();
             } else {
                 showHomePage(null, true);
             }
