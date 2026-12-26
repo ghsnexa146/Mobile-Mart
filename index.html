@@ -3,11 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mobile Mart - Sonamura | Mobile, Computer, Laptop, Hardware, Software & CCTV Solutions</title>
-    <!-- Google Fonts -->
+    
+    <!-- SEO Meta Tags -->
+    <title>Mobile Mart - Sonamura | Mobile, Computer, Laptop, Hardware, Software &amp; CCTV Solutions</title>
+    <meta name="description" content="Mobile Mart Sonamura (Sonamura Mobile Mart) - Best mobile repair, spare parts replacement, FRP unlock, laptop &amp; computer hardware/software servicing, custom PC build, CCTV camera installation, and web/app development in Sonamura, Sepahijala, Tripura.">
+    <meta name="keywords" content="Sonamura Mobile Mart, Mobile Mart Sonamura, Mobile Mart, Sonamura mobile repair shop, Sonamura CCTV camera installation, Sonamura computer repair, laptop repair Sonamura, FRP unlock Sonamura, mobile spare parts Sonamura, Tripura tech hub, D Hossain">
+    <meta name="author" content="D Hossain - Mobile Mart Sonamura">
+    <meta name="robots" content="index, follow">
+    
+    <!-- PWA / Mobile App Meta Tags -->
+    <meta name="theme-color" content="#C81E1E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mobile Mart">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:title" content="Mobile Mart - Sonamura | Complete Tech Solutions">
+    <meta property="og:description" content="Sonamura's #1 trusted hub for Mobile, Computer, Laptop, Hardware, Software &amp; CCTV solutions.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts (English Only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- AOS Scroll Animation CSS -->
@@ -21,13 +41,11 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        bengali: ['"Hind Siliguri"', 'sans-serif'],
                     },
                     colors: {
                         brand: {
                             primary: '#C81E1E',
                             primaryHover: '#A81818',
-                            accent: '#E11D48',
                             slateDark: '#111827',
                             surface: '#FFFFFF',
                             muted: '#F3F4F6'
@@ -38,12 +56,27 @@
         }
     </script>
     <style>
+        /* Disable text selection & copying across the entire website */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        /* Allow typing inside form inputs & textareas */
+        input, textarea, select {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+
         html, body {
             max-width: 100%;
             overflow-x: hidden;
             margin: 0;
             padding: 0;
-            perspective: 1200px;
             background-color: #F4F5F7;
         }
         .dark body {
@@ -57,99 +90,159 @@
         .title-slate { color: #334155; }
         .dark .title-slate { color: #CBD5E1; }
 
-        .card-3d {
+        /* Clean, human-crafted card style (NO AI-like colored top/left borders) */
+        .card-pro {
             background-color: #FFFFFF;
             border: 1px solid #E2E6EC;
-            border-bottom: 3px solid #CBD2DC;
-            box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
-            transform-style: preserve-3d;
-            transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.25s ease, border-color 0.25s ease;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        .dark .card-3d {
+        .dark .card-pro {
             background-color: #161B24;
             border: 1px solid #262E3B;
-            border-bottom: 3px solid #0B0E14;
-            box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
         }
-        .card-3d:hover {
-            transform: translateY(-5px) rotateX(1deg);
-            box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
+        .card-pro:hover {
+            transform: translateY(-3px);
+            border-color: #CBD5E1;
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
         }
-        .dark .card-3d:hover {
-            box-shadow: 0 16px 28px -6px rgba(0, 0, 0, 0.6);
+        .dark .card-pro:hover {
+            border-color: #374151;
+            box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.5);
         }
 
-        .btn-3d {
-            box-shadow: 0 3px 0 #8F1515, 0 6px 12px rgba(15, 23, 42, 0.12);
+        .btn-primary {
+            box-shadow: 0 2px 6px rgba(200, 30, 30, 0.22);
             transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
-        .btn-3d:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #8F1515, 0 2px 4px rgba(15, 23, 42, 0.1);
+        .btn-primary:active {
+            transform: translateY(1px);
         }
 
-        .btn-3d-neutral {
-            box-shadow: 0 3px 0 #CBD2DC, 0 4px 10px rgba(15, 23, 42, 0.06);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        .btn-neutral {
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
         }
-        .dark .btn-3d-neutral {
-            box-shadow: 0 3px 0 #090C11, 0 4px 10px rgba(0, 0, 0, 0.35);
-        }
-        .btn-3d-neutral:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #CBD2DC;
-        }
-
-        .btn-3d-emerald {
-            box-shadow: 0 3px 0 #065F46, 0 6px 12px rgba(5, 150, 105, 0.18);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .btn-3d-emerald:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #065F46;
+        .btn-neutral:active {
+            transform: translateY(1px);
         }
 
         @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .page-enter {
-            animation: fadeSlideIn 0.25s ease forwards;
+            animation: fadeSlideIn 0.22s ease forwards;
+        }
+
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: toastSlide 0.25s ease forwards;
+        }
+
+        /* Back to top visibility */
+        #backToTopBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* True viewport-fixed modal overlay (always visible right in front of the user, never stuck in scroll middle) */
+        .modal-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background-color: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            overflow-y: auto;
+        }
+        .modal-overlay.hidden {
+            display: none !important;
+        }
+        .modal-panel {
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+            animation: fadeSlideIn 0.2s ease forwards;
         }
     </style>
+
+    <!-- Local Business Structured Data (SEO for Google Search) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Mobile Mart - Sonamura",
+      "alternateName": "Sonamura Mobile Mart",
+      "description": "Complete Mobile, Computer, Laptop, Hardware, Software & CCTV Solutions in Sonamura, Sepahijala, Tripura.",
+      "telephone": "+916909998882",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Near UCO Bank, Office Road",
+        "addressLocality": "Sonamura",
+        "addressRegion": "Tripura",
+        "postalCode": "799131",
+        "addressCountry": "IN"
+      },
+      "openingHours": "Mo-Su 10:00-20:30"
+    }
+    </script>
 </head>
-<body class="text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300">
+<body class="text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+
+    <!-- Offline / Online Status Banner -->
+    <div id="networkBanner" class="hidden fixed top-16 left-0 right-0 z-40 px-4 py-2 text-center text-xs font-bold shadow-md transition-all"></div>
 
     <!-- Header -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#161B24]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <a href="#" onclick="showHomePage(event)" class="flex items-center gap-2.5 min-w-0 shrink-0">
                 <div class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                    <img src="Logo.png" onerror="this.onerror=null; this.src='icon_1.png'; this.parentElement.innerHTML='<span class=\'font-extrabold text-lg text-[#C81E1E]\'>M</span>';" alt="Mobile Mart Logo" class="w-full h-full object-contain p-0.5">
+                    <!-- Smart Logo Loader for GitHub Pages (logo.png / Logo.png / LOGO.png / logo.jpg) -->
+                    <img id="siteLogoImg" src="logo.png" alt="Mobile Mart Sonamura Logo" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div class="truncate">
                     <h1 id="navBrand" class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">Mobile Mart</h1>
-                    <p id="navSub" class="font-bengali text-[11px] text-[#C81E1E] dark:text-red-400 font-semibold truncate">মোবাইল মার্ট • সোনামুড়া</p>
+                    <p id="navSub" class="text-[11px] text-[#C81E1E] dark:text-red-400 font-semibold truncate">Sonamura • Tripura</p>
                 </div>
             </a>
 
             <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                <a href="#services" onclick="navigateHomeSection('#services')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Services</a>
-                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">CCTV &amp; PC</a>
-                <a href="#work-videos" onclick="navigateHomeSection('#work-videos')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Work Videos</a>
                 <a href="#reviews" onclick="navigateHomeSection('#reviews')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">5★ Reviews</a>
-                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Book Slot</a>
+                <a href="#services" onclick="navigateHomeSection('#services')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Services</a>
+                <a href="#social-media-section" onclick="navigateHomeSection('#social-media-section')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Social</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">Work Videos</a>
+                <a href="#faq" onclick="navigateHomeSection('#faq')" class="hover:text-[#C81E1E] dark:hover:text-red-400 transition">FAQ</a>
+                <button type="button" onclick="openBookingPage()" class="px-3.5 py-1.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-xs shadow-sm transition">Book Slot</button>
             </nav>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleSearchBar()" aria-label="Search Services" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Notification Bell Button -->
+                <button type="button" id="notifBellBtn" onclick="openNotificationCenter()" aria-label="Notifications" class="relative w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span id="notifBadgeDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#C81E1E] ring-2 ring-white dark:ring-slate-800"></span>
+                </button>
+                <button type="button" onclick="toggleSearchBar()" aria-label="Search Services" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:text-[#C81E1E] transition">
                     <i class="fa-solid fa-magnifying-glass text-sm"></i>
                 </button>
-                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 text-xs font-bold hover:border-[#C81E1E] transition">
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 text-xs font-bold hover:border-[#C81E1E] transition">
                     <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
                     <span id="themeText" class="hidden sm:inline">Dark</span>
                 </button>
-                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center md:hidden">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center md:hidden">
                     <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
                 </button>
             </div>
@@ -158,27 +251,36 @@
         <div id="headerSearchBar" class="hidden max-w-4xl mx-auto px-4 pb-3">
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input type="text" id="globalSearchHeader" onfocus="showSuggestions(true)" onblur="setTimeout(() => showSuggestions(false), 200)" oninput="handleSearch(this.value)" placeholder="সার্ভিস খুঁজুন (যেমন: Mobile Spare Parts, Laptop, CCTV, App)..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#C81E1E]">
+                <input type="text" id="globalSearchHeader" onfocus="showSuggestions(true)" onblur="setTimeout(() => showSuggestions(false), 200)" oninput="handleSearch(this.value)" placeholder="Search services (e.g., Mobile Spare Parts, Laptop, CCTV, App)..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#C81E1E]">
             </div>
             <div id="quickSuggestions" class="hidden mt-2 p-3 rounded-lg bg-white dark:bg-[#1C222E] border border-slate-200 dark:border-slate-700 shadow-md">
                 <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Popular Quick Options:</div>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="applyHeaderSearch('Spare Parts')" class="px-2.5 py-1 rounded bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-300 text-xs font-semibold">Mobile Spare Parts</button>
-                    <button onclick="applyHeaderSearch('FRP')" class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-semibold">FRP Unlock</button>
-                    <button onclick="applyHeaderSearch('CCTV')" class="px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">CCTV Camera</button>
-                    <button onclick="applyHeaderSearch('Laptop')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">Laptop Repair</button>
-                    <button onclick="applyHeaderSearch('Website')" class="px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Website Dev</button>
+                    <button type="button" onclick="applyHeaderSearch('Spare Parts')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#C81E1E] hover:text-white text-xs font-semibold transition">Mobile Spare Parts</button>
+                    <button type="button" onclick="applyHeaderSearch('FRP')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#C81E1E] hover:text-white text-xs font-semibold transition">FRP Unlock</button>
+                    <button type="button" onclick="applyHeaderSearch('CCTV')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#C81E1E] hover:text-white text-xs font-semibold transition">CCTV Camera</button>
+                    <button type="button" onclick="applyHeaderSearch('Laptop')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#C81E1E] hover:text-white text-xs font-semibold transition">Laptop Repair</button>
+                    <button type="button" onclick="applyHeaderSearch('Website')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#C81E1E] hover:text-white text-xs font-semibold transition">Website Dev</button>
                 </div>
             </div>
         </div>
 
         <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-[#161B24] border-t border-slate-200 dark:border-slate-800 px-4 py-3 shadow-md">
-            <nav class="flex flex-col space-y-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                <a href="#services" onclick="navigateHomeSection('#services'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Services</a>
-                <a href="#special-solutions" onclick="navigateHomeSection('#special-solutions'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">CCTV &amp; PC Solutions</a>
-                <a href="#work-videos" onclick="navigateHomeSection('#work-videos'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Work Videos</a>
+            <nav class="flex flex-col space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
                 <a href="#reviews" onclick="navigateHomeSection('#reviews'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">5★ Reviews</a>
-                <a href="#slot-booking" onclick="navigateHomeSection('#slot-booking'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Book a Slot</a>
+                <a href="#services" onclick="navigateHomeSection('#services'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Services</a>
+                <a href="#social-media-section" onclick="navigateHomeSection('#social-media-section'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Follow Social Media</a>
+                <a href="#work-videos" onclick="navigateHomeSection('#work-videos'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">Work Videos</a>
+                <a href="#faq" onclick="navigateHomeSection('#faq'); toggleMobileMenu();" class="py-1.5 hover:text-[#C81E1E]">FAQ</a>
+                <button type="button" onclick="openBookingPage(); toggleMobileMenu();" class="mt-1 py-2.5 rounded-lg bg-[#C81E1E] text-white font-bold text-center">Book a Slot</button>
+                <div class="pt-2 mt-1 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+                    <button type="button" onclick="openPreferencesModal(); toggleMobileMenu();" class="text-slate-600 dark:text-slate-300 hover:text-[#C81E1E] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders"></i> Cache &amp; Notifications
+                    </button>
+                    <button type="button" onclick="shareWebsite(); toggleMobileMenu();" class="text-slate-600 dark:text-slate-300 hover:text-[#C81E1E] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes"></i> Share
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
@@ -196,148 +298,187 @@
                 Complete <span class="title-accent">Mobile</span>, <span class="title-slate">Computer &amp; Laptop</span> <span class="title-accent">Hardware, Software</span> &amp; CCTV Solutions
             </h2>
 
-            <p id="heroDesc" data-aos="fade-up" data-aos-delay="150" class="font-bengali text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-5 leading-relaxed">
-                আমাদের এখানে মোবাইল, কম্পিউটার, ল্যাপটপ ও CCTV সংক্রান্ত সকল ধরনের হার্ডওয়্যার ও সফটওয়্যার সার্ভিসিং, মেরামতি এবং প্রযুক্তিগত সমস্যার নির্ভরযোগ্য সমাধান করা হয়।
+            <p id="heroDesc" data-aos="fade-up" data-aos-delay="150" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed">
+                Reliable hardware and software servicing, repairing, and complete technical solutions for Mobile, Computer, Laptop, and CCTV systems at Mobile Mart, Sonamura.
             </p>
 
-            <div data-aos="fade-up" data-aos-delay="200" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-                <a href="#slot-booking" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white text-sm font-bold flex items-center justify-center gap-2 btn-3d">
+            <!-- 3 EQUAL-WIDTH ACTION BUTTONS -->
+            <div data-aos="fade-up" data-aos-delay="200" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+                <button type="button" onclick="openBookingPage()" class="w-full py-3.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white text-sm font-bold flex items-center justify-center gap-2 btn-primary">
                     <i class="fa-solid fa-calendar-check text-base"></i>
                     <span>Book a Service Slot</span>
-                </a>
-                <a id="mapLinkHero" href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 btn-3d-neutral">
+                </button>
+                <a id="mapLinkHero" href="https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 hover:border-slate-400 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 btn-neutral">
                     <i class="fa-solid fa-location-dot text-[#C81E1E]"></i>
                     <span>Get Shop Directions</span>
                 </a>
+                <button type="button" onclick="scrollToVideos()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 btn-neutral">
+                    <i class="fa-solid fa-circle-play text-amber-400 text-base"></i>
+                    <span>Watch Work Videos</span>
+                </button>
             </div>
 
-            <div data-aos="fade-up" data-aos-delay="250" class="mt-3.5 flex justify-center">
-                <a id="heroPhoneBtn" href="tel:+916909998882" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
-                    <i class="fa-solid fa-phone-volume text-[#C81E1E]"></i>
-                    <span>Call Now: <span id="heroPhoneText">+91 69099 98882</span></span>
-                </a>
-            </div>
+            <!-- Dynamic Stat Cards Grid (Managed from Admin Panel / Firebase 'stat_cards') -->
+            <div id="statCardsGrid" data-aos="fade-up" data-aos-delay="250" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-7 pt-5 border-t border-slate-200 dark:border-slate-800"></div>
+        </section>
 
-            <div data-aos="fade-up" data-aos-delay="300" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                <div class="card-3d p-3 rounded-xl">
-                    <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">All Parts</div>
-                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Display, Battery &amp; Frame</div>
+        <!-- Reviews Horizontal Slider Section (Admin-ready via Firebase 'site_reviews') -->
+        <section id="reviews" class="py-6 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2" data-aos="fade-up">
+                <div>
+                    <div class="text-amber-600 dark:text-amber-500 text-xs font-bold mb-0.5"><i class="fa-brands fa-google mr-1"></i> 5.0 OUT OF 5 STARS • TRUSTED REVIEWS</div>
+                    <h3 id="reviewsSectionTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Sonamura Customers Say</h3>
                 </div>
-                <div class="card-3d p-3 rounded-xl">
-                    <div class="text-lg sm:text-xl font-extrabold text-[#C81E1E] dark:text-red-400">PC &amp; Laptop</div>
-                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hardware &amp; Software</div>
-                </div>
-                <div class="card-3d p-3 rounded-xl">
-                    <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">HD CCTV</div>
-                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Install &amp; Servicing</div>
-                </div>
-                <div class="card-3d p-3 rounded-xl">
-                    <div class="text-lg sm:text-xl font-extrabold text-[#C81E1E] dark:text-red-400">Web &amp; App</div>
-                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Website &amp; Android Dev</div>
-                </div>
+                <p id="reviewsSectionDesc" class="text-xs text-slate-500 dark:text-slate-400">Swipe right to read more reviews &rarr;</p>
             </div>
+            <div id="reviewsSlider" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
         </section>
 
         <!-- Core Services Section -->
-        <section id="services" class="pt-4 pb-10 sm:pt-6 sm:pb-12 px-4 max-w-6xl mx-auto">
-            <div class="text-center mb-6" data-aos="fade-up">
+        <section id="services" class="pt-4 pb-6 sm:pt-6 sm:pb-8 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-5" data-aos="fade-up">
                 <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">What We Do</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Expert Services</h3>
-                <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-                    যেকোনো সার্ভিসে ক্লিক করলে সরাসরি আলাদা পেজে রেট তালিকা, এস্টিমেট বিল ও বুকিং অপশন ওপেন হবে
+                <h3 id="servicesSectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Expert Services</h3>
+                <p id="servicesSectionDesc" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
+                    Click any service card to view detailed rate lists, estimate your bill, and book a service slot directly.
                 </p>
             </div>
 
             <div data-aos="fade-up" data-aos-delay="50" class="flex flex-wrap justify-center gap-2 mb-6">
-                <button onclick="filterServiceCategory('all', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition">All Services</button>
-                <button onclick="filterServiceCategory('Mobile', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Mobile</button>
-                <button onclick="filterServiceCategory('CCTV Camera', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">CCTV</button>
-                <button onclick="filterServiceCategory('Computer', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">PC &amp; Laptop</button>
-                <button onclick="filterServiceCategory('Development', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Web &amp; App Dev</button>
+                <button type="button" onclick="filterServiceCategory('all', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#C81E1E] text-white border border-[#A81818] shadow-sm transition">All Services</button>
+                <button type="button" onclick="filterServiceCategory('Mobile', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Mobile</button>
+                <button type="button" onclick="filterServiceCategory('CCTV Camera', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">CCTV</button>
+                <button type="button" onclick="filterServiceCategory('Computer', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">PC &amp; Laptop</button>
+                <button type="button" onclick="filterServiceCategory('Development', this)" class="svc-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#C81E1E] transition">Web &amp; App Dev</button>
             </div>
 
-            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            <div id="servicesGridTop" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
-        <!-- Highlight Banner: CCTV & Computer Solutions -->
-        <section id="special-solutions" class="py-8 sm:py-10 px-4 max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div data-aos="fade-up" data-aos-delay="50" class="card-3d border-t-4 border-t-blue-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold">24/7 SECURITY SOLUTIONS</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">CCTV Camera Setup &amp; Repair</h3>
-                        <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
-                            বাড়ি, দোকান বা অফিসের সুরক্ষার জন্য HD Night Vision ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন এবং পুরনো ক্যামেরার যেকোনো সমস্যার সার্ভিসিং করা হয়।
-                        </p>
-                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-5">
-                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> CP Plus, Hikvision &amp; Wi-Fi Smart Cameras</li>
-                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> Watch live footage on your smartphone anywhere</li>
-                            <li><i class="fa-solid fa-check text-blue-600 mr-2"></i> DVR/NVR, hard disk, cable &amp; power supply servicing</li>
-                        </ul>
-                    </div>
-                    <button onclick="openServicePage('cctv')" class="w-fit px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
-                        <i class="fa-solid fa-file-invoice-dollar"></i> Estimate CCTV Bill
-                    </button>
-                </div>
-
-                <div data-aos="fade-up" data-aos-delay="120" class="card-3d border-t-4 border-t-emerald-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold">DESKTOP &amp; LAPTOP CARE</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Computer Build &amp; Servicing</h3>
-                        <p class="font-bengali text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
-                            আপনার বাজেট অনুযায়ী নতুন কম্পিউটার তৈরি (PC Assemble) থেকে শুরু করে পুরনো কম্পিউটার স্লো হয়ে যাওয়া, Windows সেটআপ ও হার্ডওয়্যার-সফটওয়্যার সার্ভিসিং করা হয়।
-                        </p>
-                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-5">
-                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Custom Office, Home &amp; Editing PC Build</li>
-                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Fast SSD &amp; RAM Upgrade for old computers</li>
-                            <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i> Windows, Software installation &amp; No-Display repair</li>
-                        </ul>
-                    </div>
-                    <button onclick="openServicePage('pc_build')" class="w-fit px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
-                        <i class="fa-solid fa-calculator"></i> View PC Rates &amp; Book
-                    </button>
-                </div>
+        <!-- Follow Social Media Section (Supports Instagram, Facebook, Website, TikTok, WhatsApp, Twitter/X, YouTube) -->
+        <!-- Automatically hides completely if all icons are toggled off from Admin Panel -->
+        <section id="social-media-section" class="py-5 px-4 max-w-4xl mx-auto">
+            <div data-aos="fade-up" class="card-pro rounded-2xl p-6 sm:p-7 text-center">
+                <span class="text-[#C81E1E] dark:text-red-400 font-bold text-[11px] uppercase tracking-widest">Stay Connected</span>
+                <h3 id="socialSectionTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1 mb-1.5">Follow Social Media</h3>
+                <p id="socialSectionDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5">Follow Mobile Mart Sonamura for daily repair updates, tech tips, and latest offers.</p>
+                <div id="socialIconsContainer" class="flex flex-wrap items-center justify-center gap-3"></div>
             </div>
         </section>
 
-        <!-- Work Videos Section (Live from Admin Panel via Firebase) -->
-        <section id="work-videos" class="py-8 px-4 max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3" data-aos="fade-up">
+        <!-- Work Videos Section (Live & fully editable title/description from Firebase 'site_videos') -->
+        <section id="work-videos" class="py-7 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3" data-aos="fade-up">
                 <div>
                     <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Live Work Gallery</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Our Repair, CCTV &amp; PC Videos</h3>
-                    <p class="font-bengali text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ডানদিকে স্লাইড করে আমাদের কাজের ভিডিওগুলো দেখুন →</p>
+                    <h3 id="videosSectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Our Repair, CCTV &amp; PC Videos</h3>
+                    <p id="videosSectionDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Swipe right to watch our latest repair and installation videos &rarr;</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                    <button id="vidAllBtn" onclick="filterVideos('all', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm">All (0)</button>
-                    <button onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Mobile</button>
-                    <button onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">CCTV</button>
-                    <button onclick="filterVideos('pc', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Computer</button>
+                    <button type="button" id="vidAllBtn" onclick="filterVideos('all', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white border border-[#A81818] shadow-sm">All (0)</button>
+                    <button type="button" onclick="filterVideos('mobile', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Mobile</button>
+                    <button type="button" onclick="filterVideos('cctv', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">CCTV</button>
+                    <button type="button" onclick="filterVideos('pc', this)" class="vid-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#161B24] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">Computer</button>
                 </div>
             </div>
 
             <div id="videoSlider" data-aos="fade-up" data-aos-delay="100" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
         </section>
 
-        <!-- Reviews Section -->
-        <section id="reviews" class="py-8 px-4 max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2" data-aos="fade-up">
-                <div>
-                    <div class="text-amber-600 dark:text-amber-500 text-xs font-bold mb-1"><i class="fa-brands fa-google mr-1"></i> 5.0 OUT OF 5 STARS</div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">What Sonamura Customers Say</h3>
+        <!-- Highlight Banner: CCTV & Computer Solutions (Clean neutral styling) -->
+        <section id="special-solutions" class="py-6 sm:py-8 px-4 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div data-aos="fade-up" data-aos-delay="50" class="card-pro rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold tracking-wide">24/7 SECURITY SOLUTIONS</span>
+                        <h3 id="cctvBannerTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">CCTV Camera Setup &amp; Repair</h3>
+                        <p id="cctvBannerDesc" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            Professional HD Night Vision &amp; Wi-Fi CCTV camera installation and complete maintenance for homes, shops, and offices in Sonamura.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-6">
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> CP Plus, Hikvision &amp; Wi-Fi Smart Cameras</li>
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> Watch live footage on your smartphone anywhere</li>
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> DVR/NVR, hard disk, cable &amp; power supply servicing</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openServicePage('cctv')" class="w-fit px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-[#C81E1E] dark:bg-slate-800 dark:hover:bg-[#C81E1E] text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Estimate CCTV Bill
+                    </button>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="120" class="card-pro rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold tracking-wide">DESKTOP &amp; LAPTOP CARE</span>
+                        <h3 id="pcBannerTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Computer Build &amp; Servicing</h3>
+                        <p id="pcBannerDesc" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
+                            From custom PC builds tailored to your budget to speed upgrades, Windows setup, and hardware-software servicing for slow or faulty computers.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-6">
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> Custom Office, Home &amp; Editing PC Build</li>
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> Fast SSD &amp; RAM Upgrade for old computers</li>
+                            <li><i class="fa-solid fa-check text-[#C81E1E] mr-2"></i> Windows, Software installation &amp; No-Display repair</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openServicePage('pc_build')" class="w-fit px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-[#C81E1E] dark:bg-slate-800 dark:hover:bg-[#C81E1E] text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> View PC Rates &amp; Book
+                    </button>
                 </div>
             </div>
-            <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- Slot Booking System -->
-        <section id="slot-booking" class="py-8 px-4 max-w-5xl mx-auto" data-aos="fade-up">
-            <div id="contact" class="card-3d rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <!-- Remaining Specialized Services Grid -->
+        <section id="more-services" class="pt-2 pb-6 px-4 max-w-6xl mx-auto">
+            <div id="servicesGridBottom" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- Frequently Asked Questions (FAQ) Section (Admin-editable via Firebase 'site_faqs') -->
+        <section id="faq" class="py-8 px-4 max-w-4xl mx-auto" data-aos="fade-up">
+            <div class="text-center mb-6">
+                <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Help &amp; Information</span>
+                <h3 id="faqSectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Frequently Asked Questions</h3>
+                <p id="faqSectionDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Quick answers about our repair times, warranties, and online booking.</p>
+            </div>
+            <div id="faqList" class="space-y-3"></div>
+        </section>
+
+        <!-- Compact Slot Booking CTA Strip (No colored left border) -->
+        <section class="py-6 px-4 max-w-5xl mx-auto" data-aos="fade-up">
+            <div class="card-pro rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="text-center md:text-left">
+                    <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Fast &amp; Easy Appointment</span>
+                    <h3 id="ctaTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Need a Repair or Service Today?</h3>
+                    <p id="ctaDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Skip the queue and get faster service by booking your preferred date and time slot online.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+                    <button type="button" onclick="openBookingPage()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-primary">
+                        <i class="fa-solid fa-calendar-check"></i> Open Booking Page
+                    </button>
+                    <a id="ctaPhoneLink" href="tel:+916909998882" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 hover:border-slate-400 text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 btn-neutral">
+                        <i class="fa-solid fa-phone text-[#C81E1E]"></i> <span id="ctaPhoneText">+91 69099 98882</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- DEDICATED IN-PAGE ONLINE SLOT BOOKING VIEW -->
+    <section id="bookingPageView" class="hidden pt-20 pb-12 px-4 max-w-5xl mx-auto min-h-[82vh]">
+        <div class="page-enter">
+            <div class="mb-5 flex items-center justify-between gap-3">
+                <button type="button" onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                    <i class="fa-solid fa-arrow-left text-[#C81E1E]"></i> Back to Home
+                </button>
+                <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Online Slot Booking</span>
+            </div>
+
+            <div class="card-pro rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 <div>
                     <span class="text-[#C81E1E] dark:text-red-400 font-bold text-xs uppercase tracking-widest">Book Your Slot</span>
                     <h3 id="contactBrand" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 mb-2.5">Mobile Mart - Sonamura</h3>
-                    <p class="font-bengali text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
-                        মোবাইল, কম্পিউটার, ল্যাপটপ, হার্ডওয়্যার, সফটওয়্যার, CCTV বা ওয়েব/অ্যাপ সার্ভিসের জন্য আপনার সুবিধাজনক তারিখ ও সময় সিলেক্ট করে স্লট বুক করুন।
+                    <p id="contactDesc" class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                        Select your preferred date and time slot for Mobile, Computer, Laptop, Hardware, Software, CCTV, or Web/App development services.
                     </p>
                     <div class="space-y-3.5 text-sm">
                         <div class="flex items-start gap-3">
@@ -350,7 +491,7 @@
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-600 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
@@ -359,18 +500,26 @@
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
                                 <div class="font-bold text-slate-900 dark:text-white">Shop Timing</div>
-                                <div class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">10:00 AM – 8:30 PM (Daily)</div>
+                                <div id="contactTiming" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">10:00 AM – 8:30 PM (Daily)</div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- My Recent Bookings -->
+                    <div id="myBookingsBox" class="hidden mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock-rotate-left text-[#C81E1E]"></i> Your Recent Bookings
+                        </h5>
+                        <div id="myBookingsList" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar"></div>
+                    </div>
                 </div>
 
-                <form id="bookingForm" onsubmit="submitSlotBooking(event)" class="bg-slate-50 dark:bg-[#10141C] p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                <form id="bookingForm" novalidate onsubmit="return submitSlotBooking(event)" class="bg-slate-50 dark:bg-[#10141C] p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
                     <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fa-solid fa-calendar-check text-[#C81E1E]"></i> Online Slot Booking
                     </h4>
@@ -426,34 +575,37 @@
                         <input type="text" id="deviceModel" required placeholder="e.g. HP Laptop Windows install / Display change / 4 CCTV" class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#161B24] border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-[#C81E1E]">
                     </div>
 
-                    <button type="submit" id="bookSlotBtn" class="w-full py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-3d">
+                    <button type="submit" id="bookSlotBtn" class="w-full py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-sm flex items-center justify-center gap-2 btn-primary">
                         <i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now
+                    </button>
+                    <button type="button" onclick="sendMainBookingWhatsAppDirect()" class="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 btn-neutral">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Direct
                     </button>
 
                     <div id="bookingStatus" class="hidden text-xs font-semibold p-3 rounded-lg border"></div>
                 </form>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
     <!-- INTEGRATED IN-PAGE SERVICE DETAIL VIEW -->
     <section id="servicePageView" class="hidden pt-20 pb-12 px-4 max-w-4xl mx-auto min-h-[80vh]">
         <div class="page-enter">
             <div class="mb-5 flex items-center justify-between gap-3">
-                <button onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
+                <button type="button" onclick="showHomePage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold shadow-sm hover:border-[#C81E1E] transition">
                     <i class="fa-solid fa-arrow-left text-[#C81E1E]"></i> Back to All Services
                 </button>
-                <span id="spCategoryBadge" class="px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 text-xs font-bold">Category</span>
+                <span id="spCategoryBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Category</span>
             </div>
 
-            <div id="spHeroCard" class="card-3d rounded-2xl p-6 sm:p-8 mb-6 border-t-4 border-t-[#C81E1E]">
+            <div id="spHeroCard" class="card-pro rounded-2xl p-6 sm:p-8 mb-6">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div id="spIconWrap" class="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/40 text-[#C81E1E] dark:text-red-400 flex items-center justify-center text-2xl shrink-0">
+                    <div id="spIconWrap" class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#C81E1E] dark:text-red-400 flex items-center justify-center text-2xl shrink-0">
                         <i id="spIcon" class="fa-solid fa-toolbox"></i>
                     </div>
                     <div>
                         <h2 id="spTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Service Title</h2>
-                        <p id="spDesc" class="font-bengali text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed"></p>
+                        <p id="spDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed"></p>
                     </div>
                 </div>
             </div>
@@ -467,17 +619,17 @@
 
                     <div id="spItemsList" class="space-y-3"></div>
 
-                    <div id="spEstimateBox" class="hidden p-4 rounded-xl bg-blue-50/80 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/60 flex items-center justify-between gap-4">
+                    <div id="spEstimateBox" class="hidden p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-4">
                         <div>
-                            <div class="text-xs font-bold text-blue-900 dark:text-blue-200">Estimated Total Bill</div>
-                            <div id="spSelectedSummary" class="text-[11px] text-blue-700 dark:text-blue-300 mt-0.5">Select options above to calculate estimate</div>
+                            <div class="text-xs font-bold text-slate-900 dark:text-white">Estimated Total Bill</div>
+                            <div id="spSelectedSummary" class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Select options above to calculate estimate</div>
                         </div>
-                        <div id="spEstimateTotal" class="text-xl font-extrabold text-blue-900 dark:text-white shrink-0">₹0</div>
+                        <div id="spEstimateTotal" class="text-xl font-extrabold text-[#C81E1E] dark:text-red-400 shrink-0">₹0</div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-2 card-3d rounded-2xl p-5">
-                    <form id="spBookingForm" onsubmit="submitServicePageBooking(event)" class="space-y-3">
+                <div class="lg:col-span-2 card-pro rounded-2xl p-5">
+                    <form id="spBookingForm" novalidate onsubmit="return submitServicePageBooking(event)" class="space-y-3">
                         <div class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                             <i class="fa-solid fa-bolt text-[#C81E1E]"></i>
                             <span id="spFormHeading">Book This Service</span>
@@ -514,10 +666,10 @@
                             <textarea id="spDetails" rows="2" required placeholder="Model name, problem or project details..." class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-[#C81E1E]"></textarea>
                         </div>
 
-                        <button type="submit" id="spSubmitBtn" class="w-full py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-3d">
+                        <button type="submit" id="spSubmitBtn" class="w-full py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-primary">
                             <i class="fa-solid fa-calendar-check"></i> Confirm &amp; Book Now
                         </button>
-                        <button type="button" onclick="sendServicePageWhatsAppDirect()" class="w-full py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-3d-emerald">
+                        <button type="button" onclick="sendServicePageWhatsAppDirect()" class="w-full py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 btn-neutral">
                             <i class="fa-brands fa-whatsapp"></i> WhatsApp Now
                         </button>
 
@@ -529,16 +681,144 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161B24] py-7 px-4 text-center text-xs text-slate-500 mt-6">
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161B24] py-8 px-4 text-center text-xs text-slate-500 mt-6">
         <p class="font-bold text-sm text-slate-900 dark:text-white mb-1" id="footerTitle">Mobile Mart - Sonamura</p>
-        <p class="text-slate-500 dark:text-slate-400 mb-3">Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura 799131</p>
-        <p>© 2026 D Hossain. All Rights Reserved.</p>
+        <p id="footerAddress" class="text-slate-500 dark:text-slate-400 mb-4">Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura 799131</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4 font-semibold text-slate-600 dark:text-slate-300">
+            <button type="button" onclick="openPreferencesModal()" class="hover:text-[#C81E1E] transition flex items-center gap-1">
+                <i class="fa-solid fa-database text-[11px]"></i> Cache &amp; Storage
+            </button>
+            <button type="button" onclick="openNotificationCenter()" class="hover:text-[#C81E1E] transition flex items-center gap-1">
+                <i class="fa-solid fa-bell text-[11px]"></i> Notifications
+            </button>
+            <button type="button" onclick="openPrivacyModal()" class="hover:text-[#C81E1E] transition flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved text-[11px]"></i> Privacy Policy
+            </button>
+            <button type="button" onclick="shareWebsite()" class="hover:text-[#C81E1E] transition flex items-center gap-1">
+                <i class="fa-solid fa-share-nodes text-[11px]"></i> Share Website
+            </button>
+        </div>
+        <p id="footerCopyright">© 2026 D Hossain. All Rights Reserved.</p>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a id="waFloat" href="https://wa.me/916909998882" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center text-2xl shadow-lg border-2 border-white dark:border-slate-800 transition hover:-translate-y-0.5">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    <!-- Floating Back to Top Button (Clean bottom-right position since floating WhatsApp is removed) -->
+    <button type="button" id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to Top" class="opacity-0 pointer-events-none translate-y-3 transition-all duration-300 fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-[#C81E1E] text-white flex items-center justify-center shadow-lg border border-white/15">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- Cache & Storage Consent Popup Banner -->
+    <div id="cacheConsentPopup" class="hidden fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-sm z-[9990] card-pro rounded-2xl p-4 sm:p-5 toast-enter">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#C81E1E] dark:text-red-400 flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="min-w-0">
+                <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">Allow Cache &amp; Faster Loading?</h4>
+                <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Allow us to save cache files (rates, reviews, theme &amp; bookings) on your device for faster browsing and offline support.
+                </p>
+            </div>
+        </div>
+        <div class="mt-4 flex items-center gap-2">
+            <button type="button" onclick="setCacheConsent(true)" class="flex-1 py-2 px-3 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white text-xs font-bold btn-primary">
+                Allow Cache
+            </button>
+            <button type="button" onclick="setCacheConsent(false)" class="py-2 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold transition">
+                Decline
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Center & Alerts Modal (Always fixed at viewport center) -->
+    <div id="notificationModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('notificationModal')">
+        <div class="modal-panel max-w-md bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bell text-[#C81E1E]"></i>
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">Notifications &amp; Updates</h3>
+                </div>
+                <button type="button" onclick="closeModal('notificationModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-[#C81E1E]">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto no-scrollbar">
+                <!-- Push Notification Permission Card -->
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#10141C] border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold text-slate-900 dark:text-white">Browser Notifications</div>
+                        <div id="notifPermStatus" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Get booking confirmations &amp; offers.</div>
+                    </div>
+                    <button type="button" id="enableNotifBtn" onclick="requestBrowserNotification()" class="px-3 py-1.5 rounded-lg bg-[#C81E1E] hover:bg-[#A81818] text-white text-xs font-bold shrink-0 transition">
+                        Enable
+                    </button>
+                </div>
+
+                <!-- Recent In-App Alerts -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recent Alerts</span>
+                        <button type="button" onclick="clearInAppNotifications()" class="text-[11px] font-semibold text-[#C81E1E] hover:underline">Clear all</button>
+                    </div>
+                    <div id="notificationsList" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cache & Preferences Settings Modal (Always fixed at viewport center) -->
+    <div id="preferencesModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('preferencesModal')">
+        <div class="modal-panel max-w-md bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-[#C81E1E]"></i>
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">Cache &amp; Site Preferences</h3>
+                </div>
+                <button type="button" onclick="closeModal('preferencesModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-[#C81E1E]">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs sm:text-sm overflow-y-auto">
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#10141C] border border-slate-200 dark:border-slate-700">
+                    <div>
+                        <div class="font-bold text-slate-900 dark:text-white">Allow Local Cache</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Remembers rates, reviews, cards &amp; recent bookings.</div>
+                    </div>
+                    <button type="button" id="toggleCacheBtn" onclick="toggleCacheConsentSetting()" class="px-3 py-1.5 rounded-lg font-bold text-xs transition shrink-0">Enabled</button>
+                </div>
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#10141C] border border-slate-200 dark:border-slate-700">
+                    <div>
+                        <div class="font-bold text-slate-900 dark:text-white">Clear Saved Cache</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Removes stored site cache from this browser.</div>
+                    </div>
+                    <button type="button" onclick="clearAllSiteCache()" class="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 border border-red-200 dark:border-red-800/50 font-bold text-xs hover:bg-red-100 transition shrink-0">Clear Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal (Always fixed at viewport center) -->
+    <div id="privacyModal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('privacyModal')">
+        <div class="modal-panel max-w-lg bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-[#C81E1E]"></i>
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">Privacy Policy</h3>
+                </div>
+                <button type="button" onclick="closeModal('privacyModal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-[#C81E1E]">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed overflow-y-auto">
+                <p><strong>Mobile Mart - Sonamura</strong> respects your privacy. Any information you submit through our online slot booking form (such as your name, phone number, device model, and service request) is used solely to confirm and process your service appointment.</p>
+                <p><strong>Local Cache &amp; Storage:</strong> If you allow caching, your browser stores non-sensitive site data (service rate lists, reviews, theme preference, and recent booking history) locally on your device so the website loads faster and remembers your preferences.</p>
+                <p><strong>Notifications:</strong> Browser notifications are strictly optional and only sent if you explicitly grant permission. You can revoke notification or cache access at any time from your browser settings or our Cache &amp; Storage menu.</p>
+                <p><strong>Contact:</strong> For any questions regarding your data, contact us at <strong>+91 69099 98882</strong> or visit Near UCO Bank, Office Road, Sonamura, Tripura - 799131.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- In-App Toast Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-[9998] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- AOS Scroll Animation JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -547,7 +827,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-        import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCzZMcvFxYIn7H9DXsV6sJXTI5Ff9SHZVM",
@@ -564,10 +844,39 @@
             const app = initializeApp(firebaseConfig);
             getAnalytics(app);
             firestoreDb = getFirestore(app);
+            loadSiteConfigFromFirebase();
             loadLiveCatalogFromFirebase();
             loadLiveVideosFromFirebase();
+            loadLiveReviewsFromFirebase();
+            loadLiveStatCardsFromFirebase();
+            loadLiveFaqsFromFirebase();
+            loadLiveAnnouncementsFromFirebase();
         } catch (err) {
             console.warn("Firebase init error:", err);
+        }
+
+        async function loadSiteConfigFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const docSnap = await getDoc(doc(firestoreDb, "site_config", "main"));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.settings) {
+                        window.applySiteSettings(data.settings);
+                        window.saveToCache('mm_site_settings_cache', data.settings);
+                    }
+                    if (data.social) {
+                        window.applySocialLinks(data.social);
+                        window.saveToCache('mm_social_links_cache', data.social);
+                    }
+                    if (data.texts) {
+                        window.applySiteTexts(data.texts);
+                        window.saveToCache('mm_site_texts_cache', data.texts);
+                    }
+                }
+            } catch (e) {
+                console.warn("Site config sync skipped:", e.message);
+            }
         }
 
         async function loadLiveCatalogFromFirebase() {
@@ -576,15 +885,15 @@
                 const snap = await getDocs(collection(firestoreDb, "service_catalog"));
                 if (!snap.empty) {
                     const liveCatalog = {};
-                    snap.forEach(doc => {
-                        const data = doc.data();
+                    snap.forEach(d => {
+                        const data = d.data();
                         if (data.serviceKey && Array.isArray(data.items)) {
                             liveCatalog[data.serviceKey] = data.items;
                         }
                     });
                     if (Object.keys(liveCatalog).length > 0) {
                         window.SERVICE_CATALOG = { ...window.SERVICE_CATALOG, ...liveCatalog };
-                        localStorage.setItem('mm_service_catalog_cache', JSON.stringify(window.SERVICE_CATALOG));
+                        window.saveToCache('mm_service_catalog_cache', window.SERVICE_CATALOG);
                     }
                 }
             } catch (e) {
@@ -592,19 +901,82 @@
             }
         }
 
-        // Load Instagram / YouTube videos dynamically from Firestore 'site_videos'
         async function loadLiveVideosFromFirebase() {
             if (!firestoreDb) return;
             try {
                 const snap = await getDocs(collection(firestoreDb, "site_videos"));
                 const liveVids = [];
-                snap.forEach(doc => {
-                    liveVids.push({ id: doc.id, ...doc.data() });
-                });
+                snap.forEach(d => liveVids.push({ id: d.id, ...d.data() }));
                 liveVids.sort((a, b) => (b.createdAtLocal || "").localeCompare(a.createdAtLocal || ""));
                 window.setLiveVideos(liveVids);
+                window.saveToCache('mm_videos_cache', liveVids);
             } catch (e) {
                 console.warn("Live video sync error:", e.message);
+            }
+        }
+
+        async function loadLiveReviewsFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "site_reviews"));
+                if (!snap.empty) {
+                    const liveReviews = [];
+                    snap.forEach(d => liveReviews.push({ id: d.id, ...d.data() }));
+                    if (liveReviews.length > 0) {
+                        window.setLiveReviews(liveReviews);
+                        window.saveToCache('mm_reviews_cache', liveReviews);
+                    }
+                }
+            } catch (e) {
+                console.warn("Live reviews sync skipped:", e.message);
+            }
+        }
+
+        async function loadLiveStatCardsFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "stat_cards"));
+                if (!snap.empty) {
+                    const liveCards = [];
+                    snap.forEach(d => liveCards.push({ id: d.id, ...d.data() }));
+                    liveCards.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+                    window.setLiveStatCards(liveCards);
+                    window.saveToCache('mm_stat_cards_cache', liveCards);
+                }
+            } catch (e) {
+                console.warn("Stat cards sync skipped:", e.message);
+            }
+        }
+
+        // Dynamic FAQ sync from Firestore 'site_faqs' (editable from Admin Panel)
+        async function loadLiveFaqsFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "site_faqs"));
+                if (!snap.empty) {
+                    const liveFaqs = [];
+                    snap.forEach(d => liveFaqs.push({ id: d.id, ...d.data() }));
+                    liveFaqs.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+                    window.setLiveFaqs(liveFaqs);
+                    window.saveToCache('mm_faqs_cache', liveFaqs);
+                }
+            } catch (e) {
+                console.warn("FAQs sync skipped:", e.message);
+            }
+        }
+
+        async function loadLiveAnnouncementsFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const snap = await getDocs(collection(firestoreDb, "site_notifications"));
+                if (!snap.empty) {
+                    const items = [];
+                    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+                    items.sort((a, b) => (b.createdAtLocal || "").localeCompare(a.createdAtLocal || ""));
+                    window.mergeLiveNotifications(items);
+                }
+            } catch (e) {
+                console.warn("Notifications sync skipped:", e.message);
             }
         }
 
@@ -625,11 +997,351 @@
     </script>
 
     <script>
-        AOS.init({
-            duration: 600,
-            once: false,
-            mirror: true,
-            offset: 40
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 500,
+                once: false,
+                mirror: true,
+                offset: 30
+            });
+        }
+
+        // ============================================================
+        // 1. CACHE & STORAGE CONSENT HELPERS
+        // ============================================================
+        const CACHE_CONSENT_KEY = 'mm_cache_consent';
+
+        function isCacheAllowed() {
+            return localStorage.getItem(CACHE_CONSENT_KEY) === 'granted';
+        }
+
+        window.saveToCache = (key, value) => {
+            if (!isCacheAllowed()) return;
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.warn("Cache write skipped:", e);
+            }
+        };
+
+        function readFromCache(key, fallback) {
+            if (!isCacheAllowed()) return fallback;
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function initCacheConsentBanner() {
+            const consent = localStorage.getItem(CACHE_CONSENT_KEY);
+            const popup = document.getElementById('cacheConsentPopup');
+            if (!consent && popup) {
+                setTimeout(() => popup.classList.remove('hidden'), 1200);
+            }
+            updatePreferencesModalUI();
+        }
+
+        function setCacheConsent(allow) {
+            localStorage.setItem(CACHE_CONSENT_KEY, allow ? 'granted' : 'denied');
+            const popup = document.getElementById('cacheConsentPopup');
+            if (popup) popup.classList.add('hidden');
+            updatePreferencesModalUI();
+
+            if (allow) {
+                window.saveToCache('mm_service_catalog_cache', window.SERVICE_CATALOG);
+                window.saveToCache('mm_reviews_cache', db.reviews);
+                window.saveToCache('mm_stat_cards_cache', db.statCards);
+                window.saveToCache('mm_social_links_cache', db.social);
+                window.saveToCache('mm_faqs_cache', db.faqs);
+                showToast('Cache Enabled', 'Site data will now be cached for faster browsing.', 'success');
+            } else {
+                clearAllSiteCache(true);
+                showToast('Cache Disabled', 'Local caching has been declined.', 'info');
+            }
+        }
+
+        function toggleCacheConsentSetting() {
+            setCacheConsent(!isCacheAllowed());
+        }
+
+        function clearAllSiteCache(silent = false) {
+            const keys = [
+                'mm_service_catalog_cache',
+                'mm_site_settings_cache',
+                'mm_social_links_cache',
+                'mm_site_texts_cache',
+                'mm_videos_cache',
+                'mm_reviews_cache',
+                'mm_stat_cards_cache',
+                'mm_faqs_cache',
+                'mm_slot_bookings',
+                'mm_notifications'
+            ];
+            keys.forEach(k => localStorage.removeItem(k));
+            renderMyBookings();
+            if (!silent) {
+                showToast('Cache Cleared', 'All locally stored cache files have been removed.', 'success');
+            }
+        }
+
+        function updatePreferencesModalUI() {
+            const btn = document.getElementById('toggleCacheBtn');
+            if (!btn) return;
+            if (isCacheAllowed()) {
+                btn.textContent = 'Enabled';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs transition shrink-0';
+            } else {
+                btn.textContent = 'Disabled';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition shrink-0';
+            }
+        }
+
+        // ============================================================
+        // 2. NOTIFICATION SYSTEM (In-App Toast + Bell Center + Browser Push)
+        // ============================================================
+        const DEFAULT_NOTIFS = [
+            { id: 'welcome_1', title: 'Welcome to Mobile Mart - Sonamura!', message: 'Book your repair slot online to skip the queue and get faster service.', time: 'Just now', read: false }
+        ];
+
+        let notifications = readFromCache('mm_notifications', DEFAULT_NOTIFS);
+
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const iconMap = {
+                success: '<i class="fa-solid fa-circle-check text-emerald-500"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-red-500"></i>',
+                info: '<i class="fa-solid fa-bell text-[#C81E1E]"></i>'
+            };
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto card-pro rounded-xl p-3.5 flex items-start gap-2.5 toast-enter';
+            el.innerHTML = `
+                <div class="mt-0.5 text-base shrink-0">${iconMap[type] || iconMap.info}</div>
+                <div class="min-w-0 flex-1">
+                    <div class="text-xs font-extrabold text-slate-900 dark:text-white">${title}</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">${message}</div>
+                </div>
+                <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600 text-xs"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            container.appendChild(el);
+            setTimeout(() => { if (el.parentElement) el.remove(); }, 4200);
+        }
+
+        function pushNotification(title, message, triggerBrowser = false) {
+            const item = {
+                id: 'n_' + Date.now(),
+                title,
+                message,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            };
+            notifications.unshift(item);
+            if (notifications.length > 20) notifications = notifications.slice(0, 20);
+            window.saveToCache('mm_notifications', notifications);
+            renderNotifications();
+
+            if (triggerBrowser && 'Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body: message, icon: 'logo.png' });
+                } catch (e) {}
+            }
+        }
+
+        window.mergeLiveNotifications = (remoteItems) => {
+            if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+            const existingIds = new Set(notifications.map(n => n.id));
+            remoteItems.forEach(item => {
+                if (item.id && !existingIds.has(item.id)) {
+                    notifications.unshift({
+                        id: item.id,
+                        title: item.title || 'Update from Mobile Mart',
+                        message: item.message || '',
+                        time: item.date || 'Recent',
+                        read: false
+                    });
+                }
+            });
+            window.saveToCache('mm_notifications', notifications);
+            renderNotifications();
+        };
+
+        function renderNotifications() {
+            const listEl = document.getElementById('notificationsList');
+            const badgeDot = document.getElementById('notifBadgeDot');
+            const unreadCount = notifications.filter(n => !n.read).length;
+
+            if (badgeDot) badgeDot.classList.toggle('hidden', unreadCount === 0);
+            if (!listEl) return;
+
+            if (notifications.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No notifications right now.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = notifications.map(n => `
+                <div class="p-3 rounded-xl border ${n.read ? 'bg-white dark:bg-[#161B24] border-slate-200 dark:border-slate-700' : 'bg-red-50/50 dark:bg-red-900/15 border-red-200 dark:border-red-800/50'}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="text-xs font-bold text-slate-900 dark:text-white">${n.title}</div>
+                        <span class="text-[10px] text-slate-400 shrink-0">${n.time || ''}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">${n.message}</p>
+                </div>
+            `).join('');
+        }
+
+        function clearInAppNotifications() {
+            notifications = [];
+            window.saveToCache('mm_notifications', notifications);
+            renderNotifications();
+        }
+
+        function updateNotifPermissionUI() {
+            const statusEl = document.getElementById('notifPermStatus');
+            const btn = document.getElementById('enableNotifBtn');
+            if (!statusEl || !btn) return;
+            if (!('Notification' in window)) {
+                statusEl.textContent = 'Not supported on this browser.';
+                btn.classList.add('hidden');
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                statusEl.textContent = 'Notifications are enabled.';
+                btn.textContent = 'Enabled';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0';
+                btn.disabled = true;
+            } else if (Notification.permission === 'denied') {
+                statusEl.textContent = 'Blocked in browser settings.';
+                btn.textContent = 'Blocked';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold shrink-0';
+                btn.disabled = true;
+            } else {
+                statusEl.textContent = 'Get booking confirmations & offers.';
+                btn.textContent = 'Enable';
+                btn.disabled = false;
+            }
+        }
+
+        async function requestBrowserNotification() {
+            if (!('Notification' in window)) {
+                showToast('Not Supported', 'Your browser does not support push notifications.', 'error');
+                return;
+            }
+            try {
+                const perm = await Notification.requestPermission();
+                updateNotifPermissionUI();
+                if (perm === 'granted') {
+                    showToast('Notifications Enabled', 'You will now receive booking updates & alerts.', 'success');
+                    new Notification('Mobile Mart - Sonamura', {
+                        body: 'Notifications are now active! Thanks for staying connected.',
+                        icon: 'logo.png'
+                    });
+                }
+            } catch (e) {
+                console.warn('Notification permission error:', e);
+            }
+        }
+
+        // Modal helpers (Locks background scroll while open so modal always stays front & center)
+        function openNotificationCenter() {
+            notifications.forEach(n => n.read = true);
+            window.saveToCache('mm_notifications', notifications);
+            renderNotifications();
+            updateNotifPermissionUI();
+            document.getElementById('notificationModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openPreferencesModal() {
+            updatePreferencesModalUI();
+            document.getElementById('preferencesModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openPrivacyModal() {
+            document.getElementById('privacyModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Share Website Feature
+        async function shareWebsite() {
+            const shareData = {
+                title: 'Mobile Mart - Sonamura',
+                text: 'Check out Mobile Mart - Sonamura for Mobile, Computer, Laptop, Hardware, Software & CCTV solutions!',
+                url: window.location.href.split('#')[0]
+            };
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    return;
+                } catch (e) {}
+            }
+            if (navigator.clipboard) {
+                try {
+                    await navigator.clipboard.writeText(shareData.url);
+                    showToast('Link Copied', 'Website link copied to clipboard. Share it with friends!', 'success');
+                    return;
+                } catch (e) {}
+            }
+            showToast('Share Website', shareData.url, 'info');
+        }
+
+        // Offline / Online Banner Detection
+        function updateNetworkStatus() {
+            const banner = document.getElementById('networkBanner');
+            if (!banner) return;
+            if (!navigator.onLine) {
+                banner.className = 'fixed top-16 left-0 right-0 z-40 px-4 py-2 text-center text-xs font-bold shadow-md bg-amber-500 text-slate-950 block';
+                banner.innerHTML = '<i class="fa-solid fa-wifi mr-1.5"></i> You are offline — browsing cached data where available.';
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+        window.addEventListener('online', () => {
+            updateNetworkStatus();
+            showToast('Back Online', 'Internet connection restored.', 'success');
+        });
+        window.addEventListener('offline', updateNetworkStatus);
+
+        // Back to top scroll listener
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (!btn) return;
+            btn.classList.toggle('show', window.scrollY > 380);
+        });
+
+        // Smart Logo Loader (Handles GitHub Pages case-sensitivity)
+        (function initSmartLogo() {
+            const img = document.getElementById('siteLogoImg');
+            if (!img) return;
+            const candidates = ['./logo.png', './Logo.png', './LOGO.png', './logo.jpg', './Logo.jpg', './logo.jpeg', './icon_1.png'];
+            let idx = 0;
+            img.onerror = function() {
+                idx++;
+                if (idx < candidates.length) {
+                    img.src = candidates[idx];
+                } else {
+                    img.onerror = null;
+                    img.parentElement.innerHTML = '<span class="font-extrabold text-lg text-[#C81E1E]">M</span>';
+                }
+            };
+            img.src = candidates[0];
+        })();
+
+        // Prevent Ctrl+C / Ctrl+U / Ctrl+S / Ctrl+A shortcuts (outside input fields)
+        document.addEventListener('keydown', function(e) {
+            const tag = e.target.tagName.toLowerCase();
+            if (tag === 'input' || tag === 'textarea') return;
+            if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'a'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
         });
 
         function applyAutoTheme() {
@@ -711,35 +1423,57 @@
             ]
         };
 
-        window.SERVICE_CATALOG = JSON.parse(localStorage.getItem('mm_service_catalog_cache')) || DEFAULT_CATALOG;
+        window.SERVICE_CATALOG = readFromCache('mm_service_catalog_cache', DEFAULT_CATALOG);
 
         const DEFAULT_DATA = {
-            settings: {
+            settings: readFromCache('mm_site_settings_cache', {
                 brandName: "Mobile Mart",
-                brandSub: "মোবাইল মার্ট • সোনামুড়া",
+                brandSub: "Sonamura • Tripura",
                 phone: "6909998882",
                 address: "Near UCO Bank, Office Road, Sonamura, Sepahijala, Tripura - 799131",
                 heroBadge: "Google Rated • Sonamura's #1 Tech Hub",
                 mapUrl: "https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA"
-            },
+            }),
+            // Built-in Social Media platforms (Toggle enabled: true/false from Admin Panel)
+            social: readFromCache('mm_social_links_cache', {
+                instagram: { enabled: true, url: "", label: "Instagram" },
+                facebook: { enabled: true, url: "", label: "Facebook" },
+                website: { enabled: true, url: "", label: "Website" },
+                whatsapp: { enabled: false, url: "https://wa.me/916909998882", label: "WhatsApp" },
+                tiktok: { enabled: false, url: "", label: "TikTok" },
+                twitter: { enabled: false, url: "", label: "Twitter / X" },
+                youtube: { enabled: false, url: "", label: "YouTube" }
+            }),
+            statCards: readFromCache('mm_stat_cards_cache', [
+                { title: "All Parts", subtitle: "Display, Battery & Frame", accent: false },
+                { title: "PC & Laptop", subtitle: "Hardware & Software", accent: true },
+                { title: "HD CCTV", subtitle: "Install & Servicing", accent: false },
+                { title: "Web & App", subtitle: "Website & Android Dev", accent: true }
+            ]),
+            // Clean, human-crafted neutral cards (No AI-like rainbow top borders)
             services: [
-                { key: "spare_parts", icon: "fa-solid fa-mobile-screen", category: "Mobile", group: "Mobile", tag: "Original Parts", accent: "red", span: "lg:col-span-2", borderCls: "border-t-4 border-t-[#C81E1E] hover:border-[#C81E1E]", iconBg: "bg-red-50 dark:bg-red-900/25 text-[#C81E1E] dark:text-red-400 border-red-200 dark:border-red-800/50", btnCls: "text-[#C81E1E] dark:text-red-400", btnText: "Check Parts & Book", title: "Mobile Spare Parts Replacement", desc: "এখানে মোবাইলের সমস্ত স্পেয়ার পার্টস পরিবর্তন করা হয় — যেমন ডিসপ্লে, ব্যাটারি, মিডিল ফ্রেম, স্পিকার, মাইক্রোফোন, চার্জিং পোর্ট সহ মোবাইলের যাবতীয় পার্টস।" },
-                { key: "frp_unlock", icon: "fa-solid fa-unlock-keyhole", category: "Mobile", group: "Mobile", tag: "Instant Unlock", accent: "amber", span: "", borderCls: "border-t-4 border-t-amber-500 hover:border-amber-500", iconBg: "bg-amber-50 dark:bg-amber-900/25 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/50", btnCls: "text-amber-600 dark:text-amber-400", btnText: "View Unlock Rates", title: "FRP & Screen Unlocking", desc: "যেকোনো ব্র্যান্ডের মোবাইলের প্যাটার্ন, পিন, পাসওয়ার্ড লক এবং রিসেটের পর আটকে যাওয়া Google FRP লক নিরাপদে ও দ্রুত আনলক করা হয়।" },
-                { key: "cctv", icon: "fa-solid fa-video", category: "CCTV Camera", group: "CCTV Camera", tag: "Live Estimate", accent: "blue", span: "", borderCls: "border-t-4 border-t-blue-600 hover:border-blue-600", iconBg: "bg-blue-50 dark:bg-blue-900/25 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/50", btnCls: "text-blue-600 dark:text-blue-400", btnText: "Estimate CCTV Bill", title: "CCTV Installation & Servicing", desc: "বাড়ি, দোকান ও অফিসের নিরাপত্তার জন্য HD ও Wi-Fi CCTV ক্যামেরা ইনস্টলেশন, মোবাইলে লাইভ ভিউ সেটআপ এবং পুরনো ক্যামেরার সার্ভিসিং করা হয়।" },
-                { key: "pc_build", icon: "fa-solid fa-desktop", category: "Computer / PC", group: "Computer", tag: "Custom Build", accent: "emerald", span: "", borderCls: "border-t-4 border-t-emerald-600 hover:border-emerald-600", iconBg: "bg-emerald-50 dark:bg-emerald-900/25 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50", btnCls: "text-emerald-600 dark:text-emerald-400", btnText: "View PC Build Rates", title: "Computer Build & Servicing", desc: "অফিস, দোকান বা ব্যক্তিগত কাজের জন্য নতুন কম্পিউটার তৈরি (Custom PC Assemble), Windows ইনস্টল, SSD/RAM আপগ্রেড ও সম্পূর্ণ সার্ভিসিং করা হয়।" },
-                { key: "laptop_hw", icon: "fa-solid fa-laptop-medical", category: "Laptop", group: "Computer", tag: "Chip Level", accent: "indigo", span: "", borderCls: "border-t-4 border-t-indigo-600 hover:border-indigo-600", iconBg: "bg-indigo-50 dark:bg-indigo-900/25 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/50", btnCls: "text-indigo-600 dark:text-indigo-400", btnText: "Check Repair Rates", title: "Laptop & Computer Hardware Repair", desc: "ল্যাপটপ ও ডেস্কটপের হার্ডওয়্যার রিপেয়ার — মাদারবোর্ড, ডিসপ্লে, কিবোর্ড, ব্যাটারি, চার্জিং জ্যাক এবং হিটিং সমস্যার নির্ভরযোগ্য সমাধান।" },
-                { key: "computer_sw", icon: "fa-solid fa-code", category: "Computer / PC", group: "Computer", tag: "OS & Recovery", accent: "cyan", span: "", borderCls: "border-t-4 border-t-cyan-600 hover:border-cyan-600", iconBg: "bg-cyan-50 dark:bg-cyan-900/25 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800/50", btnCls: "text-cyan-600 dark:text-cyan-400", btnText: "Software Rate List", title: "Computer Software Solutions", desc: "Windows 10/11 ইনস্টল, ড্রাইভার আপডেট, অফিস ও প্রয়োজনীয় সফটওয়্যার সেটআপ, ভাইরাস ক্লিনআপ ও ডেটা রিকভারি সেবা দেওয়া হয়।" },
-                { key: "web_dev", icon: "fa-solid fa-globe", category: "Website Development", group: "Development", tag: "Custom Web", accent: "violet", span: "", borderCls: "border-t-4 border-t-violet-600 hover:border-violet-600", iconBg: "bg-violet-50 dark:bg-violet-900/25 text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-800/50", btnCls: "text-violet-600 dark:text-violet-400", btnText: "Contact Developer", title: "Website Development", desc: "ব্যবসা, দোকান, স্কুল বা পোর্টফোলিওর জন্য আধুনিক, মোবাইল-ফ্রেন্ডলি ও ফাস্ট রেসপন্সিভ ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট করা হয়।" },
-                { key: "app_dev", icon: "fa-brands fa-android", category: "Android App Development", group: "Development", tag: "Play Store Ready", accent: "teal", span: "", borderCls: "border-t-4 border-t-teal-600 hover:border-teal-600", iconBg: "bg-teal-50 dark:bg-teal-900/25 text-teal-600 dark:text-teal-400 border-teal-200 dark:border-teal-800/50", btnCls: "text-teal-600 dark:text-teal-400", btnText: "Contact Developer", title: "Android App Development", desc: "আপনার ব্যবসা বা সার্ভিসের জন্য কাস্টম অ্যান্ড্রয়েড মোবাইল অ্যাপ তৈরি, ওয়েবভিউ অ্যাপ ও ফায়ারবেস কানেকশন সেটআপ করা হয়।" },
-                { key: "mobile_skin", icon: "fa-solid fa-wand-magic-sparkles", category: "Mobile", group: "Mobile", tag: "3D & Photo Wrap", accent: "rose", span: "lg:col-span-2", borderCls: "border-t-4 border-t-rose-500 hover:border-rose-500", iconBg: "bg-rose-50 dark:bg-rose-900/25 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800/50", btnCls: "text-rose-600 dark:text-rose-400", btnText: "Explore Skin Styles", title: "Custom Mobile Skins", desc: "যেকোনো মডেলের মোবাইলের জন্য প্রিমিয়াম কোয়ালিটির কাস্টম ব্যাক স্কিন, টেক্সচার ও ফটো র‍্যাপ আমাদের দোকানে পাওয়া যায়।" }
+                { key: "spare_parts", icon: "fa-solid fa-mobile-screen", category: "Mobile", group: "Mobile", tag: "Original Parts", span: "lg:col-span-2", btnText: "Check Parts & Book", title: "Mobile Spare Parts Replacement", desc: "Complete replacement of all mobile spare parts including display combos, batteries, middle frames, speakers, microphones, and charging ports." },
+                { key: "frp_unlock", icon: "fa-solid fa-unlock-keyhole", category: "Mobile", group: "Mobile", tag: "Instant Unlock", span: "", btnText: "View Unlock Rates", title: "FRP & Screen Unlocking", desc: "Safe and fast unlocking for pattern, PIN, password locks, and Google FRP locks across all major Android brands and iPhones." },
+                { key: "cctv", icon: "fa-solid fa-video", category: "CCTV Camera", group: "CCTV Camera", tag: "Live Estimate", span: "", btnText: "Estimate CCTV Bill", title: "CCTV Installation & Servicing", desc: "HD and Wi-Fi CCTV camera installation, smartphone live-view configuration, and full servicing for homes, shops, and offices." },
+                { key: "pc_build", icon: "fa-solid fa-desktop", category: "Computer / PC", group: "Computer", tag: "Custom Build", span: "", btnText: "View PC Build Rates", title: "Computer Build & Servicing", desc: "Custom PC assembly for office, shop, or personal use, Windows installation, SSD/RAM upgrades, and full desktop servicing." },
+                { key: "laptop_hw", icon: "fa-solid fa-laptop-medical", category: "Laptop", group: "Computer", tag: "Chip Level", span: "", btnText: "Check Repair Rates", title: "Laptop & Computer Hardware Repair", desc: "Reliable hardware repair for laptops and desktops including motherboard, display, keyboard, battery, charging jack, and overheating issues." },
+                { key: "computer_sw", icon: "fa-solid fa-code", category: "Computer / PC", group: "Computer", tag: "OS & Recovery", span: "", btnText: "Software Rate List", title: "Computer Software Solutions", desc: "Windows 10/11 fresh installation, driver updates, Office and essential software packs, virus removal, and deleted data recovery." },
+                { key: "web_dev", icon: "fa-solid fa-globe", category: "Website Development", group: "Development", tag: "Custom Web", span: "", btnText: "Contact Developer", title: "Website Development", desc: "Modern, mobile-friendly, and fast responsive website design and development for businesses, shops, schools, and portfolios." },
+                { key: "app_dev", icon: "fa-brands fa-android", category: "Android App Development", group: "Development", tag: "Play Store Ready", span: "", btnText: "Contact Developer", title: "Android App Development", desc: "Custom Android mobile app development, WebView apps, and Firebase integration tailored for your business or service." },
+                { key: "mobile_skin", icon: "fa-solid fa-wand-magic-sparkles", category: "Mobile", group: "Mobile", tag: "3D & Photo Wrap", span: "lg:col-span-2", btnText: "Explore Skin Styles", title: "Custom Mobile Skins", desc: "Premium custom back skins, textured wraps, and photo wraps available for all smartphone models at our Sonamura store." }
             ],
-            // Local videos removed; dynamically loaded from Firebase 'site_videos'
-            videos: [],
-            reviews: [
-                { name: "Hachina Begam", text: "Best repairing shop at Sonamura. Very quick and reliable service!" },
-                { name: "Romen Hossain", text: "Best service in Sonamura. Amar mone hoi Sonamurar sob cheye valo mobile repair shop." },
-                { name: "Jahidul Islam", text: "Best experience! Friendly behavior and genuine solution for mobile problems." }
-            ]
+            videos: readFromCache('mm_videos_cache', []),
+            reviews: readFromCache('mm_reviews_cache', [
+                { name: "Hachina Begam", rating: 5, text: "Best repairing shop at Sonamura. Very quick and reliable service!" },
+                { name: "Romen Hossain", rating: 5, text: "Best service in Sonamura. In my opinion, the best mobile repair shop in town." },
+                { name: "Jahidul Islam", rating: 5, text: "Best experience! Friendly behavior and genuine solution for mobile problems." }
+            ]),
+            faqs: readFromCache('mm_faqs_cache', [
+                { q: "How long does a typical mobile display or battery replacement take?", a: "Most display combo, battery, and charging port replacements are completed the same day within 1 to 2 hours, depending on the model and part availability." },
+                { q: "Do you provide CCTV installation at homes and shops outside Sonamura?", a: "Yes, we handle HD and Wi-Fi CCTV installations and servicing across Sonamura and nearby areas in Sepahijala, Tripura." },
+                { q: "Can I book a repair slot online to avoid waiting?", a: "Yes! Click 'Book a Service Slot' to pick your preferred date and time slot. You can also confirm instantly via WhatsApp." },
+                { q: "Is my data safe during software or Windows servicing?", a: "We take care to protect your personal files during repairs and OS installations. For major storage or reset work, we always recommend letting our technician know what data needs backing up." }
+            ])
         };
 
         const db = DEFAULT_DATA;
@@ -747,12 +1481,169 @@
         let currentServiceGroup = 'all';
         let activePageService = null;
         let selectedEstimateItems = [];
+        let lastHomeScrollY = 0;
 
         const todayStr = new Date().toISOString().split('T')[0];
         const dateInput = document.getElementById('bookingDate');
         if (dateInput) { dateInput.min = todayStr; dateInput.value = todayStr; }
         const spDateInput = document.getElementById('spDate');
         if (spDateInput) { spDateInput.min = todayStr; spDateInput.value = todayStr; }
+
+        window.applySiteSettings = (settings) => {
+            if (!settings) return;
+            db.settings = { ...db.settings, ...settings };
+            if (settings.brandName) {
+                document.getElementById('navBrand').textContent = settings.brandName;
+                document.getElementById('contactBrand').textContent = `${settings.brandName} - Sonamura`;
+                document.getElementById('footerTitle').textContent = `${settings.brandName} - Sonamura`;
+            }
+            if (settings.brandSub) document.getElementById('navSub').textContent = settings.brandSub;
+            if (settings.heroBadge) document.getElementById('heroBadge').textContent = settings.heroBadge;
+            if (settings.address) {
+                document.getElementById('contactAddress').textContent = settings.address;
+                document.getElementById('footerAddress').textContent = settings.address;
+            }
+            if (settings.phone) {
+                const clean = String(settings.phone).replace(/\D/g, '');
+                document.getElementById('ctaPhoneText').textContent = `+91 ${clean}`;
+                document.getElementById('ctaPhoneLink').href = `tel:+91${clean}`;
+                document.getElementById('contactPhone').textContent = `+91 ${clean}`;
+                document.getElementById('contactPhoneLink').href = `tel:+91${clean}`;
+            }
+            if (settings.mapUrl) document.getElementById('mapLinkHero').href = settings.mapUrl;
+        };
+
+        window.applySiteTexts = (texts) => {
+            if (!texts || typeof texts !== 'object') return;
+            Object.entries(texts).forEach(([elementId, value]) => {
+                const el = document.getElementById(elementId);
+                if (el && typeof value === 'string') {
+                    el.innerHTML = value;
+                }
+            });
+        };
+
+        window.applySocialLinks = (social) => {
+            if (!social) return;
+            db.social = { ...db.social, ...social };
+            renderSocialMedia();
+        };
+
+        // Built-in Social Media Catalog (Instagram, Facebook, Website, WhatsApp, TikTok, Twitter/X, YouTube)
+        function renderSocialMedia() {
+            const section = document.getElementById('social-media-section');
+            const container = document.getElementById('socialIconsContainer');
+            if (!section || !container) return;
+
+            const SOCIAL_META = [
+                { key: 'instagram', icon: 'fa-brands fa-instagram', title: 'Instagram', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#E1306C] text-white border-transparent' },
+                { key: 'facebook', icon: 'fa-brands fa-facebook-f', title: 'Facebook', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#1877F2] text-white border-transparent' },
+                { key: 'website', icon: 'fa-solid fa-globe', title: 'Website', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#C81E1E] text-white border-transparent' },
+                { key: 'whatsapp', icon: 'fa-brands fa-whatsapp', title: 'WhatsApp', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#25D366] text-white border-transparent' },
+                { key: 'tiktok', icon: 'fa-brands fa-tiktok', title: 'TikTok', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-black text-white border-transparent' },
+                { key: 'twitter', icon: 'fa-brands fa-x-twitter', title: 'Twitter / X', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white border-transparent' },
+                { key: 'youtube', icon: 'fa-brands fa-youtube', title: 'YouTube', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#FF0000] text-white border-transparent' }
+            ];
+
+            const activeItems = SOCIAL_META
+                .map(meta => ({ ...meta, data: db.social[meta.key] || { enabled: false, url: '' } }))
+                .filter(item => item.data && item.data.enabled === true);
+
+            if (activeItems.length === 0) {
+                section.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            container.innerHTML = activeItems.map(item => {
+                const href = (item.data.url || '').trim();
+                const isClickable = href.length > 0;
+                const tag = isClickable ? 'a' : 'div';
+                const linkAttrs = isClickable ? `href="${href}" target="_blank" rel="noopener noreferrer"` : 'title="Link coming soon"';
+                return `
+                    <${tag} ${linkAttrs} aria-label="${item.title}" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition border ${item.cls} ${isClickable ? 'cursor-pointer' : 'cursor-default opacity-85'}">
+                        <i class="${item.icon} text-base"></i>
+                        <span class="text-xs sm:text-sm font-bold">${item.data.label || item.title}</span>
+                    </${tag}>
+                `;
+            }).join('');
+        }
+
+        window.setLiveStatCards = (cards) => {
+            if (Array.isArray(cards)) {
+                db.statCards = cards;
+                renderStatCards();
+            }
+        };
+
+        function renderStatCards() {
+            const grid = document.getElementById('statCardsGrid');
+            if (!grid) return;
+            if (!db.statCards || db.statCards.length === 0) {
+                grid.classList.add('hidden');
+                return;
+            }
+            grid.classList.remove('hidden');
+            grid.innerHTML = db.statCards.map(c => `
+                <div class="card-pro p-3 rounded-xl">
+                    <div class="text-lg sm:text-xl font-extrabold ${c.accent ? 'text-[#C81E1E] dark:text-red-400' : 'text-slate-900 dark:text-white'}">${c.title || ''}</div>
+                    <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">${c.subtitle || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        window.setLiveFaqs = (liveFaqs) => {
+            if (Array.isArray(liveFaqs) && liveFaqs.length > 0) {
+                db.faqs = liveFaqs;
+                renderFAQs();
+            }
+        };
+
+        function renderFAQs() {
+            const el = document.getElementById('faqList');
+            if (!el) return;
+            el.innerHTML = db.faqs.map((f, idx) => `
+                <div class="card-pro rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
+                        <span>${f.q || f.question || ''}</span>
+                        <i id="faqIcon_${idx}" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faqAns_${idx}" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+                        ${f.a || f.answer || ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(idx) {
+            const ans = document.getElementById(`faqAns_${idx}`);
+            const icon = document.getElementById(`faqIcon_${idx}`);
+            if (!ans) return;
+            const isHidden = ans.classList.toggle('hidden');
+            if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        function renderMyBookings() {
+            const box = document.getElementById('myBookingsBox');
+            const listEl = document.getElementById('myBookingsList');
+            if (!box || !listEl) return;
+            const bookings = readFromCache('mm_slot_bookings', []);
+            if (!bookings || bookings.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            listEl.innerHTML = bookings.slice().reverse().slice(0, 5).map(b => `
+                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-[#10141C] border border-slate-200 dark:border-slate-700 text-[11px] flex items-center justify-between gap-2">
+                    <div class="truncate">
+                        <div class="font-bold text-slate-800 dark:text-slate-200 truncate">${b.service || b.category}</div>
+                        <div class="text-slate-500 dark:text-slate-400">${b.date || ''} • ${b.timeSlot || ''}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 font-bold shrink-0">Booked</span>
+                </div>
+            `).join('');
+        }
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
@@ -780,34 +1671,66 @@
             handleSearch(term);
         }
 
+        function scrollToVideos() {
+            document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            setTimeout(() => {
+                const el = document.getElementById('work-videos');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+
         function showHomePage(e, fromPopState = false) {
             if (e) e.preventDefault();
             const servicePage = document.getElementById('servicePageView');
+            const bookingPage = document.getElementById('bookingPageView');
             const homeView = document.getElementById('homeView');
-            const wasServiceOpen = !servicePage.classList.contains('hidden');
+            const wasSubOpen = !servicePage.classList.contains('hidden') || !bookingPage.classList.contains('hidden');
 
             servicePage.classList.add('hidden');
+            bookingPage.classList.add('hidden');
             homeView.classList.remove('hidden');
 
-            if (!fromPopState && wasServiceOpen && window.history.state && window.history.state.page === 'service') {
+            if (!fromPopState && wasSubOpen && window.history.state && (window.history.state.page === 'service' || window.history.state.page === 'booking')) {
                 window.history.back();
                 return;
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => AOS.refresh(), 80);
+            const targetY = wasSubOpen ? lastHomeScrollY : 0;
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: targetY, behavior: 'auto' });
+                if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 80);
+            });
+        }
+
+        function openBookingPage() {
+            const homeView = document.getElementById('homeView');
+            if (!homeView.classList.contains('hidden')) {
+                lastHomeScrollY = window.scrollY || window.pageYOffset || 0;
+            }
+            homeView.classList.add('hidden');
+            document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.remove('hidden');
+            document.getElementById('bookingStatus').classList.add('hidden');
+            renderMyBookings();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            if (!window.history.state || window.history.state.page !== 'booking') {
+                window.history.pushState({ page: 'booking', scrollY: lastHomeScrollY }, '', '#book-slot');
+            }
         }
 
         function navigateHomeSection(selector) {
             document.getElementById('servicePageView').classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
             document.getElementById('homeView').classList.remove('hidden');
-            if (window.history.state && window.history.state.page === 'service') {
+            if (window.history.state && (window.history.state.page === 'service' || window.history.state.page === 'booking')) {
                 window.history.replaceState({ page: 'home' }, '', window.location.pathname + window.location.search + selector);
             }
             setTimeout(() => {
                 const el = document.querySelector(selector);
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
-                AOS.refresh();
+                if (typeof AOS !== 'undefined') AOS.refresh();
             }, 60);
         }
 
@@ -820,52 +1743,77 @@
             renderServices(document.getElementById('globalSearchHeader').value || '');
         }
 
+        // Clean, professional neutral card builder (no rainbow AI-style borders)
+        function buildServiceCard(s, idx, allowSpan) {
+            const spanCls = allowSpan ? (s.span || '') : '';
+            return `
+                <div data-aos="fade-up" data-aos-delay="${(idx % 4) * 40}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-pro p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 group-hover:bg-[#C81E1E] group-hover:text-white group-hover:border-[#C81E1E] flex items-center justify-center text-lg transition">
+                                <i class="${s.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold tracking-wide uppercase">${s.tag || s.group}</span>
+                        </div>
+                        <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-1.5 transition">${s.title}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${s.desc}</p>
+                    </div>
+                    <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-900 dark:text-slate-100 group-hover:text-[#C81E1E] dark:group-hover:text-red-400 transition">
+                            ${s.btnText || 'View Details'} <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition"></i>
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-medium">${s.group}</span>
+                    </div>
+                </div>
+            `;
+        }
+
         function renderServices(filter = '') {
-            const q = filter.toLowerCase();
+            const q = (filter || '').toLowerCase();
             const list = db.services.filter(s => {
                 const matchGroup = currentServiceGroup === 'all' || s.group === currentServiceGroup;
                 const matchSearch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q);
                 return matchGroup && matchSearch;
             });
 
-            document.getElementById('servicesGrid').innerHTML = list.map((s, idx) => {
-                const spanCls = currentServiceGroup === 'all' && !q ? (s.span || '') : '';
-                return `
-                <div data-aos="fade-up" data-aos-delay="${(idx % 6) * 50}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-3d ${s.borderCls} p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-3.5">
-                            <div class="w-12 h-12 rounded-xl border flex items-center justify-center text-xl group-hover:scale-105 transition ${s.iconBg}">
-                                <i class="${s.icon}"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 text-[10px] font-bold tracking-wide uppercase">${s.tag || s.group}</span>
-                        </div>
-                        <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-1.5 transition">${s.title}</h4>
-                        <p class="font-bengali text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${s.desc}</p>
-                    </div>
-                    <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <span class="text-xs sm:text-sm font-bold flex items-center gap-1.5 ${s.btnCls}">
-                            ${s.btnText || 'View Details'} <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition"></i>
-                        </span>
-                        <span class="text-[11px] text-slate-400 font-semibold">${s.group}</span>
-                    </div>
-                </div>
-            `;
-            }).join('') || `<p class="col-span-full text-center text-slate-500 text-sm">কোনো সার্ভিস পাওয়া যায়নি।</p>`;
+            const allowSpan = currentServiceGroup === 'all' && !q;
+            const topContainer = document.getElementById('servicesGridTop');
+            const bottomContainer = document.getElementById('servicesGridBottom');
 
-            document.getElementById('serviceSelect').innerHTML = db.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
-            setTimeout(() => AOS.refresh(), 50);
+            if (list.length === 0) {
+                topContainer.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-4">No services found.</p>`;
+                bottomContainer.innerHTML = '';
+            } else if (!allowSpan) {
+                topContainer.innerHTML = list.map((s, idx) => buildServiceCard(s, idx, false)).join('');
+                bottomContainer.innerHTML = '';
+            } else {
+                const topList = list.slice(0, 4);
+                const bottomList = list.slice(4);
+                topContainer.innerHTML = topList.map((s, idx) => buildServiceCard(s, idx, true)).join('');
+                bottomContainer.innerHTML = bottomList.map((s, idx) => buildServiceCard(s, idx, true)).join('');
+            }
+
+            const serviceSelect = document.getElementById('serviceSelect');
+            if (serviceSelect) {
+                serviceSelect.innerHTML = db.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+            }
+            if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 50);
         }
 
         function openServicePage(serviceKey) {
             const svc = db.services.find(s => s.key === serviceKey);
             if (!svc) return;
+
+            const homeView = document.getElementById('homeView');
+            if (!homeView.classList.contains('hidden')) {
+                lastHomeScrollY = window.scrollY || window.pageYOffset || 0;
+            }
+
             activePageService = svc;
             selectedEstimateItems = [];
 
             document.getElementById('spCategoryBadge').textContent = svc.tag || svc.category;
             document.getElementById('spIcon').className = svc.icon;
-            document.getElementById('spIconWrap').className = `w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl shrink-0 ${svc.iconBg}`;
-            document.getElementById('spHeroCard').className = `card-3d rounded-2xl p-6 sm:p-8 mb-6 ${svc.borderCls}`;
             document.getElementById('spTitle').textContent = svc.title;
             document.getElementById('spDesc').textContent = svc.desc;
             document.getElementById('spFormHeading').textContent = svc.group === 'Development' ? 'Contact Developer / Inquiry' : `Book ${svc.category} Service`;
@@ -883,13 +1831,13 @@
             document.getElementById('spEstimateBox').classList.toggle('hidden', !isEstimateMode);
 
             document.getElementById('spItemsList').innerHTML = items.map((item, idx) => `
-                <label class="flex items-start justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 hover:border-[#C81E1E] cursor-pointer shadow-sm transition">
+                <label class="flex items-start justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#161B24] border border-slate-200 dark:border-slate-700 hover:border-slate-400 cursor-pointer shadow-sm transition">
                     <div class="flex items-start gap-3">
                         <input type="checkbox" class="mt-1 w-4 h-4 accent-[#C81E1E] sp-item-check" data-idx="${idx}" onchange="updateServicePageEstimate()">
                         <div>
                             <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${item.name}</div>
                             <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.note || ''}</div>
-                            <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">${item.stock || 'Available'}</span>
+                            <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">${item.stock || 'Available'}</span>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -897,16 +1845,17 @@
                         <div class="text-[10px] text-slate-400">${item.unit || ''}</div>
                     </div>
                 </label>
-            `).join('') || `<p class="text-xs text-slate-500">কোনো রেট আইটেম পাওয়া যায়নি। সরাসরি ডানপাশে আপনার রিকোয়ারমেন্ট লিখুন।</p>`;
+            `).join('') || `<p class="text-xs text-slate-500">No rate items found. Please write your requirement directly in the form.</p>`;
 
             updateServicePageEstimate();
 
-            document.getElementById('homeView').classList.add('hidden');
+            homeView.classList.add('hidden');
+            document.getElementById('bookingPageView').classList.add('hidden');
             document.getElementById('servicePageView').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
 
             if (!window.history.state || window.history.state.page !== 'service' || window.history.state.key !== serviceKey) {
-                window.history.pushState({ page: 'service', key: serviceKey }, '', '#service-' + serviceKey);
+                window.history.pushState({ page: 'service', key: serviceKey, scrollY: lastHomeScrollY }, '', '#service-' + serviceKey);
             }
         }
 
@@ -936,19 +1885,29 @@
             }
         }
 
+        function openWhatsAppUrl(url) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
         function getServicePageBookingPayload() {
             const itemsText = selectedEstimateItems.map(i => `${i.name} (₹${i.price})`).join(', ');
             const totalEst = selectedEstimateItems.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
             return {
-                name: document.getElementById('spCustName').value.trim(),
-                phone: document.getElementById('spCustPhone').value.trim(),
+                name: (document.getElementById('spCustName')?.value || '').trim(),
+                phone: (document.getElementById('spCustPhone')?.value || '').trim(),
                 category: activePageService ? activePageService.category : 'General',
                 service: activePageService ? activePageService.title : 'Service',
                 selectedItems: itemsText || 'None selected',
                 estimatedAmount: totalEst,
-                date: document.getElementById('spDate').value || todayStr,
-                timeSlot: document.getElementById('spTimeSlot').value,
-                details: document.getElementById('spDetails').value.trim(),
+                date: (document.getElementById('spDate')?.value) || todayStr,
+                timeSlot: (document.getElementById('spTimeSlot')?.value) || '10:00 AM - 12:00 PM',
+                details: (document.getElementById('spDetails')?.value || '').trim(),
                 source: 'service_page',
                 createdAtLocal: new Date().toISOString()
             };
@@ -957,43 +1916,73 @@
         function sendServicePageWhatsAppDirect() {
             const p = getServicePageBookingPayload();
             const waMsg = `Hello *${db.settings.brandName}*!%0A*${encodeURIComponent(p.service)}*%0A*Name:* ${encodeURIComponent(p.name || 'Customer')}%0A*Phone:* ${encodeURIComponent(p.phone || '-')}%0A*Selected:* ${encodeURIComponent(p.selectedItems)}%0A*Estimate:* ₹${p.estimatedAmount}%0A*Details:* ${encodeURIComponent(p.details || '-')}`;
-            window.open(`https://wa.me/91${db.settings.phone}?text=${waMsg}`, '_blank');
+            openWhatsAppUrl(`https://wa.me/91${db.settings.phone}?text=${waMsg}`);
+        }
+
+        function sendMainBookingWhatsAppDirect() {
+            const name = (document.getElementById('custName')?.value || '').trim() || 'Customer';
+            const phone = (document.getElementById('custPhone')?.value || '').trim() || '-';
+            const category = document.getElementById('deviceCategory')?.value || 'General';
+            const service = document.getElementById('serviceSelect')?.value || 'Service';
+            const date = document.getElementById('bookingDate')?.value || todayStr;
+            const timeSlot = document.getElementById('timeSlot')?.value || '';
+            const details = (document.getElementById('deviceModel')?.value || '').trim() || '-';
+            const waMsg = `Hello *${db.settings.brandName}*!%0A*New Slot Booking*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Category:* ${encodeURIComponent(category)}%0A*Service:* ${encodeURIComponent(service)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time Slot:* ${encodeURIComponent(timeSlot)}%0A*Details:* ${encodeURIComponent(details)}`;
+            openWhatsAppUrl(`https://wa.me/91${db.settings.phone}?text=${waMsg}`);
         }
 
         async function submitServicePageBooking(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const btn = document.getElementById('spSubmitBtn');
             const statusBox = document.getElementById('spBookingStatus');
             const booking = getServicePageBookingPayload();
 
+            if (!booking.name || !booking.phone) {
+                statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 block';
+                statusBox.textContent = 'Please enter your name and phone number.';
+                showToast('Missing Details', 'Please enter your name and phone number.', 'error');
+                return false;
+            }
+
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving Booking...';
 
-            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
-            localBookings.push(booking);
-            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+            try {
+                const localBookings = readFromCache('mm_slot_bookings', []);
+                localBookings.push(booking);
+                window.saveToCache('mm_slot_bookings', localBookings);
 
-            if (typeof window.saveBookingToFirebase === 'function') {
-                await window.saveBookingToFirebase(booking);
+                if (typeof window.saveBookingToFirebase === 'function') {
+                    await Promise.race([
+                        window.saveBookingToFirebase(booking),
+                        new Promise(res => setTimeout(res, 4500))
+                    ]);
+                }
+            } catch (err) {
+                console.warn('Booking save warning:', err);
             }
 
             const waMsg = `Hello *${db.settings.brandName}*!%0A*New Booking (${encodeURIComponent(booking.category)})*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Selected:* ${encodeURIComponent(booking.selectedItems)}%0A*Estimate:* ₹${booking.estimatedAmount}%0A*Date:* ${encodeURIComponent(booking.date)} (${encodeURIComponent(booking.timeSlot)})%0A*Details:* ${encodeURIComponent(booking.details)}`;
 
             statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
             statusBox.innerHTML = `
-                <div class="mb-1.5"><i class="fa-solid fa-circle-check mr-1"></i> আপনার বুকিং সফল হয়েছে!</div>
-                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ কনফার্ম করুন →
+                <div class="mb-1.5"><i class="fa-solid fa-circle-check mr-1"></i> Your booking has been confirmed!</div>
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                    <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp &rarr;
                 </a>
             `;
+
+            showToast('Booking Confirmed!', `${booking.service} booked for ${booking.date}.`, 'success');
+            pushNotification('Booking Confirmed', `Your ${booking.service} slot for ${booking.date} (${booking.timeSlot}) is saved.`, true);
 
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Confirm &amp; Book Now';
             document.getElementById('spBookingForm').reset();
             if (spDateInput) spDateInput.value = todayStr;
+            renderMyBookings();
+            return false;
         }
 
-        // Convert Instagram & YouTube links to embeddable URLs
         function getEmbedMediaUrl(url) {
             if (!url) return null;
             if (url.includes('instagram.com')) {
@@ -1014,6 +2003,13 @@
             renderVideos(document.getElementById('globalSearchHeader')?.value || '');
         };
 
+        window.setLiveReviews = (liveReviews) => {
+            if (Array.isArray(liveReviews) && liveReviews.length > 0) {
+                db.reviews = liveReviews;
+                renderReviews();
+            }
+        };
+
         function renderVideos(filter = '') {
             const q = (filter || '').toLowerCase();
             const list = db.videos.filter(v =>
@@ -1025,16 +2021,19 @@
                 const mediaHtml = embedUrl
                     ? `<iframe src="${embedUrl}" class="w-full h-full border-0 bg-black" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
                     : `<video controls playsinline preload="metadata" class="work-vid w-full h-full object-cover"><source src="${v.url}#t=0.5" type="video/mp4"></video>`;
+                const vidTitle = v.title || 'Repair Showcase';
+                const vidDesc = v.desc || v.description || '';
+                const vidTag = v.tag || v.cat || 'Video';
                 return `
-                <div class="snap-start shrink-0 w-[245px] sm:w-[270px] card-3d rounded-xl overflow-hidden flex flex-col">
+                <div class="snap-start shrink-0 w-[245px] sm:w-[270px] card-pro rounded-xl overflow-hidden flex flex-col">
                     <div class="relative aspect-[9/16] bg-slate-950">${mediaHtml}</div>
                     <div class="p-3.5">
-                        <span class="text-[10px] font-bold text-[#C81E1E] dark:text-red-400 uppercase tracking-wider">${v.tag || v.cat || 'Video'}</span>
-                        <h4 class="font-bengali font-bold text-sm text-slate-900 dark:text-white mt-0.5">${v.title || ''}</h4>
-                        <p class="font-bengali text-xs text-slate-500 dark:text-slate-400 mt-1">${v.desc || ''}</p>
+                        <span class="text-[10px] font-bold text-[#C81E1E] dark:text-red-400 uppercase tracking-wider">${vidTag}</span>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${vidTitle}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${vidDesc}</p>
                     </div>
                 </div>`;
-            }).join('') || `<p class="text-slate-500 text-sm py-6">এখনও কোনো ভিডিও যোগ করা হয়নি।</p>`;
+            }).join('') || `<p class="text-slate-500 text-sm py-6">No videos have been added yet.</p>`;
             attachVideoHandlers();
         }
 
@@ -1045,30 +2044,37 @@
                     allVideos.forEach(other => { if (other !== vid && !other.paused) other.pause(); });
                 });
             });
-            const obs = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
-                });
-            }, { threshold: 0.35 });
-            allVideos.forEach(vid => obs.observe(vid));
+            if (typeof IntersectionObserver !== 'undefined') {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
+                    });
+                }, { threshold: 0.35 });
+                allVideos.forEach(vid => obs.observe(vid));
+            }
         }
 
         function renderReviews() {
-            document.getElementById('reviewsGrid').innerHTML = db.reviews.map((r, idx) => `
-                <div data-aos="fade-up" data-aos-delay="${idx * 80}" class="card-3d p-5 rounded-xl">
+            const container = document.getElementById('reviewsSlider');
+            if (!container) return;
+            container.innerHTML = db.reviews.map(r => {
+                const name = r.name || 'Customer';
+                const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+                return `
+                <div class="snap-start shrink-0 w-[280px] sm:w-[340px] card-pro p-5 rounded-xl flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white font-bold flex items-center justify-center text-sm">${r.name[0].toUpperCase()}</div>
+                            <div class="w-9 h-9 rounded-full bg-slate-800 dark:bg-slate-700 text-white font-bold flex items-center justify-center text-sm">${name[0].toUpperCase()}</div>
                             <div>
-                                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${r.name}</h5>
+                                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${name}</h5>
                                 <span class="text-[11px] text-slate-500">Google Verified Review</span>
                             </div>
                         </div>
-                        <span class="text-amber-500 text-xs">★★★★★</span>
+                        <span class="text-amber-500 text-xs tracking-tighter">${stars}</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${r.text}"</p>
-                </div>
-            `).join('');
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">"${r.text || ''}"</p>
+                </div>`;
+            }).join('') || `<p class="text-slate-500 text-sm py-4">No reviews yet.</p>`;
         }
 
         function filterVideos(cat, btn) {
@@ -1086,61 +2092,90 @@
         }
 
         async function submitSlotBooking(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const btn = document.getElementById('bookSlotBtn');
             const statusBox = document.getElementById('bookingStatus');
 
             const booking = {
-                name: document.getElementById('custName').value.trim(),
-                phone: document.getElementById('custPhone').value.trim(),
-                category: document.getElementById('deviceCategory').value,
-                service: document.getElementById('serviceSelect').value,
-                date: document.getElementById('bookingDate').value,
-                timeSlot: document.getElementById('timeSlot').value,
-                details: document.getElementById('deviceModel').value.trim(),
+                name: (document.getElementById('custName')?.value || '').trim(),
+                phone: (document.getElementById('custPhone')?.value || '').trim(),
+                category: document.getElementById('deviceCategory')?.value || 'General',
+                service: document.getElementById('serviceSelect')?.value || 'Service',
+                date: document.getElementById('bookingDate')?.value || todayStr,
+                timeSlot: document.getElementById('timeSlot')?.value || '10:00 AM - 12:00 PM',
+                details: (document.getElementById('deviceModel')?.value || '').trim(),
                 source: 'main_form',
                 createdAtLocal: new Date().toISOString()
             };
 
+            if (!booking.name || !booking.phone) {
+                statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 block';
+                statusBox.textContent = 'Please enter your name and phone number.';
+                showToast('Missing Details', 'Please enter your name and phone number.', 'error');
+                return false;
+            }
+
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Booking Slot...';
 
-            const localBookings = JSON.parse(localStorage.getItem('mm_slot_bookings') || '[]');
-            localBookings.push(booking);
-            localStorage.setItem('mm_slot_bookings', JSON.stringify(localBookings));
+            try {
+                const localBookings = readFromCache('mm_slot_bookings', []);
+                localBookings.push(booking);
+                window.saveToCache('mm_slot_bookings', localBookings);
 
-            if (typeof window.saveBookingToFirebase === 'function') {
-                await window.saveBookingToFirebase(booking);
+                if (typeof window.saveBookingToFirebase === 'function') {
+                    await Promise.race([
+                        window.saveBookingToFirebase(booking),
+                        new Promise(res => setTimeout(res, 4500))
+                    ]);
+                }
+            } catch (err) {
+                console.warn('Slot booking warning:', err);
             }
 
             const waMsg = `Hello *${db.settings.brandName}*!%0A*New Slot Booking*%0A*Name:* ${encodeURIComponent(booking.name)}%0A*Phone:* ${encodeURIComponent(booking.phone)}%0A*Category:* ${encodeURIComponent(booking.category)}%0A*Service:* ${encodeURIComponent(booking.service)}%0A*Date:* ${encodeURIComponent(booking.date)}%0A*Time Slot:* ${encodeURIComponent(booking.timeSlot)}%0A*Details:* ${encodeURIComponent(booking.details)}`;
 
             statusBox.className = 'text-xs font-semibold p-3 rounded-lg border bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 block';
             statusBox.innerHTML = `
-                <div class="mb-2"><i class="fa-solid fa-circle-check mr-1"></i> আপনার স্লট বুকিং সফল হয়েছে! (${booking.date}, ${booking.timeSlot})</div>
-                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
-                    <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp →
+                <div class="mb-2"><i class="fa-solid fa-circle-check mr-1"></i> Your slot booking is confirmed! (${booking.date}, ${booking.timeSlot})</div>
+                <a href="https://wa.me/91${db.settings.phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 underline font-bold">
+                    <i class="fa-brands fa-whatsapp"></i> Confirm on WhatsApp &rarr;
                 </a>
             `;
+
+            showToast('Slot Booked!', `${booking.service} on ${booking.date} (${booking.timeSlot}).`, 'success');
+            pushNotification('Slot Booked', `Your ${booking.service} appointment for ${booking.date} is confirmed.`, true);
 
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-calendar-plus text-base"></i> Book Slot Now';
             document.getElementById('bookingForm').reset();
             if (dateInput) dateInput.value = todayStr;
+            renderMyBookings();
+            return false;
         }
 
         window.addEventListener('popstate', (event) => {
             if (event.state && event.state.page === 'service' && event.state.key) {
                 openServicePage(event.state.key);
+            } else if (event.state && event.state.page === 'booking') {
+                openBookingPage();
             } else {
                 showHomePage(null, true);
             }
         });
 
+        // Initial Boot
         applyAutoTheme();
+        applySiteSettings(db.settings);
+        renderStatCards();
         renderServices();
+        renderSocialMedia();
         renderVideos();
         renderReviews();
+        renderFAQs();
+        renderNotifications();
+        updateNetworkStatus();
+        initCacheConsentBanner();
     </script>
 </body>
 </html>
