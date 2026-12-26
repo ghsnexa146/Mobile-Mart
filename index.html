@@ -17,12 +17,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mobile Mart">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="apple-touch-icon" href="https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png">
 
     <!-- Open Graph / Social Meta -->
     <meta property="og:title" content="Mobile Mart - Sonamura | Complete Tech Solutions">
     <meta property="og:description" content="Sonamura's #1 trusted hub for Mobile, Computer, Laptop, Hardware, Software &amp; CCTV solutions.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png">
 
     <!-- Google Fonts (English Only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,26 +91,34 @@
         .title-slate { color: #334155; }
         .dark .title-slate { color: #CBD5E1; }
 
-        /* Clean, human-crafted card style (NO AI-like colored top/left borders) */
+        /* Clean, human-crafted premium card style (subtle depth, no AI-like rainbow top borders) */
         .card-pro {
             background-color: #FFFFFF;
             border: 1px solid #E2E6EC;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
         .dark .card-pro {
             background-color: #161B24;
             border: 1px solid #262E3B;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
         }
         .card-pro:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             border-color: #CBD5E1;
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
         }
         .dark .card-pro:hover {
             border-color: #374151;
-            box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Subtle icon tinting for service cards so they look lively even before hover */
+        .svc-icon-box {
+            transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .card-pro:hover .svc-icon-box {
+            transform: scale(1.06);
         }
 
         .btn-primary {
@@ -126,6 +135,16 @@
         }
         .btn-neutral:active {
             transform: translateY(1px);
+        }
+
+        /* Social media brand buttons */
+        .social-pill {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.22s ease;
+        }
+        .social-pill:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.28);
+            filter: brightness(1.06);
         }
 
         @keyframes fadeSlideIn {
@@ -211,8 +230,8 @@
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <a href="#" onclick="showHomePage(event)" class="flex items-center gap-2.5 min-w-0 shrink-0">
                 <div class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                    <!-- Smart Logo Loader for GitHub Pages (logo.png / Logo.png / LOGO.png / logo.jpg) -->
-                    <img id="siteLogoImg" src="logo.png" alt="Mobile Mart Sonamura Logo" class="w-full h-full object-contain p-0.5">
+                    <!-- Direct GitHub Pages URL + Smart Fallback Loader -->
+                    <img id="siteLogoImg" src="https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png" alt="Mobile Mart Sonamura Logo" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div class="truncate">
                     <h1 id="navBrand" class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">Mobile Mart</h1>
@@ -355,7 +374,7 @@
             <div id="servicesGridTop" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
-        <!-- Follow Social Media Section (Supports Instagram, Facebook, Website, TikTok, WhatsApp, Twitter/X, YouTube) -->
+        <!-- Follow Social Media Section (Instagram, Facebook, Twitter/X, Website, TikTok enabled by default + WhatsApp, YouTube ready to toggle) -->
         <!-- Automatically hides completely if all icons are toggled off from Admin Panel -->
         <section id="social-media-section" class="py-5 px-4 max-w-4xl mx-auto">
             <div data-aos="fade-up" class="card-pro rounded-2xl p-6 sm:p-7 text-center">
@@ -385,12 +404,12 @@
             <div id="videoSlider" data-aos="fade-up" data-aos-delay="100" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
         </section>
 
-        <!-- Highlight Banner: CCTV & Computer Solutions (Clean neutral styling) -->
+        <!-- Highlight Banner: CCTV & Computer Solutions (Clean neutral styling with subtle tinted icon badges) -->
         <section id="special-solutions" class="py-6 sm:py-8 px-4 max-w-6xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div data-aos="fade-up" data-aos-delay="50" class="card-pro rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold tracking-wide">24/7 SECURITY SOLUTIONS</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-900/25 text-blue-700 dark:text-blue-300 text-[11px] font-bold tracking-wide">24/7 SECURITY SOLUTIONS</span>
                         <h3 id="cctvBannerTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">CCTV Camera Setup &amp; Repair</h3>
                         <p id="cctvBannerDesc" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
                             Professional HD Night Vision &amp; Wi-Fi CCTV camera installation and complete maintenance for homes, shops, and offices in Sonamura.
@@ -408,7 +427,7 @@
 
                 <div data-aos="fade-up" data-aos-delay="120" class="card-pro rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold tracking-wide">DESKTOP &amp; LAPTOP CARE</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-900/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold tracking-wide">DESKTOP &amp; LAPTOP CARE</span>
                         <h3 id="pcBannerTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2">Computer Build &amp; Servicing</h3>
                         <p id="pcBannerDesc" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
                             From custom PC builds tailored to your budget to speed upgrades, Windows setup, and hardware-software servicing for slow or faulty computers.
@@ -482,7 +501,7 @@
                     </p>
                     <div class="space-y-3.5 text-sm">
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#C81E1E] flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/40 text-[#C81E1E] dark:text-red-400 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
@@ -491,7 +510,7 @@
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
@@ -500,7 +519,7 @@
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
@@ -600,7 +619,7 @@
 
             <div id="spHeroCard" class="card-pro rounded-2xl p-6 sm:p-8 mb-6">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div id="spIconWrap" class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#C81E1E] dark:text-red-400 flex items-center justify-center text-2xl shrink-0">
+                    <div id="spIconWrap" class="w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl shrink-0">
                         <i id="spIcon" class="fa-solid fa-toolbox"></i>
                     </div>
                     <div>
@@ -709,7 +728,7 @@
     <!-- Cache & Storage Consent Popup Banner -->
     <div id="cacheConsentPopup" class="hidden fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-sm z-[9990] card-pro rounded-2xl p-4 sm:p-5 toast-enter">
         <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#C81E1E] dark:text-red-400 flex items-center justify-center shrink-0 text-lg">
+            <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 flex items-center justify-center shrink-0 text-lg">
                 <i class="fa-solid fa-bolt"></i>
             </div>
             <div class="min-w-0">
@@ -1144,7 +1163,7 @@
 
             if (triggerBrowser && 'Notification' in window && Notification.permission === 'granted') {
                 try {
-                    new Notification(title, { body: message, icon: 'logo.png' });
+                    new Notification(title, { body: message, icon: 'https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png' });
                 } catch (e) {}
             }
         }
@@ -1235,7 +1254,7 @@
                     showToast('Notifications Enabled', 'You will now receive booking updates & alerts.', 'success');
                     new Notification('Mobile Mart - Sonamura', {
                         body: 'Notifications are now active! Thanks for staying connected.',
-                        icon: 'logo.png'
+                        icon: 'https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png'
                     });
                 }
             } catch (e) {
@@ -1317,11 +1336,19 @@
             btn.classList.toggle('show', window.scrollY > 380);
         });
 
-        // Smart Logo Loader (Handles GitHub Pages case-sensitivity)
+        // Smart Logo Loader (Tries GitHub Pages live URL first, then local relative paths)
         (function initSmartLogo() {
             const img = document.getElementById('siteLogoImg');
             if (!img) return;
-            const candidates = ['./logo.png', './Logo.png', './LOGO.png', './logo.jpg', './Logo.jpg', './logo.jpeg', './icon_1.png'];
+            const candidates = [
+                'https://ghsnexa146.github.io/Mobile-Mart-sonamura/logo.png',
+                'https://raw.githubusercontent.com/ghsnexa146/Mobile-Mart-sonamura/main/logo.png',
+                './logo.png',
+                './Logo.png',
+                './LOGO.png',
+                './logo.jpg',
+                './logo.jpeg'
+            ];
             let idx = 0;
             img.onerror = function() {
                 idx++;
@@ -1434,14 +1461,14 @@
                 heroBadge: "Google Rated • Sonamura's #1 Tech Hub",
                 mapUrl: "https://maps.app.goo.gl/wdmgs3vcj3rHbBwPA"
             }),
-            // Built-in Social Media platforms (Toggle enabled: true/false from Admin Panel)
+            // Built-in Social Media platforms: Instagram, Facebook, Twitter/X, Website, TikTok enabled by default (Admin toggleable)
             social: readFromCache('mm_social_links_cache', {
                 instagram: { enabled: true, url: "", label: "Instagram" },
                 facebook: { enabled: true, url: "", label: "Facebook" },
+                twitter: { enabled: true, url: "", label: "Twitter / X" },
                 website: { enabled: true, url: "", label: "Website" },
+                tiktok: { enabled: true, url: "", label: "TikTok" },
                 whatsapp: { enabled: false, url: "https://wa.me/916909998882", label: "WhatsApp" },
-                tiktok: { enabled: false, url: "", label: "TikTok" },
-                twitter: { enabled: false, url: "", label: "Twitter / X" },
                 youtube: { enabled: false, url: "", label: "YouTube" }
             }),
             statCards: readFromCache('mm_stat_cards_cache', [
@@ -1450,17 +1477,17 @@
                 { title: "HD CCTV", subtitle: "Install & Servicing", accent: false },
                 { title: "Web & App", subtitle: "Website & Android Dev", accent: true }
             ]),
-            // Clean, human-crafted neutral cards (No AI-like rainbow top borders)
+            // Clean, human-crafted cards with subtle tinted icon badges (visible even before clicking/hovering, NO AI rainbow borders)
             services: [
-                { key: "spare_parts", icon: "fa-solid fa-mobile-screen", category: "Mobile", group: "Mobile", tag: "Original Parts", span: "lg:col-span-2", btnText: "Check Parts & Book", title: "Mobile Spare Parts Replacement", desc: "Complete replacement of all mobile spare parts including display combos, batteries, middle frames, speakers, microphones, and charging ports." },
-                { key: "frp_unlock", icon: "fa-solid fa-unlock-keyhole", category: "Mobile", group: "Mobile", tag: "Instant Unlock", span: "", btnText: "View Unlock Rates", title: "FRP & Screen Unlocking", desc: "Safe and fast unlocking for pattern, PIN, password locks, and Google FRP locks across all major Android brands and iPhones." },
-                { key: "cctv", icon: "fa-solid fa-video", category: "CCTV Camera", group: "CCTV Camera", tag: "Live Estimate", span: "", btnText: "Estimate CCTV Bill", title: "CCTV Installation & Servicing", desc: "HD and Wi-Fi CCTV camera installation, smartphone live-view configuration, and full servicing for homes, shops, and offices." },
-                { key: "pc_build", icon: "fa-solid fa-desktop", category: "Computer / PC", group: "Computer", tag: "Custom Build", span: "", btnText: "View PC Build Rates", title: "Computer Build & Servicing", desc: "Custom PC assembly for office, shop, or personal use, Windows installation, SSD/RAM upgrades, and full desktop servicing." },
-                { key: "laptop_hw", icon: "fa-solid fa-laptop-medical", category: "Laptop", group: "Computer", tag: "Chip Level", span: "", btnText: "Check Repair Rates", title: "Laptop & Computer Hardware Repair", desc: "Reliable hardware repair for laptops and desktops including motherboard, display, keyboard, battery, charging jack, and overheating issues." },
-                { key: "computer_sw", icon: "fa-solid fa-code", category: "Computer / PC", group: "Computer", tag: "OS & Recovery", span: "", btnText: "Software Rate List", title: "Computer Software Solutions", desc: "Windows 10/11 fresh installation, driver updates, Office and essential software packs, virus removal, and deleted data recovery." },
-                { key: "web_dev", icon: "fa-solid fa-globe", category: "Website Development", group: "Development", tag: "Custom Web", span: "", btnText: "Contact Developer", title: "Website Development", desc: "Modern, mobile-friendly, and fast responsive website design and development for businesses, shops, schools, and portfolios." },
-                { key: "app_dev", icon: "fa-brands fa-android", category: "Android App Development", group: "Development", tag: "Play Store Ready", span: "", btnText: "Contact Developer", title: "Android App Development", desc: "Custom Android mobile app development, WebView apps, and Firebase integration tailored for your business or service." },
-                { key: "mobile_skin", icon: "fa-solid fa-wand-magic-sparkles", category: "Mobile", group: "Mobile", tag: "3D & Photo Wrap", span: "lg:col-span-2", btnText: "Explore Skin Styles", title: "Custom Mobile Skins", desc: "Premium custom back skins, textured wraps, and photo wraps available for all smartphone models at our Sonamura store." }
+                { key: "spare_parts", icon: "fa-solid fa-mobile-screen", iconTint: "bg-red-50 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-400 border-red-100 dark:border-red-800/40 group-hover:bg-[#C81E1E] group-hover:text-white group-hover:border-[#C81E1E]", badgeTint: "bg-red-50/80 dark:bg-red-900/20 text-[#C81E1E] dark:text-red-300", category: "Mobile", group: "Mobile", tag: "Original Parts", span: "lg:col-span-2", btnText: "Check Parts & Book", title: "Mobile Spare Parts Replacement", desc: "Complete replacement of all mobile spare parts including display combos, batteries, middle frames, speakers, microphones, and charging ports." },
+                { key: "frp_unlock", icon: "fa-solid fa-unlock-keyhole", iconTint: "bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-800/40 group-hover:bg-amber-600 group-hover:text-white group-hover:border-amber-600", badgeTint: "bg-amber-50/80 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300", category: "Mobile", group: "Mobile", tag: "Instant Unlock", span: "", btnText: "View Unlock Rates", title: "FRP & Screen Unlocking", desc: "Safe and fast unlocking for pattern, PIN, password locks, and Google FRP locks across all major Android brands and iPhones." },
+                { key: "cctv", icon: "fa-solid fa-video", iconTint: "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-800/40 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600", badgeTint: "bg-blue-50/80 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300", category: "CCTV Camera", group: "CCTV Camera", tag: "Live Estimate", span: "", btnText: "Estimate CCTV Bill", title: "CCTV Installation & Servicing", desc: "HD and Wi-Fi CCTV camera installation, smartphone live-view configuration, and full servicing for homes, shops, and offices." },
+                { key: "pc_build", icon: "fa-solid fa-desktop", iconTint: "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-800/40 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600", badgeTint: "bg-emerald-50/80 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300", category: "Computer / PC", group: "Computer", tag: "Custom Build", span: "", btnText: "View PC Build Rates", title: "Computer Build & Servicing", desc: "Custom PC assembly for office, shop, or personal use, Windows installation, SSD/RAM upgrades, and full desktop servicing." },
+                { key: "laptop_hw", icon: "fa-solid fa-laptop-medical", iconTint: "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-800/40 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600", badgeTint: "bg-indigo-50/80 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300", category: "Laptop", group: "Computer", tag: "Chip Level", span: "", btnText: "Check Repair Rates", title: "Laptop & Computer Hardware Repair", desc: "Reliable hardware repair for laptops and desktops including motherboard, display, keyboard, battery, charging jack, and overheating issues." },
+                { key: "computer_sw", icon: "fa-solid fa-code", iconTint: "bg-cyan-50 dark:bg-cyan-900/20 text-cyan-600 dark:text-cyan-400 border-cyan-100 dark:border-cyan-800/40 group-hover:bg-cyan-600 group-hover:text-white group-hover:border-cyan-600", badgeTint: "bg-cyan-50/80 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-300", category: "Computer / PC", group: "Computer", tag: "OS & Recovery", span: "", btnText: "Software Rate List", title: "Computer Software Solutions", desc: "Windows 10/11 fresh installation, driver updates, Office and essential software packs, virus removal, and deleted data recovery." },
+                { key: "web_dev", icon: "fa-solid fa-globe", iconTint: "bg-violet-50 dark:bg-violet-900/20 text-violet-600 dark:text-violet-400 border-violet-100 dark:border-violet-800/40 group-hover:bg-violet-600 group-hover:text-white group-hover:border-violet-600", badgeTint: "bg-violet-50/80 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300", category: "Website Development", group: "Development", tag: "Custom Web", span: "", btnText: "Contact Developer", title: "Website Development", desc: "Modern, mobile-friendly, and fast responsive website design and development for businesses, shops, schools, and portfolios." },
+                { key: "app_dev", icon: "fa-brands fa-android", iconTint: "bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 border-teal-100 dark:border-teal-800/40 group-hover:bg-teal-600 group-hover:text-white group-hover:border-teal-600", badgeTint: "bg-teal-50/80 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300", category: "Android App Development", group: "Development", tag: "Play Store Ready", span: "", btnText: "Contact Developer", title: "Android App Development", desc: "Custom Android mobile app development, WebView apps, and Firebase integration tailored for your business or service." },
+                { key: "mobile_skin", icon: "fa-solid fa-wand-magic-sparkles", iconTint: "bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-800/40 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600", badgeTint: "bg-rose-50/80 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300", category: "Mobile", group: "Mobile", tag: "3D & Photo Wrap", span: "lg:col-span-2", btnText: "Explore Skin Styles", title: "Custom Mobile Skins", desc: "Premium custom back skins, textured wraps, and photo wraps available for all smartphone models at our Sonamura store." }
             ],
             videos: readFromCache('mm_videos_cache', []),
             reviews: readFromCache('mm_reviews_cache', [
@@ -1529,20 +1556,20 @@
             renderSocialMedia();
         };
 
-        // Built-in Social Media Catalog (Instagram, Facebook, Website, WhatsApp, TikTok, Twitter/X, YouTube)
+        // Built-in Social Media Catalog with distinctive brand gradients & lively hover animations
         function renderSocialMedia() {
             const section = document.getElementById('social-media-section');
             const container = document.getElementById('socialIconsContainer');
             if (!section || !container) return;
 
             const SOCIAL_META = [
-                { key: 'instagram', icon: 'fa-brands fa-instagram', title: 'Instagram', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#E1306C] text-white border-transparent' },
-                { key: 'facebook', icon: 'fa-brands fa-facebook-f', title: 'Facebook', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#1877F2] text-white border-transparent' },
-                { key: 'website', icon: 'fa-solid fa-globe', title: 'Website', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#C81E1E] text-white border-transparent' },
-                { key: 'whatsapp', icon: 'fa-brands fa-whatsapp', title: 'WhatsApp', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#25D366] text-white border-transparent' },
-                { key: 'tiktok', icon: 'fa-brands fa-tiktok', title: 'TikTok', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-black text-white border-transparent' },
-                { key: 'twitter', icon: 'fa-brands fa-x-twitter', title: 'Twitter / X', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white border-transparent' },
-                { key: 'youtube', icon: 'fa-brands fa-youtube', title: 'YouTube', cls: 'bg-slate-900 dark:bg-slate-800 hover:bg-[#FF0000] text-white border-transparent' }
+                { key: 'instagram', icon: 'fa-brands fa-instagram', title: 'Instagram', cls: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white' },
+                { key: 'facebook', icon: 'fa-brands fa-facebook-f', title: 'Facebook', cls: 'bg-[#1877F2] text-white' },
+                { key: 'twitter', icon: 'fa-brands fa-x-twitter', title: 'Twitter / X', cls: 'bg-slate-900 dark:bg-black text-white border border-slate-700' },
+                { key: 'website', icon: 'fa-solid fa-globe', title: 'Website', cls: 'bg-gradient-to-r from-[#C81E1E] to-[#E11D48] text-white' },
+                { key: 'tiktok', icon: 'fa-brands fa-tiktok', title: 'TikTok', cls: 'bg-[#010101] text-white border border-slate-700' },
+                { key: 'whatsapp', icon: 'fa-brands fa-whatsapp', title: 'WhatsApp', cls: 'bg-[#25D366] text-white' },
+                { key: 'youtube', icon: 'fa-brands fa-youtube', title: 'YouTube', cls: 'bg-[#FF0000] text-white' }
             ];
 
             const activeItems = SOCIAL_META
@@ -1562,9 +1589,11 @@
                 const tag = isClickable ? 'a' : 'div';
                 const linkAttrs = isClickable ? `href="${href}" target="_blank" rel="noopener noreferrer"` : 'title="Link coming soon"';
                 return `
-                    <${tag} ${linkAttrs} aria-label="${item.title}" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-sm hover:-translate-y-0.5 transition border ${item.cls} ${isClickable ? 'cursor-pointer' : 'cursor-default opacity-85'}">
-                        <i class="${item.icon} text-base"></i>
-                        <span class="text-xs sm:text-sm font-bold">${item.data.label || item.title}</span>
+                    <${tag} ${linkAttrs} aria-label="${item.title}" class="social-pill flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-md ${item.cls} ${isClickable ? 'cursor-pointer' : 'cursor-default opacity-90'}">
+                        <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center">
+                            <i class="${item.icon} text-sm"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide">${item.data.label || item.title}</span>
                     </${tag}>
                 `;
             }).join('');
@@ -1743,17 +1772,19 @@
             renderServices(document.getElementById('globalSearchHeader').value || '');
         }
 
-        // Clean, professional neutral card builder (no rainbow AI-style borders)
+        // Refined service card builder: subtle tinted icons & badges visible at all times, zero rainbow card borders
         function buildServiceCard(s, idx, allowSpan) {
             const spanCls = allowSpan ? (s.span || '') : '';
+            const iconTint = s.iconTint || 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white group-hover:border-[#C81E1E]';
+            const badgeTint = s.badgeTint || 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
             return `
                 <div data-aos="fade-up" data-aos-delay="${(idx % 4) * 40}" onclick="openServicePage('${s.key}')" class="${spanCls} cursor-pointer card-pro p-5 sm:p-6 rounded-2xl flex flex-col justify-between group">
                     <div>
                         <div class="flex items-start justify-between gap-2 mb-4">
-                            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 group-hover:bg-[#C81E1E] group-hover:text-white group-hover:border-[#C81E1E] flex items-center justify-center text-lg transition">
+                            <div class="svc-icon-box w-12 h-12 rounded-xl border flex items-center justify-center text-lg shadow-xs ${iconTint}">
                                 <i class="${s.icon}"></i>
                             </div>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold tracking-wide uppercase">${s.tag || s.group}</span>
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wide uppercase ${badgeTint}">${s.tag || s.group}</span>
                         </div>
                         <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-1.5 transition">${s.title}</h4>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${s.desc}</p>
@@ -1814,6 +1845,11 @@
 
             document.getElementById('spCategoryBadge').textContent = svc.tag || svc.category;
             document.getElementById('spIcon').className = svc.icon;
+            const spIconWrap = document.getElementById('spIconWrap');
+            if (spIconWrap) {
+                const baseTint = (svc.iconTint || 'bg-slate-100 dark:bg-slate-800 text-[#C81E1E] border-slate-200').split('group-hover:')[0];
+                spIconWrap.className = `w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl shrink-0 ${baseTint}`;
+            }
             document.getElementById('spTitle').textContent = svc.title;
             document.getElementById('spDesc').textContent = svc.desc;
             document.getElementById('spFormHeading').textContent = svc.group === 'Development' ? 'Contact Developer / Inquiry' : `Book ${svc.category} Service`;
